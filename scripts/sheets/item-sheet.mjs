@@ -1,4 +1,5 @@
 import { applyClassToActor } from "../integrations.mjs";
+import { spellScalingSummary } from "../spell-formulas.mjs";
 import { applySheetTheme, isDarkMode, sanitizeImageUpdate, setDarkMode } from "./preferences.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -20,6 +21,7 @@ export class BECMIItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     actions: {
       switchTab: BECMIItemSheet.#switchTab,
       rollAttack: BECMIItemSheet.#rollAttack,
+      rollAttackOnly: BECMIItemSheet.#rollAttackOnly,
       rollDamage: BECMIItemSheet.#rollDamage,
       rollFormula: BECMIItemSheet.#rollFormula,
       castSpell: BECMIItemSheet.#castSpell,
@@ -67,6 +69,10 @@ export class BECMIItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.saveBonusRows = SAVES.map((key) => ({
       key, label: game.i18n.localize(`BECMI.saves.${key}`)
     }));
+    if (context.isSpell) {
+      const level = Number(item.actor?.system?.attributes?.level ?? 1) || 1;
+      context.spellScaling = spellScalingSummary(item.name, level);
+    }
     if (context.isClass) {
       context.xpTableRows = Object.entries(item.system.xpTable ?? {})
         .map(([level, xp]) => ({ level: Number(level), xp: Number(xp) }))
@@ -109,7 +115,11 @@ export class BECMIItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   static async #rollAttack() {
-    await this.document.rollAttack({ targetAC: this.#targetAC() });
+    await this.document.rollAttack({ targetAC: this.#targetAC(), mode: "both" });
+  }
+
+  static async #rollAttackOnly() {
+    await this.document.rollAttack({ targetAC: this.#targetAC(), mode: "attack" });
   }
 
   static async #rollDamage() {

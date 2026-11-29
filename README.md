@@ -63,7 +63,7 @@ short paraphrases; the PDF and OCR export are **not** included.
   resizing the Foundry window.
 - Complete class XP tables: 36 human levels, 12 dwarf, 10 elf, 8 halfling, 16 mystic,
   plus the extended demihuman/mystic progression from Chapter 19.
-- Seven precompiled LevelDB compendia with 745 documents in total.
+- Seven precompiled LevelDB compendia with 747 documents in total.
 
 ## Compendia
 
@@ -125,8 +125,8 @@ https://raw.githubusercontent.com/glauberraffael-dev/becmi-foundry/main/system.j
 ```
 
 If a cached manifest offers an older version, add a cache-busting query such as
-`.../system.json?v=0.1.40`. The manifest points to a versioned archive,
-`becmi-foundry-0.1.40.zip`, so Foundry never downloads a stale ZIP from `main`.
+`.../system.json?v=0.1.41`. The manifest points to a versioned archive,
+`becmi-foundry-0.1.41.zip`, so Foundry never downloads a stale ZIP from `main`.
 See [PUBLISHING.md](PUBLISHING.md) for regeneration and push instructions.
 
 ### From a local folder

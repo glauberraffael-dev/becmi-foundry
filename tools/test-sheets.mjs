@@ -205,6 +205,7 @@ const header = await readFile(new URL("../templates/actor/header.hbs", import.me
 const css = await readFile(new URL("../styles/becmi.css", import.meta.url), "utf8");
 if (!body.includes('data-action="rollSave" data-save="{{save.key}}"')
   || !body.includes('data-action="monsterAttack" data-attack-index="{{attack.index}}"')
+  || !body.includes('data-action="monsterAttackOnly" data-attack-index="{{attack.index}}"')
   || !body.includes('data-action="monsterDamage" data-attack-index="{{attack.index}}"')
   || !body.includes('data-action="rollInitiative"')
   || !body.includes('data-action="rollMonsterHp"')
@@ -257,10 +258,23 @@ if (!body.includes('data-action="editImage"') || header.includes('data-action="e
 if (!css.includes("width: 640px") || !css.includes("grid-template-columns: repeat(2, minmax(0, 1fr))")) {
   throw new Error("Main tab must use a 640px portrait and no more than two columns");
 }
+// Monsters can replace the placeholder artwork, and every actor has a BECMI
+// conditions/effects tab backed by native ActiveEffect documents.
+const monsterMainAt = body.indexOf("MONSTER MAIN");
+const monsterPortraitAt = body.indexOf("becmi-monster-portrait", monsterMainAt);
+const effectsAt = body.indexOf('data-tab="effects"');
+if (monsterPortraitAt < monsterMainAt || !body.includes('data-tab="effects"')
+  || !body.includes('data-action="toggleCondition" data-condition="{{condition.key}}"')
+  || !body.includes('data-action="removeEffect" data-effect-id="{{effect.id}}"')
+  || !body.includes('data-action="addEffect"') || effectsAt < 0) {
+  throw new Error("monster artwork editing or the effects/conditions tab is missing");
+}
 const equipmentPartial = await readFile(new URL("../templates/actor/parts/equipment.hbs", import.meta.url), "utf8");
 if (!equipmentPartial.includes('data-action="itemAttack"')
-  || !equipmentPartial.includes('data-action="itemDamage"')) {
-  throw new Error("equipment partial must expose weapon attack and damage buttons");
+  || !equipmentPartial.includes('data-action="itemAttackOnly"')
+  || !equipmentPartial.includes('data-action="itemDamage"')
+  || !equipmentPartial.includes("BECMI.rolls.attackAndDamage")) {
+  throw new Error("equipment partial must expose combined, attack-only and damage buttons");
 }
 const rolled = [];
 sheet.actor = {
@@ -277,12 +291,67 @@ await actions.rollInitiative.call(sheet);
 sheet.editMode = false; // rolling HP is an action, available in use mode
 await actions.rollMonsterHp.call(sheet);
 await actions.monsterAttack.call(sheet, {}, { dataset: { attackIndex: "2" } });
+await actions.monsterAttackOnly.call(sheet, {}, { dataset: { attackIndex: "2" } });
 await actions.monsterDamage.call(sheet, {}, { dataset: { attackIndex: "2" } });
 if (JSON.stringify(rolled) !== JSON.stringify([
-  ["save", "breath"], ["initiative"], ["monsterHp"], ["attack", 2, 9, "attack"], ["damage", 2]
+  ["save", "breath"], ["initiative"], ["monsterHp"],
+  ["attack", 2, 9, "both"], ["attack", 2, 9, "attack"], ["damage", 2]
 ])) {
   throw new Error(`monster roll actions did not reach the actor: ${JSON.stringify(rolled)}`);
 }
+
+// Item buttons on the actor sheet use the same combined/separate modes.
+const itemRolls = [];
+sheet.editable = true;
+sheet.editMode = false;
+sheet.actor = {
+  items: {
+    get: () => ({
+      type: "spell",
+      async rollAttack(options) { itemRolls.push(["attack", options?.mode]); },
+      async rollDamage() { itemRolls.push(["damage"]); },
+      async rollFormula() { itemRolls.push(["formula"]); },
+      async castSpell() { itemRolls.push(["cast"]); }
+    })
+  }
+};
+await actions.itemAttack.call(sheet, {}, { dataset: { itemId: "weapon" } });
+await actions.itemAttackOnly.call(sheet, {}, { dataset: { itemId: "weapon" } });
+await actions.itemDamage.call(sheet, {}, { dataset: { itemId: "weapon" } });
+await actions.itemFormula.call(sheet, {}, { dataset: { itemId: "weapon" } });
+await actions.itemCast.call(sheet, {}, { dataset: { itemId: "spell" } });
+if (JSON.stringify(itemRolls) !== JSON.stringify([
+  ["attack", "both"], ["attack", "attack"], ["damage"], ["formula"], ["cast"]
+])) {
+  throw new Error(`item roll actions did not reach the item: ${JSON.stringify(itemRolls)}`);
+}
+
+// Conditions toggle native ActiveEffects in use mode; a second click removes
+// the same effect instead of stacking duplicates.
+const effectCreates = [];
+const effectDeletes = [];
+const sheetEffects = [];
+sheet.actor = {
+  effects: sheetEffects,
+  async createEmbeddedDocuments(type, data) {
+    effectCreates.push([type, data]);
+    const effect = {
+      ...data[0],
+      id: `effect-${effectCreates.length}`,
+      async delete() { effectDeletes.push(this.id); }
+    };
+    sheetEffects.push(effect);
+    return [effect];
+  }
+};
+await actions.toggleCondition.call(sheet, {}, { dataset: { condition: "shielded" } });
+if (effectCreates.length !== 1 || effectCreates[0][0] !== "ActiveEffect"
+  || effectCreates[0][1][0].flags?.becmi?.condition !== "shielded"
+  || !Array.isArray(effectCreates[0][1][0].statuses)) {
+  throw new Error("toggleCondition did not create a flagged ActiveEffect");
+}
+await actions.toggleCondition.call(sheet, {}, { dataset: { condition: "shielded" } });
+if (effectDeletes.length !== 1) throw new Error("toggleCondition did not remove the active effect");
 
 // Name-level controls stay in the template and their actions reach the actor
 // even in use mode (they are rolls, not edits).

@@ -19,7 +19,8 @@
     "notes": "",
     "spellLevels": {
       "cleric": 6
-    }
+    },
+    "rollFormula": "2d8"
   },
   "flags": {
     "becmi": {

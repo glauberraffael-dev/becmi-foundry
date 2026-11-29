@@ -3,6 +3,7 @@ import {
   syncGrimoireFromImportedSpell
 } from "../integrations.mjs";
 import { classFeaturesFor } from "../class-features.mjs";
+import { BECMI_CONDITIONS, applyCondition, applySpellEffect, removeCondition } from "../effects.mjs";
 import { nameLevelDetails, nameLevelOptions } from "../name-level.mjs";
 import { hasMasteryRows } from "../mastery.mjs";
 import { applySheetTheme, isDarkMode, sanitizeImageUpdate, setDarkMode } from "./preferences.mjs";
@@ -61,6 +62,7 @@ const SHEET_TABS = [
   ["attack", "BECMI.sheet.tab.attack"],
   ["mastery", "BECMI.sheet.tab.mastery"],
   ["magic", "BECMI.sheet.tab.magic"],
+  ["effects", "BECMI.sheet.tab.effects"],
   ["notes", "BECMI.sheet.tab.notes"]
 ];
 
@@ -222,6 +224,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       rollHitDice: BECMIActorSheet.#rollHitDice,
       rollMonsterHp: BECMIActorSheet.#rollMonsterHp,
       monsterAttack: BECMIActorSheet.#monsterAttack,
+      monsterAttackOnly: BECMIActorSheet.#monsterAttackOnly,
       monsterDamage: BECMIActorSheet.#monsterDamage,
       rollFree: BECMIActorSheet.#rollFree,
       rollDice: BECMIActorSheet.#rollDice,
@@ -235,11 +238,15 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       levelUp: BECMIActorSheet.#levelUp,
       restSpells: BECMIActorSheet.#restSpells,
       castSpell: BECMIActorSheet.#castSpell,
+      toggleCondition: BECMIActorSheet.#toggleCondition,
+      removeEffect: BECMIActorSheet.#removeEffect,
+      addEffect: BECMIActorSheet.#addEffect,
       memorizeSpell: BECMIActorSheet.#memorizeSpell,
       addMasteryRow: BECMIActorSheet.#addMasteryRow,
       toggleMastery: BECMIActorSheet.#toggleMastery,
       toggleTargetAcAuto: BECMIActorSheet.#toggleTargetAcAuto,
       itemAttack: BECMIActorSheet.#itemAttack,
+      itemAttackOnly: BECMIActorSheet.#itemAttackOnly,
       itemDamage: BECMIActorSheet.#itemDamage,
       itemFormula: BECMIActorSheet.#itemFormula,
       itemCast: BECMIActorSheet.#itemCast,
@@ -676,6 +683,24 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }));
     context.milestones = (rcClass?.milestones ?? []).filter(([minimum]) => xp >= minimum).map(([, text]) => text);
 
+    const activeEffects = [...(actor.effects ?? [])];
+    const activeConditions = new Set(activeEffects.map((effect) => effect.flags?.becmi?.condition));
+    context.conditionRows = Object.entries(BECMI_CONDITIONS).map(([key, condition]) => ({
+      key,
+      label: game.i18n.localize(condition.label),
+      icon: condition.icon,
+      description: condition.description,
+      active: activeConditions.has(key)
+    }));
+    context.activeEffects = activeEffects.map((effect) => ({
+      id: effect.id,
+      name: effect.name,
+      icon: effect.img,
+      condition: effect.flags?.becmi?.condition ?? "",
+      rounds: effect.duration?.rounds ?? effect.duration?.seconds ?? 0,
+      changes: (effect.changes ?? []).length
+    }));
+
     const definitions = isCharacter ? SHEET_TABS.filter(([id]) => {
       if (id === "spells") return canCast;
       if (id === "thief") return canThief;
@@ -683,7 +708,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       if (id === "undead") return canTurn;
       if (id === "mastery") return canMastery;
       return true;
-    }) : SHEET_TABS.filter(([id]) => ["main", "equipment",
+    }) : SHEET_TABS.filter(([id]) => ["main", "equipment", "effects",
       ...(monsterSpellcaster ? ["spells"] : []), "notes"].includes(id));
     context.tabs = definitions.map(([id, label]) => ({
       id, label: game.i18n.localize(label), active: id === this.activeTab
@@ -860,6 +885,11 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #monsterAttack(event, target) {
     const index = Number(target.dataset.attackIndex);
+    await this.actor.rollMonsterAttack(index, { targetAC: this.#targetAC(), mode: "both" });
+  }
+
+  static async #monsterAttackOnly(event, target) {
+    const index = Number(target.dataset.attackIndex);
     await this.actor.rollMonsterAttack(index, { targetAC: this.#targetAC(), mode: "attack" });
   }
 
@@ -983,6 +1013,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       await item.castSpell();
       return;
     }
+    await applySpellEffect(this.actor, { name: spell.name, system: { duration: spell.duration } });
     const escape = (value) => foundry.utils.escapeHTML(String(value ?? ""));
     const details = [
       ["Range", spell.range], ["Duration", spell.duration], ["Effect", spell.effect],
@@ -993,6 +1024,39 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       flavor: `Spell — ${escape(spell.name)}`,
       content: `<div class="becmi-roll-card"><h3 class="becmi-roll-card__title">${escape(spell.name)}</h3>${details}</div>`
     });
+  }
+
+  static async #toggleCondition(event, target) {
+    if (!this.isEditable) return;
+    const key = target.dataset.condition;
+    const existing = [...(this.actor.effects ?? [])].find((effect) =>
+      effect.flags?.becmi?.condition === key);
+    if (existing) await removeCondition(this.actor, existing);
+    else await applyCondition(this.actor, key);
+  }
+
+  static async #removeEffect(event, target) {
+    if (!this.isEditable) return;
+    await removeCondition(this.actor, target.dataset.effectId);
+  }
+
+  static async #addEffect() {
+    if (!this.isEditable) return;
+    const value = (selector) => String(this.element?.querySelector(selector)?.value ?? "").trim();
+    const name = value("[data-effect-name]") || game.i18n.localize("BECMI.effects.custom");
+    const ac = Number(value("[data-effect-ac]"));
+    const rounds = Number(value("[data-effect-rounds]")) || 10;
+    const changes = Number.isFinite(ac) && ac !== 0
+      ? [{ key: "system.attributes.acBonus", mode: 2, value: String(ac) }]
+      : [];
+    if (typeof this.actor.createEmbeddedDocuments !== "function") return;
+    await this.actor.createEmbeddedDocuments("ActiveEffect", [{
+      name,
+      changes,
+      duration: { rounds },
+      transfer: false,
+      flags: { becmi: { source: "custom" } }
+    }]);
   }
 
   static async #itemCast(event, target) {
@@ -1054,7 +1118,12 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #itemAttack(event, target) {
     const item = this.actor.items.get(target.dataset.itemId);
-    await item?.rollAttack({ targetAC: this.#targetAC() });
+    await item?.rollAttack({ targetAC: this.#targetAC(), mode: "both" });
+  }
+
+  static async #itemAttackOnly(event, target) {
+    const item = this.actor.items.get(target.dataset.itemId);
+    await item?.rollAttack({ targetAC: this.#targetAC(), mode: "attack" });
   }
 
   static async #itemDamage(event, target) {

@@ -21,7 +21,8 @@
     "spellLevels": {
       "druid": 5,
       "magic-user": 5
-    }
+    },
+    "rollFormula": "3d6"
   },
   "flags": {
     "becmi": {

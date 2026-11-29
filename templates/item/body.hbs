@@ -14,7 +14,8 @@
   <div class="becmi-field"><label>{{localize 'BECMI.labels.range'}}</label><input name="system.range" type="number" value="{{system.range}}" {{#unless editable}}disabled{{/unless}}></div>
   <div class="becmi-field"><label>{{localize 'BECMI.labels.attacksPerRound'}}</label><input name="system.rate" type="number" value="{{system.rate}}" {{#unless editable}}disabled{{/unless}}></div>
   <div class="becmi-field"><label>{{localize 'BECMI.labels.cost'}}</label><input name="system.cost" type="text" value="{{system.cost}}" {{#unless editable}}disabled{{/unless}}></div>
-  <button type="button" class="becmi-roll" data-action="rollAttack">{{localize 'BECMI.rolls.attack'}}</button>
+  <button type="button" class="becmi-roll becmi-roll--primary" data-action="rollAttack" title="{{localize 'BECMI.sheet.rollAttackAndDamageWeapon'}}">{{localize 'BECMI.rolls.attackAndDamage'}}</button>
+  <button type="button" class="becmi-roll" data-action="rollAttackOnly">{{localize 'BECMI.rolls.attackOnly'}}</button>
   <button type="button" class="becmi-roll" data-action="rollDamage">{{localize 'BECMI.rolls.damage'}}</button>
   {{else if isSpell}}
   <div class="becmi-field"><label>{{localize 'BECMI.labels.spellLevel'}}</label><input name="system.spellLevel" type="number" value="{{system.spellLevel}}" {{#unless editable}}disabled{{/unless}}></div>
@@ -43,6 +44,7 @@
   <div class="becmi-field"><label>{{localize 'BECMI.labels.rollFormula'}}</label><input name="system.rollFormula" type="text" value="{{system.rollFormula}}" placeholder="2d6+3" {{#unless editable}}disabled{{/unless}}></div>
   <button type="button" class="becmi-roll" data-action="rollFormula" {{#unless system.rollFormula}}disabled{{/unless}}>{{localize 'BECMI.rolls.formula'}}</button>
   <button type="button" class="becmi-roll" data-action="sendToChat">{{localize 'BECMI.sheet.sendToChat'}}</button>
+  {{#if spellScaling}}<div class="becmi-field becmi-field--wide"><label>{{localize 'BECMI.labels.spellScaling'}}:</label><span class="becmi-derived">{{spellScaling}}</span></div>{{/if}}
 </div>
 
 {{#if isClass}}

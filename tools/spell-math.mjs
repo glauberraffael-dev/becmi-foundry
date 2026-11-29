@@ -8,9 +8,11 @@
  * rebuilding the data cannot silently undo the fixes.
  */
 
+import { SPELL_FORMULA_OVERRIDES } from "../scripts/spell-formulas.mjs";
+
 const sleepNote = "Your Dungeon Master will roll 2d8 to find the total Hit Dice or experience levels of monsters affected by the spell.";
 
-export const SPELL_MATH_OVERRIDES = Object.freeze({
+const SPELL_MATH = {
   sleep: {
     fields: { effect: "2d8 (2-16) Hit Dice of living creatures within a 40' square area" },
     descriptionAppend: sleepNote,
@@ -92,7 +94,15 @@ export const SPELL_MATH_OVERRIDES = Object.freeze({
   "wall of stone": { rollFormula: "10d10" },
   "death spell": { rollFormula: "4d8" },
   "power word stun": { rollFormula: "2d6" }
-});
+};
+
+// Every curated rollable spell uses the same formula map as the live sheets.
+for (const [name, rollFormula] of Object.entries(SPELL_FORMULA_OVERRIDES)) {
+  SPELL_MATH[name] ??= {};
+  SPELL_MATH[name].rollFormula = rollFormula;
+}
+
+export const SPELL_MATH_OVERRIDES = Object.freeze(SPELL_MATH);
 
 /** Apply the OCR/math corrections to one extracted spell record, in place. */
 export function applySpellMathOverrides(spell) {

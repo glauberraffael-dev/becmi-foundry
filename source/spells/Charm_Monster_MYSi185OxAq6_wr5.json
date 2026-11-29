@@ -19,7 +19,8 @@
     "notes": "",
     "spellLevels": {
       "magic-user": 4
-    }
+    },
+    "rollFormula": "3d6"
   },
   "flags": {
     "becmi": {

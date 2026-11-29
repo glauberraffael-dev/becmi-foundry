@@ -176,6 +176,20 @@ if (withAc.system.attributes.ac.value !== 4) {
 }
 console.log("Actor prepareDerivedData OK (with and without AC).");
 
+// Temporary spell effects override descending AC and multiply movement
+// without touching the stored equipment or load values.
+generalActor.parent = { effects: [{ flags: { becmi: { movementMultiplier: 2 } } }] };
+const normalMovement = Number(generalActor.attributes.movement.base) || 0;
+generalActor.attributes.acOverride = 4;
+actorModels.CharacterData.prototype.prepareDerivedData.call(generalActor);
+if (generalActor.attributes.ac.value !== 4) {
+  throw new Error(`Shield AC override expected 4, got ${generalActor.attributes.ac.value}`);
+}
+if (!(normalMovement > 0) || generalActor.attributes.movement.base !== normalMovement * 2) {
+  throw new Error("Haste movement multiplier must double the derived movement");
+}
+console.log("Spell AC override and movement multiplier OK.");
+
 // Monster saves are derived from the RC stat block, not left at the schema
 // default of 10. Ambiguous OCR text falls back to its first readable class.
 const monster = {

@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.41
+
+- The main attack button now rolls **attack and damage together** on a hit.
+  Weapons, equipped items and each natural monster attack keep explicit
+  **Attack only** and **Damage** buttons; the combined action is highlighted.
+- Spell damage and effect durations now scale with caster level. Magic Missile
+  creates 1 missile plus 2 more every five levels (`1d6 + 1` each), and spells
+  such as Fireball, Lightning Bolt and Fly resolve `@level` when rolled. All
+  184 compendium spells and their source documents share one curated formula
+  map, so the sheet, the pack and validation cannot disagree.
+- Added a native **Effects & Conditions** tab backed by Foundry `ActiveEffect`
+  documents (no new document types). Shield sets AC 4 / AC 2 vs missiles,
+  Protection from Evil and Bless adjust AC, attacks, damage and morale as in
+  the Rules Cyclopedia, and Haste/Slow multiply movement. Spells cast from a
+  sheet apply their matching condition for the printed duration.
+- Monster sheets can now replace the placeholder artwork directly from the
+  statistics tab.
+- Extended the Foundry-independent tests to every dice mechanic (including
+  natural 1/20, monster attack modes, saving-throw aliases, spell scaling and
+  Turn Undead), to spell maths/conditions and to AC overrides. Added a stable
+  `tools/apply-spell-formulas.mjs` step so `npm run pack` rebuilds the spell
+  pack with all 41 rolled spells.
+
 ## 0.1.40
 
 - Fixed a v14 playtest bug where **Decide later** in the level-up dialog advanced

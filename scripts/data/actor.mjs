@@ -153,6 +153,12 @@ function identitySchema() {
       value: new f.NumberField({ initial: 9, integer: true })
     }),
     acBonus: new f.NumberField({ initial: 0, integer: true }),
+    // Absolute AC granted by a spell such as Shield (null = no override).
+    acOverride: new f.NumberField({ initial: null, nullable: true, integer: true }),
+    acVsMissiles: new f.NumberField({ initial: null, nullable: true, integer: true }),
+    attackBonus: new f.NumberField({ initial: 0, integer: true }),
+    damageBonus: new f.NumberField({ initial: 0, integer: true }),
+    moraleBonus: new f.NumberField({ initial: 0, integer: true }),
     armor: new f.SchemaField({
       type: new f.StringField({ initial: "nenhuma", label: "BECMI.labels.armorType" }),
       magicBonus: new f.NumberField({ initial: 0, integer: true }),
@@ -277,10 +283,14 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       dexAdj: attrs.adjustments?.dex ?? 0,
       // Legacy manual magic fields are kept only for old saved data; new
       // bonuses are defined on equipped armor and magic-item entries.
-      itemBonus: equippedAcBonus(items, this.magicItems)
+      itemBonus: equippedAcBonus(items, this.magicItems) + (Number(attrs.acBonus) || 0)
     });
     attrs.ac.base = ac.base;
     attrs.ac.value = ac.value;
+    const spellAc = attrs.acOverride;
+    if (spellAc !== null && spellAc !== undefined && Number.isFinite(Number(spellAc))) {
+      attrs.ac.value = Number(spellAc);
+    }
 
     const coins = Number(attrs.gold?.pp ?? 0) + Number(attrs.gold?.gp ?? 0) + Number(attrs.gold?.ep ?? 0)
       + Number(attrs.gold?.sp ?? 0) + Number(attrs.gold?.cp ?? 0);
@@ -299,9 +309,12 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     attrs.load.total = load.total;
     attrs.load.movementTurn = load.movementTurn;
     attrs.load.movementRound = load.movementRound;
-    attrs.movement.base = load.movementTurn;
-    attrs.movement.dungeon = load.movementRound;
-    attrs.movement.outdoor = load.movementTurn * 3;
+    const effectFlags = [...(this.parent?.effects ?? [])].reduce((all, effect) =>
+      ({ ...all, ...(effect.flags?.becmi ?? {}) }), {});
+    const moveMultiplier = Number(effectFlags.movementMultiplier) || 1;
+    attrs.movement.base = load.movementTurn * moveMultiplier;
+    attrs.movement.dungeon = load.movementRound * moveMultiplier;
+    attrs.movement.outdoor = load.movementTurn * 3 * moveMultiplier;
 
     if (key) {
       const attack = attackSpecFor(key, level, xp);

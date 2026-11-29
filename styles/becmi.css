@@ -215,6 +215,23 @@
   bottom: 0.5rem;
 }
 
+.becmi-monster-portrait {
+  display: block;
+  margin: 0 0 0.6rem;
+  text-align: center;
+}
+
+.becmi-monster-portrait .becmi-portrait {
+  width: 160px;
+  height: 160px;
+  max-width: 100%;
+}
+
+.becmi-monster-portrait .becmi-image-hint {
+  right: 0.25rem;
+  bottom: 0.25rem;
+}
+
 .becmi-image-wrap[data-editable="true"] .becmi-portrait,
 .becmi-image-wrap.has-image-action .becmi-portrait,
 .becmi.sheet .becmi-image-wrap img[data-action="editImage"] {
@@ -838,6 +855,46 @@
 
 .becmi-roll:hover {
   background: var(--becmi-paper-alt);
+}
+
+.becmi-roll--primary {
+  border-color: var(--becmi-accent);
+  font-weight: 700;
+}
+
+.becmi-condition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.becmi-condition {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--becmi-paper-alt);
+  border: 1px solid var(--becmi-border);
+  border-radius: 2px;
+  color: var(--becmi-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.3rem;
+  text-align: left;
+}
+
+.becmi-condition.is-active {
+  border-color: var(--becmi-accent);
+  background: var(--becmi-accent-soft, var(--becmi-paper-alt));
+  font-weight: 700;
+}
+
+.becmi-condition img,
+.becmi-effect-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  object-fit: contain;
 }
 
 .becmi-editor {

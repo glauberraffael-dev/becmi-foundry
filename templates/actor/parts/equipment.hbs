@@ -10,7 +10,8 @@
       <td>{{item.cost}}</td><td>{{item.weight}}</td><td>{{item.quantity}}</td>
       <td class="becmi-actions">
         {{#if (eq item.type "weapon")}}
-        <button type="button" class="becmi-roll" data-action="itemAttack" data-item-id="{{item.id}}">{{localize 'BECMI.rolls.attack'}}</button>
+        <button type="button" class="becmi-roll becmi-roll--primary" data-action="itemAttack" data-item-id="{{item.id}}" title="{{localize 'BECMI.sheet.rollAttackAndDamageWeapon'}}">{{localize 'BECMI.rolls.attackAndDamage'}}</button>
+        <button type="button" class="becmi-roll" data-action="itemAttackOnly" data-item-id="{{item.id}}">{{localize 'BECMI.rolls.attackOnly'}}</button>
         <button type="button" class="becmi-roll" data-action="itemDamage" data-item-id="{{item.id}}">{{localize 'BECMI.rolls.damage'}}</button>
         {{/if}}
         <button type="button" class="becmi-roll" data-action="itemFormula" data-item-id="{{item.id}}" {{#unless item.rollFormula}}disabled{{/unless}} title="{{localize 'BECMI.notification.noFormula'}}">{{localize 'BECMI.rolls.formula'}}</button>

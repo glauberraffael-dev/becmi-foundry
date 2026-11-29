@@ -14,35 +14,15 @@ const CLASS_SPELL_LISTS = {
 
 /**
  * Curated dice formulas for legacy owned spells imported before the compendium
- * carried `system.rollFormula`. Names are lowercased for a stable lookup.
+ * carried `system.rollFormula`. The canonical map lives with the other spell
+ * maths so extraction, sheets and validation cannot drift apart.
  */
-export const SPELL_FORMULA_FALLBACKS = Object.freeze({
-  sleep: "2d8",
-  "snake charm": "1d4 + 1",
-  "cure disease": "2d12",
-  barrier: "7d10",
-  "holy word": "2d10",
-  restore: "2d10",
-  "mirror image": "1d4",
-  "hold monster": "1d4",
-  "lower water": "1d12 + 20",
-  "power word blind": "1d4",
-  gate: "1d10 * 10",
-  timestop: "1d4 + 1",
-  fireball: "@level d6",
-  "lightning bolt": "@level d6",
-  "cure serious wounds": "2d6 + 2",
-  "cure critical wounds": "3d6 + 3",
-  "sticks to snakes": "2d8",
-  "call lightning": "8d6",
-  web: "2d4",
-  "wall of stone": "10d10",
-  "death spell": "4d8",
-  "power word stun": "2d6"
-});
+import { SPELL_FORMULA_OVERRIDES, spellFormula } from "./spell-formulas.mjs";
+
+export const SPELL_FORMULA_FALLBACKS = SPELL_FORMULA_OVERRIDES;
 
 export function spellFormulaFor(name) {
-  return SPELL_FORMULA_FALLBACKS[String(name ?? "").toLocaleLowerCase("en")] ?? "";
+  return spellFormula(name);
 }
 
 const CLASS_FLAG = "flags.becmi.classInfo";

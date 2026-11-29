@@ -1,4 +1,5 @@
 import { attackRoll, damageRoll, itemFormulaRoll } from "../rolls.mjs";
+import { applySpellEffect } from "../effects.mjs";
 
 export class BECMIItem extends Item {
   getRollData() {
@@ -31,8 +32,11 @@ export class BECMIItem extends Item {
   /** Cast a spell from an item sheet or actor sheet; rolls its formula if set. */
   async castSpell(options = {}) {
     if (!this.isSpell) return null;
-    if (this.system.rollFormula) return this.rollFormula(options);
-    return this.sendToChat();
+    const result = this.system.rollFormula
+      ? await this.rollFormula(options)
+      : await this.sendToChat();
+    await applySpellEffect(this.actor, this);
+    return result;
   }
 
   async sendToChat() {

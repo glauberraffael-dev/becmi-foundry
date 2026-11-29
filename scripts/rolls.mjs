@@ -16,6 +16,7 @@ import {
 import {
   masteryAttackBonus, masteryDamageFormula, masteryLabel, weaponMasteryFor
 } from "./mastery.mjs";
+import { expandSpellFormula } from "./spell-formulas.mjs";
 
 const ABILITY_BONUS = { str: "str", dex: "dex", wis: "wis" };
 const DEFAULT_TARGET_AC = 9;
@@ -90,12 +91,13 @@ function resolveTargetAC(targetAC) {
  * Roll an attack. Accepts an explicit target AC, otherwise uses a targeted
  * token, otherwise assumes the unarmoured AC 9. No token is required.
  */
-export async function attackRoll(actor, item, { targetAC, rollMode, skipDamage = false } = {}) {
+export async function attackRoll(actor, item, { targetAC, rollMode, mode = "both", skipDamage = false } = {}) {
   const system = actor?.system ?? {};
   const attrs = system.attributes ?? system;
   const thac0 = Number(attrs.thac0?.value ?? attrs.thac0 ?? 10);
   const ability = item?.system?.attackAbility === "dex" ? "dex" : "str";
-  let bonus = modifierFor(actor, ability) + Number(item?.system?.attackBonus ?? 0);
+  let bonus = modifierFor(actor, ability) + Number(attrs.attackBonus ?? 0)
+    + Number(item?.system?.attackBonus ?? 0);
   if (item?.system?.magicBonus) bonus += Number(item.system.magicBonus);
   const mastery = weaponMasteryFor(actor, item);
   bonus += masteryAttackBonus(mastery);
@@ -133,7 +135,9 @@ export async function attackRoll(actor, item, { targetAC, rollMode, skipDamage =
     actor
   });
 
-  if (hit && !skipDamage && item?.system?.damage) {
+  // The main sheet button rolls attack and damage together. "attack" mode is
+  // kept for players who want to resolve the damage roll separately.
+  if (hit && mode !== "attack" && !skipDamage && item?.system?.damage) {
     await damageRoll(actor, item, { rollMode });
   }
   return { roll, hit, needed, auto, targetAC: ac };
@@ -143,7 +147,8 @@ export async function attackRoll(actor, item, { targetAC, rollMode, skipDamage =
 export async function damageRoll(actor, item, { rollMode, bonusDamage = 0 } = {}) {
   const mastery = weaponMasteryFor(actor, item);
   const formula = masteryDamageFormula(mastery, item?.system?.damage || "1d6");
-  const bonus = modifierFor(actor, "str") + Number(item?.system?.damageBonus ?? 0) + Number(bonusDamage || 0);
+  const bonus = modifierFor(actor, "str") + Number(actor?.system?.attributes?.damageBonus ?? 0)
+    + Number(item?.system?.damageBonus ?? 0) + Number(bonusDamage || 0);
   const roll = await new Roll(`${formula}${bonus ? ` + ${bonus}` : ""}`).evaluate();
   await toChat(roll, {
     title: game.i18n.localize("BECMI.rolls.damage"),
@@ -156,16 +161,15 @@ export async function damageRoll(actor, item, { rollMode, bonusDamage = 0 } = {}
 }
 
 /**
- * One button per natural attack, with separate attack-only and damage-only
- * rolls. `mode: "both"` is kept for callers that still want the old combined
- * behaviour; the sheet uses the two explicit modes.
+ * One button per natural attack. The sheet's main button uses the default
+ * "both" mode (attack plus damage on a hit); "attack" and "damage" remain
+ * available as explicit alternatives.
  */
-export async function monsterAttackRoll(actor, index, { mode = "attack", ...options } = {}) {
+export async function monsterAttackRoll(actor, index, { mode = "both", ...options } = {}) {
   const row = monsterAttackRow(actor, index);
   if (!row) return null;
-  const pseudoItem = monsterAttackItem(row);
   if (mode === "damage") return monsterDamageRoll(actor, index, options);
-  return attackRoll(actor, pseudoItem, { ...options, skipDamage: mode !== "both" });
+  return attackRoll(actor, monsterAttackItem(row), { ...options, mode });
 }
 
 /** Damage-only roll for one natural attack, independent of its attack roll. */
@@ -208,7 +212,7 @@ export async function itemFormulaRoll(actor, item, { rollMode, expression } = {}
     return null;
   }
   const level = Math.max(1, Number(actor?.system?.attributes?.level ?? actor?.system?.level ?? 1) || 1);
-  const formula = String(raw).replace(/@level\b/gi, String(level));
+  const formula = expandSpellFormula(raw, level);
   return freeRoll(actor, formula, { rollMode });
 }
 
@@ -280,7 +284,8 @@ export async function initiativeRoll(actor, { rollMode } = {}) {
 
 /** 2d6 morale check: succeed when the roll is <= morale. */
 export async function moraleCheck(actor, { rollMode } = {}) {
-  const morale = Number(actor?.system?.morale?.value ?? actor?.system?.morale ?? 7);
+  const morale = Number(actor?.system?.morale?.value ?? actor?.system?.morale ?? 7)
+    + Number(actor?.system?.attributes?.moraleBonus ?? 0);
   const roll = await new Roll("2d6").evaluate();
   const success = roll.total <= morale;
   await toChat(roll, {

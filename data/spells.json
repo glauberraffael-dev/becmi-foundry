@@ -663,7 +663,8 @@
       "notes": "",
       "spellLevels": {
         "cleric": 3
-      }
+      },
+      "rollFormula": "1d6"
     }
   },
   {
@@ -1077,7 +1078,8 @@
       "notes": "",
       "spellLevels": {
         "cleric": 5
-      }
+      },
+      "rollFormula": "3d10"
     }
   },
   {
@@ -1158,7 +1160,8 @@
       "notes": "",
       "spellLevels": {
         "cleric": 6
-      }
+      },
+      "rollFormula": "2d8"
     }
   },
   {
@@ -1213,7 +1216,8 @@
       "notes": "",
       "spellLevels": {
         "cleric": 6
-      }
+      },
+      "rollFormula": "1d6"
     }
   },
   {
@@ -1240,7 +1244,8 @@
       "notes": "",
       "spellLevels": {
         "cleric": 6
-      }
+      },
+      "rollFormula": "1d6"
     }
   },
   {
@@ -1403,7 +1408,8 @@
       "notes": "",
       "spellLevels": {
         "cleric": 7
-      }
+      },
+      "rollFormula": "6d10"
     }
   },
   {
@@ -1953,7 +1959,8 @@
       "notes": "",
       "spellLevels": {
         "druid": 4
-      }
+      },
+      "rollFormula": "@level d6"
     }
   },
   {
@@ -2063,7 +2070,8 @@
       "spellLevels": {
         "druid": 5,
         "magic-user": 5
-      }
+      },
+      "rollFormula": "3d6"
     }
   },
   {
@@ -2416,7 +2424,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 1
-      }
+      },
+      "rollFormula": "2d6"
     }
   },
   {
@@ -2440,10 +2449,11 @@
       "description": "A magic missile is a glowing arrow, created and shot by magic, which inflicts 1d6 + 1 (2-7) points of damage to any creature it strikes. After the spell is cast, the arrow appears next to the spellcaster and hovers there (moving with him) until the spellcaster causes it to shoot. When shot, the magic missile will automatically hit any one visible target the spellcaster specifies. The magic missile actually has no solid form, and cannot be touched. A magic missile never misses its target and the target is not allowed a saving throw. For every 5 levels of experience of the caster, two more missiles are created by the same spell. Thus a 6th level spellcaster may create three missiles. The spellcaster may shoot the missiles all at one target or at different targets.",
       "source": "Rules Cyclopedia",
       "page": 0,
-      "notes": "",
+      "notes": "Scales with caster level: 1 missile at levels 1-5, plus 2 missiles every 5 levels; each missile deals 1d6 + 1 damage.",
       "spellLevels": {
         "magic-user": 1
-      }
+      },
+      "rollFormula": "@missiles d6 + @missiles"
     }
   },
   {
@@ -2796,7 +2806,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 2
-      }
+      },
+      "rollFormula": "1d4"
     }
   },
   {
@@ -2960,7 +2971,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 3
-      }
+      },
+      "rollFormula": "1d6 + @level"
     }
   },
   {
@@ -3123,7 +3135,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 4
-      }
+      },
+      "rollFormula": "3d6"
     }
   },
   {
@@ -3177,7 +3190,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 4
-      }
+      },
+      "rollFormula": "2d6"
     }
   },
   {
@@ -3285,7 +3299,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 4
-      }
+      },
+      "rollFormula": "@level d6"
     }
   },
   {
@@ -3393,7 +3408,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 4
-      }
+      },
+      "rollFormula": "1d6"
     }
   },
   {
@@ -3474,7 +3490,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 5
-      }
+      },
+      "rollFormula": "3d8"
     }
   },
   {
@@ -3664,7 +3681,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 5
-      }
+      },
+      "rollFormula": "1d100"
     }
   },
   {
@@ -3964,7 +3982,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 6
-      }
+      },
+      "rollFormula": "1d8"
     }
   },
   {
@@ -4045,7 +4064,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 6
-      }
+      },
+      "rollFormula": "10d10"
     }
   },
   {
@@ -4126,7 +4146,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 7
-      }
+      },
+      "rollFormula": "@level d6"
     }
   },
   {
@@ -4180,7 +4201,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 7
-      }
+      },
+      "rollFormula": "1d4"
     }
   },
   {
@@ -4289,7 +4311,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 7
-      }
+      },
+      "rollFormula": "8d6"
     }
   },
   {
@@ -4370,7 +4393,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 7
-      }
+      },
+      "rollFormula": "1d10"
     }
   },
   {
@@ -4424,7 +4448,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 8
-      }
+      },
+      "rollFormula": "1d100"
     }
   },
   {
@@ -4722,7 +4747,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 8
-      }
+      },
+      "rollFormula": "1d10 + 10"
     }
   },
   {
@@ -4831,7 +4857,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 9
-      }
+      },
+      "rollFormula": "1d6"
     }
   },
   {
@@ -4885,7 +4912,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 9
-      }
+      },
+      "rollFormula": "1d6"
     }
   },
   {
@@ -4912,7 +4940,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 9
-      }
+      },
+      "rollFormula": "8d6 + 8d6"
     }
   },
   {
@@ -4939,7 +4968,8 @@
       "notes": "",
       "spellLevels": {
         "magic-user": 9
-      }
+      },
+      "rollFormula": "1d4"
     }
   },
   {
