@@ -213,6 +213,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       toggleSidebar: BECMIActorSheet.#toggleSidebar,
       toggleEditMode: BECMIActorSheet.#toggleEditMode,
       toggleDarkMode: BECMIActorSheet.#toggleDarkMode,
+      editImage: BECMIActorSheet.#editImage,
       setClass: BECMIActorSheet.#setClass,
       toggleDruid: BECMIActorSheet.#toggleDruid,
       setSpellList: BECMIActorSheet.#setSpellList,
@@ -742,6 +743,22 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     await this.render();
   }
 
+  /** Open Foundry v14's FilePicker for the portrait shown on the Main tab. */
+  static async #editImage(event, target) {
+    if (!this.isEditable || !this.editMode) return;
+    const path = target?.dataset?.edit === "prototypeToken.texture.src"
+      ? "prototypeToken.texture.src" : "img";
+    const document = this.document ?? this.actor;
+    const FilePicker = foundry.applications.apps?.FilePicker;
+    if (!FilePicker || !document?.update) return;
+    const picker = new FilePicker({
+      type: "image",
+      current: foundry.utils.getProperty(document, path) ?? "",
+      callback: (choice) => document.update({ [path]: choice })
+    });
+    return picker.render(true);
+  }
+
   static async #onSubmit(event, form, formData) {
     const raw = { ...(formData.object ?? {}) };
     let filterChanged = false;
@@ -977,7 +994,15 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #restSpells() {
     if (!this.isEditable) return;
-    await this.actor.update({ "system.spellbook.used": {} });
+    // Foundry drops empty objects while expanding update data, so clear each
+    // stored slot explicitly with its deletion key instead of replacing `{}`.
+    const cleared = {};
+    for (const slot of Object.keys(this.actor.system?.spellbook?.used ?? {})) {
+      cleared[`-=${slot}`] = null;
+    }
+    if (Object.keys(cleared).length) {
+      await this.actor.update({ "system.spellbook.used": cleared });
+    }
     const escape = (value) => foundry.utils.escapeHTML(String(value ?? ""));
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),

@@ -15,7 +15,7 @@
         <button type="button" class="becmi-roll" data-action="itemDamage" data-item-id="{{item.id}}">{{localize 'BECMI.rolls.damage'}}</button>
         {{/if}}
         <button type="button" class="becmi-roll" data-action="itemFormula" data-item-id="{{item.id}}" {{#unless item.rollFormula}}disabled{{/unless}} title="{{localize 'BECMI.notification.noFormula'}}">{{localize 'BECMI.rolls.formula'}}</button>
-        <button type="button" class="becmi-roll" data-action="itemDelete" data-item-id="{{item.id}}" {{#unless editable}}disabled{{/unless}}>×</button>
+        <button type="button" class="becmi-roll" data-action="itemDelete" data-item-id="{{item.id}}" {{#unless ../../editable}}disabled{{/unless}}>×</button>
       </td>
     </tr>
     {{else}}

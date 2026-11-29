@@ -31,10 +31,15 @@ class FakeActorSheet {
 }
 
 let dragPayload = {};
+const pickerCalls = [];
 globalThis.foundry = {
   applications: {
     api: { HandlebarsApplicationMixin: (Base) => Base },
     sheets: { ActorSheetV2: FakeActorSheet, ItemSheetV2: class {} },
+    apps: { FilePicker: class {
+      constructor(options) { this.options = options; }
+      async render() { pickerCalls.push(this.options); return this; }
+    } },
     ux: { TextEditor: { implementation: { getDragEventData: () => dragPayload } } }
   },
   utils: {
@@ -67,7 +72,23 @@ globalThis.ui = { notifications: { warn() {}, info() {} } };
 
 const { BECMIActorSheet } = await import("../scripts/sheets/actor-sheet.mjs");
 if (typeof BECMIActorSheet.DEFAULT_OPTIONS.actions.editImage !== "function") {
-  throw new Error("the inherited editImage action was dropped from actor sheet options");
+  throw new Error("the editImage action was dropped from actor sheet options");
+}
+const imageActor = {
+  img: "icons/old.png",
+  updates: [],
+  async update(data) { this.updates.push(data); }
+};
+const imageSheet = new BECMIActorSheet({});
+imageSheet.document = imageActor;
+imageSheet.editMode = true;
+await BECMIActorSheet.DEFAULT_OPTIONS.actions.editImage.call(imageSheet, {}, { dataset: { edit: "img" } });
+if (pickerCalls.length !== 1 || pickerCalls[0].current !== "icons/old.png") {
+  throw new Error("portrait editing did not open a FilePicker on the current image");
+}
+await pickerCalls[0].callback("icons/new.png");
+if (imageActor.updates[0]?.img !== "icons/new.png") {
+  throw new Error("the FilePicker callback did not save the selected image");
 }
 const sheet = new BECMIActorSheet({});
 sheet.editMode = true; // drops are edit actions; use mode is tested below
@@ -259,22 +280,28 @@ if (!css.includes("width: 640px") || !css.includes("grid-template-columns: repea
   throw new Error("Main tab must use a 640px portrait and no more than two columns");
 }
 // Monsters can replace the placeholder artwork, and every actor has a BECMI
-// conditions/effects tab backed by native ActiveEffect documents.
+// conditions/effects tab backed by native ActiveEffect documents. The shared
+// panel must be rendered in both the character and the monster branch.
 const monsterMainAt = body.indexOf("MONSTER MAIN");
 const monsterPortraitAt = body.indexOf("becmi-monster-portrait", monsterMainAt);
-const effectsAt = body.indexOf('data-tab="effects"');
-if (monsterPortraitAt < monsterMainAt || !body.includes('data-tab="effects"')
-  || !body.includes('data-action="toggleCondition" data-condition="{{condition.key}}"')
-  || !body.includes('data-action="removeEffect" data-effect-id="{{effect.id}}"')
-  || !body.includes('data-action="addEffect"') || effectsAt < 0) {
+const effectsInclude = '{{> "systems/becmi/templates/actor/parts/effects.hbs"}}';
+const effectsAt = body.indexOf(effectsInclude);
+const monsterEffectsAt = body.indexOf(effectsInclude, monsterMainAt);
+const effectsPartial = await readFile(new URL("../templates/actor/parts/effects.hbs", import.meta.url), "utf8");
+if (monsterPortraitAt < monsterMainAt || effectsAt < 0 || monsterEffectsAt < 0
+  || !effectsPartial.includes('data-tab="effects"')
+  || !effectsPartial.includes('data-action="toggleCondition" data-condition="{{condition.key}}"')
+  || !effectsPartial.includes('data-action="removeEffect" data-effect-id="{{effect.id}}"')
+  || !effectsPartial.includes('data-action="addEffect"')) {
   throw new Error("monster artwork editing or the effects/conditions tab is missing");
 }
 const equipmentPartial = await readFile(new URL("../templates/actor/parts/equipment.hbs", import.meta.url), "utf8");
 if (!equipmentPartial.includes('data-action="itemAttack"')
   || !equipmentPartial.includes('data-action="itemAttackOnly"')
   || !equipmentPartial.includes('data-action="itemDamage"')
-  || !equipmentPartial.includes("BECMI.rolls.attackAndDamage")) {
-  throw new Error("equipment partial must expose combined, attack-only and damage buttons");
+  || !equipmentPartial.includes("BECMI.rolls.attackAndDamage")
+  || !equipmentPartial.includes('data-action="itemDelete" data-item-id="{{item.id}}" {{#unless ../../editable}}disabled{{/unless}}')) {
+  throw new Error("equipment partial must expose attacks and an edit-mode item delete button");
 }
 const rolled = [];
 sheet.actor = {
@@ -468,13 +495,17 @@ if (casts.length !== 1 || slotUpdates.length !== 1
   || slotUpdates[0]["system.spellbook.used"]?.[slot] !== true) {
   throw new Error(`a free slot was not consumed: ${JSON.stringify({ casts, slotUpdates })}`);
 }
+sheet.actor.system.spellbook.used = { [slot]: true };
 sheet.editable = false;
 slotUpdates.length = 0;
 await actions.restSpells.call(sheet);
 if (slotUpdates.length || chats.length) throw new Error("a non-owner rested spells");
 sheet.editable = true;
 await actions.restSpells.call(sheet);
-if (slotUpdates.length !== 1 || Object.keys(slotUpdates[0]["system.spellbook.used"] ?? {}).length
+// An empty object is dropped by Foundry's update expansion: Rest must send an
+// explicit deletion key for every spent slot.
+if (slotUpdates.length !== 1
+  || slotUpdates[0]["system.spellbook.used"]?.[`-=${slot}`] !== null
   || chats.length !== 1) {
   throw new Error(`rest did not clear slots and log to chat: ${JSON.stringify({ slotUpdates, chats })}`);
 }

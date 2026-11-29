@@ -60,7 +60,7 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, options = {}) {
     super(options);
     this.actor = actor;
-    this.state = initialState(actor);
+    this.wizardState = initialState(actor);
     this.activeStep = "identity";
     this.structuralChange = false;
   }
@@ -101,7 +101,7 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Read the current form without writing anything to the Actor. */
   #readForm(form) {
     if (!form) return;
-    const state = this.state;
+    const state = this.wizardState;
     const value = (name, fallback) => {
       const field = form.querySelector(`[name="${name}"]`);
       if (!field) return fallback;
@@ -158,15 +158,15 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
-    const plan = buildCharacterPlan({ ...this.state });
-    const adjusted = applyCreationSwap(this.state.classKey, this.state.abilities, this.state.swapCount);
+    const plan = buildCharacterPlan({ ...this.wizardState });
+    const adjusted = applyCreationSwap(this.wizardState.classKey, this.wizardState.abilities, this.wizardState.swapCount);
     const issues = plan.issues.map((entry) => ({
       ...entry,
       label: game.i18n.format(`BECMI.wizard.issue.${entry.code}`, entry.params)
     }));
 
     context.actorName = this.actor?.name ?? "";
-    context.state = this.state;
+    context.state = this.wizardState;
     context.plan = plan;
     context.issues = issues;
     context.steps = WIZARD_STEPS.map((key) => ({
@@ -186,16 +186,16 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     context.abilityRows = ABILITY_KEYS.map((key) => ({
       key,
       label: game.i18n.localize(`BECMI.abilities.${key}`),
-      score: this.state.abilities[key],
-      adjustment: adjustment(this.state.abilities[key]) ?? 0,
+      score: this.wizardState.abilities[key],
+      adjustment: adjustment(this.wizardState.abilities[key]) ?? 0,
       adjusted: adjusted.scores[key]
     }));
     context.adjustments = abilityAdjustments(adjusted.scores);
-    context.purchase = purchaseSummary(this.state.items);
-    const selectedItems = new Set(this.state.items);
+    context.purchase = purchaseSummary(this.wizardState.items);
+    const selectedItems = new Set(this.wizardState.items);
     context.itemGroups = ITEM_GROUPS.map(([key, label]) => ({
       key, label: game.i18n.localize(label),
-      items: availableStartingItems(this.state.classKey)
+      items: availableStartingItems(this.wizardState.classKey)
         .filter((item) => item.group === key)
         .map((item) => ({ ...item, selected: selectedItems.has(item.name) }))
     })).filter((group) => group.items.length);
@@ -229,11 +229,11 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#readForm(this.element);
     const rolls = Array.from({ length: 6 }, () => CharacterWizard.#rollThreeDice());
     const result = scoresFromRolls(await Promise.all(rolls));
-    this.state.abilities = result.scores;
-    this.state.swapCount = 0;
-    this.state.hpManual = false;
-    this.state.hp = startingHpFor(this.state.classKey, result.scores.con, Math.random,
-      { startAtMaximum: this.state.hpMode === "maximum" }).gain || 1;
+    this.wizardState.abilities = result.scores;
+    this.wizardState.swapCount = 0;
+    this.wizardState.hpManual = false;
+    this.wizardState.hp = startingHpFor(this.wizardState.classKey, result.scores.con, Math.random,
+      { startAtMaximum: this.wizardState.hpMode === "maximum" }).gain || 1;
     this.structuralChange = false;
     await this.render();
   }
@@ -241,49 +241,49 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #applySwap(event, target) {
     this.#readForm(this.element);
     const input = this.element.querySelector('[name="swapCount"]');
-    const value = target.dataset.swaps ?? input?.value ?? this.state.swapCount;
-    this.state.swapCount = Math.max(0, Math.floor(Number(value) || 0));
+    const value = target.dataset.swaps ?? input?.value ?? this.wizardState.swapCount;
+    this.wizardState.swapCount = Math.max(0, Math.floor(Number(value) || 0));
     this.structuralChange = false;
     await this.render();
   }
 
   static async #resetSwap() {
     this.#readForm(this.element);
-    this.state.swapCount = 0;
+    this.wizardState.swapCount = 0;
     this.structuralChange = false;
     await this.render();
   }
 
   static async #rollHp() {
     this.#readForm(this.element);
-    const cls = getRCClass(this.state.classKey);
+    const cls = getRCClass(this.wizardState.classKey);
     if (!cls) {
       ui.notifications.warn(game.i18n.localize("BECMI.wizard.chooseClassFirst"));
       return;
     }
-    const conAdj = adjustment(this.state.abilities.con) ?? 0;
-    if (this.state.hpMode === "maximum") {
-      this.state.hp = Math.max(1, cls.hitDie + conAdj);
+    const conAdj = adjustment(this.wizardState.abilities.con) ?? 0;
+    if (this.wizardState.hpMode === "maximum") {
+      this.wizardState.hp = Math.max(1, cls.hitDie + conAdj);
     } else {
       const roll = await new Roll(`1d${cls.hitDie}`).evaluate();
-      this.state.hp = Math.max(1, Number(roll.total) + conAdj);
+      this.wizardState.hp = Math.max(1, Number(roll.total) + conAdj);
     }
-    this.state.hpManual = true;
+    this.wizardState.hpManual = true;
     this.structuralChange = false;
     await this.render();
   }
 
   static async #useLanguages() {
     this.#readForm(this.element);
-    const plan = buildCharacterPlan({ ...this.state });
-    this.state.languages = plan.preview.languages.languages.join(", ");
+    const plan = buildCharacterPlan({ ...this.wizardState });
+    this.wizardState.languages = plan.preview.languages.languages.join(", ");
     this.structuralChange = false;
     await this.render();
   }
 
   static async #rollMoney() {
     this.#readForm(this.element);
-    this.state.goldRolls = await CharacterWizard.#rollThreeDice();
+    this.wizardState.goldRolls = await CharacterWizard.#rollThreeDice();
     this.structuralChange = false;
     await this.render();
   }
@@ -306,7 +306,7 @@ export class CharacterWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #apply() {
     this.#readForm(this.element);
-    const plan = buildCharacterPlan({ ...this.state });
+    const plan = buildCharacterPlan({ ...this.wizardState });
     if (plan.blocking) {
       ui.notifications.warn(game.i18n.localize("BECMI.notification.wizardBlocked"));
       this.activeStep = "review";

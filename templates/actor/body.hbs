@@ -460,45 +460,7 @@
   </table>
 </section>
 
-<!-- ============================ EFFECTS / CONDITIONS ============================ -->
-<section class="becmi-tab-panel{{#if (eq activeTab "effects")}} is-active{{/if}}" data-tab="effects">
-  <h2 class="becmi-section-title">{{localize 'BECMI.sheet.tab.effects'}}</h2>
-  <div class="becmi-scroll-y">
-    <h3 class="becmi-subtitle">{{localize 'BECMI.effects.active'}}</h3>
-    <ul class="becmi-items">
-      {{#each activeEffects as |effect|}}
-      <li class="becmi-item">
-        {{#if effect.icon}}<img class="becmi-effect-icon" src="{{effect.icon}}" alt=""> {{/if}}
-        <span class="becmi-item-name">{{effect.name}}</span>
-        {{#if effect.rounds}}<span class="becmi-badge">{{effect.rounds}} {{localize 'BECMI.effects.rounds'}}</span>{{/if}}
-        <button type="button" class="becmi-roll" data-action="removeEffect" data-effect-id="{{effect.id}}" title="{{localize 'BECMI.effects.remove'}}">×</button>
-      </li>
-      {{else}}
-      <li class="becmi-empty">{{localize 'BECMI.sheet.empty'}}</li>
-      {{/each}}
-    </ul>
-
-    <h3 class="becmi-subtitle">{{localize 'BECMI.effects.conditions'}}</h3>
-    <div class="becmi-condition-grid">
-      {{#each conditionRows as |condition|}}
-      <button type="button" class="becmi-condition{{#if condition.active}} is-active{{/if}}"
-        data-action="toggleCondition" data-condition="{{condition.key}}" aria-pressed="{{condition.active}}"
-        title="{{condition.description}}">
-        <img src="{{condition.icon}}" alt="">
-        <span>{{condition.label}}</span>
-      </button>
-      {{/each}}
-    </div>
-
-    <h3 class="becmi-subtitle">{{localize 'BECMI.effects.custom'}}</h3>
-    <div class="becmi-grid becmi-grid--combat">
-      <div class="becmi-field"><label>{{localize 'BECMI.labels.name'}}</label><input data-effect-name type="text" placeholder="{{localize 'BECMI.effects.custom'}}"></div>
-      <div class="becmi-field"><label>{{localize 'BECMI.effects.acModifier'}}</label><input data-effect-ac type="number" value="0" title="{{localize 'BECMI.effects.acHint'}}"></div>
-      <div class="becmi-field"><label>{{localize 'BECMI.effects.rounds'}}</label><input data-effect-rounds type="number" value="10" min="1"></div>
-      <button type="button" class="becmi-roll" data-action="addEffect">{{localize 'BECMI.effects.add'}}</button>
-    </div>
-  </div>
-</section>
+{{> "systems/becmi/templates/actor/parts/effects.hbs"}}
 
 <!-- ============================ NOTES ============================ -->
 <section class="becmi-tab-panel{{#if (eq activeTab "notes")}} is-active{{/if}}" data-tab="notes">
@@ -637,6 +599,7 @@
   </div>
 </section>
 {{/if}}
+{{> "systems/becmi/templates/actor/parts/effects.hbs"}}
 {{/if}}
 
 

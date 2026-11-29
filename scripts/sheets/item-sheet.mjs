@@ -28,7 +28,8 @@ export class BECMIItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       sendToChat: BECMIItemSheet.#sendToChat,
       applyClass: BECMIItemSheet.#applyClass,
       toggleEditMode: BECMIItemSheet.#toggleEditMode,
-      toggleDarkMode: BECMIItemSheet.#toggleDarkMode
+      toggleDarkMode: BECMIItemSheet.#toggleDarkMode,
+      editImage: BECMIItemSheet.#editImage
     }
   }, { inplace: false }));
 
@@ -99,6 +100,19 @@ export class BECMIItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     await setDarkMode(dark);
     applySheetTheme(this.element, dark);
     await this.render();
+  }
+
+  /** Open Foundry v14's FilePicker for the item thumbnail. */
+  static async #editImage(event, target) {
+    if (!this.isEditable || !this.editMode) return;
+    const FilePicker = foundry.applications.apps?.FilePicker;
+    if (!FilePicker || !this.document?.update) return;
+    const picker = new FilePicker({
+      type: "image",
+      current: this.document.img ?? "",
+      callback: (choice) => this.document.update({ img: choice })
+    });
+    return picker.render(true);
   }
 
   static async #onSubmit(event, form, formData) {

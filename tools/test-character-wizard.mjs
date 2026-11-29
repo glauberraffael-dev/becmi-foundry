@@ -8,6 +8,10 @@ import assert from "node:assert/strict";
 class FakeApplicationV2 {
   static DEFAULT_OPTIONS = { actions: {} };
 
+  // ApplicationV2 exposes a read-only render state. Shadowing it with wizard
+  // data throws in Foundry, so the fake must behave the same way.
+  get state() { return { status: "created" }; }
+
   constructor() {
     this.element = {
       classList: { toggle() {} },
@@ -99,26 +103,26 @@ await actions.switchStep.call(wizard, {}, { dataset: { step: "invalid" } });
 assert.equal(wizard.activeStep, "identity");
 
 await actions.rollAbilities.call(wizard, {}, {});
-assert.equal(wizard.state.abilities.str, 9);
-assert.equal(wizard.state.abilities.cha, 9);
-assert.equal(wizard.state.swapCount, 0);
+assert.equal(wizard.wizardState.abilities.str, 9);
+assert.equal(wizard.wizardState.abilities.cha, 9);
+assert.equal(wizard.wizardState.swapCount, 0);
 
 await actions.rollMoney.call(wizard, {}, {});
-assert.deepEqual(wizard.state.goldRolls, [3, 3, 3]);
+assert.deepEqual(wizard.wizardState.goldRolls, [3, 3, 3]);
 
-wizard.state.classKey = "fighter";
-wizard.state.abilities = { str: 14, int: 12, wis: 12, dex: 12, con: 13, cha: 10 };
-wizard.state.swapCount = 0;
-wizard.state.hpMode = "rolled";
-wizard.state.hpManual = false;
+wizard.wizardState.classKey = "fighter";
+wizard.wizardState.abilities = { str: 14, int: 12, wis: 12, dex: 12, con: 13, cha: 10 };
+wizard.wizardState.swapCount = 0;
+wizard.wizardState.hpMode = "rolled";
+wizard.wizardState.hpManual = false;
 await actions.rollHp.call(wizard, {}, {});
-assert.equal(wizard.state.hp, 9);
-assert.equal(wizard.state.hpManual, true);
+assert.equal(wizard.wizardState.hp, 9);
+assert.equal(wizard.wizardState.hpManual, true);
 
 await actions.useLanguages.call(wizard, {}, {});
-assert.equal(wizard.state.languages, "Common, Lawful tongue");
+assert.equal(wizard.wizardState.languages, "Common, Lawful tongue");
 
-wizard.state = {
+wizard.wizardState = {
   name: "Hero", player: "Tester", race: "Human", alignment: "lawful", classKey: "fighter",
   abilities: { str: 14, int: 12, wis: 12, dex: 12, con: 13, cha: 10 },
   swapCount: 0, hpMode: "rolled", hp: 9, hpManual: true, goldRolls: [4, 4, 4],

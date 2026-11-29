@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.43
+
+- Fixed four issues found during the full live sheet playtest on Foundry v14:
+  **Rest — Clear Used Slots** now actually clears spell slots (Foundry drops an
+  empty object update, so each slot is removed with its explicit `-=` key);
+  the **Delete Item** button on the Equipment tab is enabled again in edit mode
+  (the template now reads `editable` from the sheet context, not from the item);
+  the character wizard opens on v14 (its transient data no longer shadows the
+  read-only `ApplicationV2.state` getter); and monster sheets now render the
+  shared Effects & Conditions panel instead of showing an empty tab.
+- Portrait and item thumbnail editing now open Foundry v14's FilePicker and
+  save the selected image, replacing a `data-action` that core no longer
+  registers. Regression tests cover all five fixes.
+
 ## 0.1.42
 
 - Corrected the AC sign on spell conditions found during the v0.1.41 live
