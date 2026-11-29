@@ -390,7 +390,12 @@ export class MonsterData extends foundry.abstract.TypeDataModel {
           max: new f.NumberField({ initial: 1, integer: true, min: 0 })
         }),
         // Monsters use the fighter attack column by Hit Dice for their macros.
-        thac0: new f.NumberField({ initial: 19, integer: true, min: 1, max: 40 })
+        thac0: new f.NumberField({ initial: 19, integer: true, min: 1, max: 40 }),
+        // The shared Effects tab writes the same AC fields as characters.
+        // Monster base AC lives at system.ac, so these are folded into it.
+        acBonus: new f.NumberField({ initial: 0, integer: true }),
+        acOverride: new f.NumberField({ initial: null, nullable: true, integer: true }),
+        acVsMissiles: new f.NumberField({ initial: null, nullable: true, integer: true })
       }),
       terrain: new f.StringField({ initial: "", label: "BECMI.labels.terrain" }),
       monsterType: new f.StringField({ initial: "" }),
@@ -415,6 +420,16 @@ export class MonsterData extends foundry.abstract.TypeDataModel {
     // Current HP is the token-tracked value; never let it exceed the maximum.
     this.attributes.hp.value = Math.min(this.attributes.hp.value, this.attributes.hp.max);
     this.attributes.thac0 = monsterThac0(this.hd);
+    // Conditions and custom effects target system.attributes.acBonus, which is
+    // shared with characters. Monsters store their base AC at system.ac, so
+    // resolve the modifiers into that displayed/rolled value here. The source
+    // value is untouched: prepareDerivedData always starts from saved data.
+    const baseAc = Number(this._source?.ac ?? this.ac);
+    const bonus = Number(this.attributes.acBonus) || 0;
+    const override = this.attributes.acOverride;
+    this.ac = (override !== null && override !== undefined && Number.isFinite(Number(override)))
+      ? Number(override)
+      : (Number.isFinite(baseAc) ? baseAc : 9) - bonus;
     const targets = monsterSaveTargets(this.saveAs, this.hd) ?? {};
     const itemBonuses = equippedSaveBonuses(this.parent?.items ?? []);
     for (const key of RC.saveIds) {

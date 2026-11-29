@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.45
+
+- Fixed a second issue exposed by the v0.1.44 live playtest: the shared Effects
+  & Conditions panel now works on monster sheets too. Conditions and custom AC
+  effects write `system.attributes.acBonus`/`acOverride`, which monsters now
+  fold into their top-level `system.ac` during preparation, so Protection from
+  Evil, Blinded, Shield and custom modifiers change the monster's displayed AC.
+  Regression tests cover bonuses, penalties, overrides and repeated preparation.
+
 ## 0.1.44
 
 - Hotfix: the shared Effects & Conditions partial introduced in 0.1.43 is now

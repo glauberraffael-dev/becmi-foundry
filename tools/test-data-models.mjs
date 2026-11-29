@@ -193,11 +193,16 @@ console.log("Spell AC override and movement multiplier OK.");
 // Monster saves are derived from the RC stat block, not left at the schema
 // default of 10. Ambiguous OCR text falls back to its first readable class.
 const monster = {
+  ac: 9,
+  _source: { ac: 9 },
   hd: "7",
   hp: 32,
   saveAs: "F7",
   saves: { deathRay: 10, magicWand: 10, paralysis: 10, breath: 10, spells: 10 },
-  attributes: { hp: { value: 31, max: 0 }, thac0: 19 }
+  attributes: {
+    hp: { value: 31, max: 0 }, thac0: 19,
+    acBonus: 0, acOverride: null, acVsMissiles: null
+  }
 };
 actorModels.MonsterData.prototype.prepareDerivedData.call(monster);
 const expectedSaves = { deathRay: 8, magicWand: 9, paralysis: 10, breath: 11, spells: 12 };
@@ -215,3 +220,27 @@ if (monster.saves.deathRay !== 8) {
   throw new Error("Ambiguous monster Save As did not fall back to its first class");
 }
 console.log("MonsterData derives saving throws and HP mirror OK.");
+
+// Monster AC uses the same effect fields as characters while its base value
+// stays at system.ac. Preparation must fold bonuses in once, never stack them.
+monster.saveAs = "F7";
+monster.attributes.acBonus = 2;
+actorModels.MonsterData.prototype.prepareDerivedData.call(monster);
+if (monster.ac !== 7) {
+  throw new Error(`Monster AC with +2 bonus expected 7, got ${monster.ac}`);
+}
+actorModels.MonsterData.prototype.prepareDerivedData.call(monster);
+if (monster.ac !== 7) {
+  throw new Error(`Repeated preparation must not stack the monster AC bonus, got ${monster.ac}`);
+}
+monster.attributes.acBonus = -4;
+actorModels.MonsterData.prototype.prepareDerivedData.call(monster);
+if (monster.ac !== 13) {
+  throw new Error(`Monster AC with -4 penalty expected 13, got ${monster.ac}`);
+}
+monster.attributes.acOverride = 4;
+actorModels.MonsterData.prototype.prepareDerivedData.call(monster);
+if (monster.ac !== 4) {
+  throw new Error(`Shield must override monster AC to 4, got ${monster.ac}`);
+}
+console.log("MonsterData folds condition AC bonuses and overrides OK.");
