@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.44
+
+- Hotfix: the shared Effects & Conditions partial introduced in 0.1.43 is now
+  registered with `loadTemplates`, so character, NPC and monster sheets render
+  on Foundry v14. A regression check now verifies every actor partial is
+  preloaded.
+
 ## 0.1.43
 
 - Fixed four issues found during the full live sheet playtest on Foundry v14:

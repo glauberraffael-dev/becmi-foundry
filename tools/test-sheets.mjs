@@ -288,12 +288,15 @@ const effectsInclude = '{{> "systems/becmi/templates/actor/parts/effects.hbs"}}'
 const effectsAt = body.indexOf(effectsInclude);
 const monsterEffectsAt = body.indexOf(effectsInclude, monsterMainAt);
 const effectsPartial = await readFile(new URL("../templates/actor/parts/effects.hbs", import.meta.url), "utf8");
+const bootstrap = await readFile(new URL("../scripts/becmi.mjs", import.meta.url), "utf8");
 if (monsterPortraitAt < monsterMainAt || effectsAt < 0 || monsterEffectsAt < 0
   || !effectsPartial.includes('data-tab="effects"')
   || !effectsPartial.includes('data-action="toggleCondition" data-condition="{{condition.key}}"')
   || !effectsPartial.includes('data-action="removeEffect" data-effect-id="{{effect.id}}"')
-  || !effectsPartial.includes('data-action="addEffect"')) {
-  throw new Error("monster artwork editing or the effects/conditions tab is missing");
+  || !effectsPartial.includes('data-action="addEffect"')
+  || !bootstrap.includes('"systems/becmi/templates/actor/parts/effects.hbs"')
+  || !bootstrap.includes('"systems/becmi/templates/actor/parts/equipment.hbs"')) {
+  throw new Error("monster artwork editing, the effects tab, or its template preload is missing");
 }
 const equipmentPartial = await readFile(new URL("../templates/actor/parts/equipment.hbs", import.meta.url), "utf8");
 if (!equipmentPartial.includes('data-action="itemAttack"')
