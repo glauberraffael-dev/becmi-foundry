@@ -187,7 +187,9 @@ const originalDialog = globalThis.foundry.applications.api.DialogV2;
 globalThis.foundry.applications.api.DialogV2 = {
   async wait(config) {
     dialogConfigs.push(config);
-    return config.buttons[0].callback(); // "Roll new level's Hit Die"
+    const button = config.buttons[0];
+    // Mirror DialogV2._onSubmit: a null callback falls back to the action.
+    return (await button.callback()) ?? button.action;
   }
 };
 const singleRoll = levelUpActor();
@@ -205,6 +207,9 @@ if (dialogConfigs.length !== 1 || dialogConfigs[0].buttons.map((button) => butto
 }
 if (!dialogConfigs[0].content.includes("BECMI.levelUp.rerollAll")) {
   throw new Error("the level-up dialog does not explain the reroll-all choice");
+}
+if (dialogConfigs[0].buttons.at(-1).callback() !== "cancel") {
+  throw new Error("the decide-later button must resolve as cancel before the DialogV2 action fallback");
 }
 
 const rerollLow = levelUpActor();
@@ -227,7 +232,10 @@ if (getProperty(rerollHigh, "system.attributes.hp.max") !== 18
 
 const postponed = levelUpActor();
 globalThis.foundry.applications.api.DialogV2 = {
-  async wait(config) { return config.buttons.at(-1).callback(); }
+  async wait(config) {
+    const button = config.buttons.at(-1);
+    return (await button.callback()) ?? button.action;
+  }
 };
 if (await advanceActorLevels(postponed, { targetLevel: 2, announce: false, prompt: true }) !== 0
   || getProperty(postponed, "system.attributes.level") !== 1

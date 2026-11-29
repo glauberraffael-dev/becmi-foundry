@@ -366,7 +366,8 @@ export async function promptLevelUpHitPoints(actor, { from, to, className = "", 
       {
         action: "cancel",
         label: levelUpLabel("BECMI.levelUp.cancel"),
-        callback: () => null
+        // DialogV2 falls back to action when a callback returns null.
+        callback: () => "cancel"
       }
     ],
     rejectClose: false
@@ -413,7 +414,7 @@ export async function advanceActorLevels(
       className: info.name ?? "",
       hitDie: getProperty(actor.system, "attributes.hd") ?? info.hitDice ?? ""
     });
-    if (mode == null) return 0;
+    if (mode == null || mode === "cancel") return 0;
   }
   if (mode !== "reroll") mode = "level";
 

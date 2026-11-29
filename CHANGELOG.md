@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.40
+
+- Fixed a v14 playtest bug where **Decide later** in the level-up dialog advanced
+  the Actor anyway. `DialogV2.wait` falls back to the button action when a
+  callback returns `null`, so the cancel choice now resolves explicitly and the
+  advancement helper treats it as a no-op.
+- Updated the integration smoke test to reproduce Foundry's callback/action
+  fallback, preventing this regression from returning.
+
 ## 0.1.39
 
 - Level-ups now open a dialog asking whether to roll only the new level's Hit
