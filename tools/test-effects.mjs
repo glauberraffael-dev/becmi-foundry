@@ -44,8 +44,11 @@ check(shield.changes.some((change) => change.key === "system.attributes.acOverri
 check(shield.changes.some((change) => change.key === "system.attributes.acVsMissiles"
   && change.value === "2"), "Shield must override missile AC to 2");
 check(BECMI_CONDITIONS.protectedEvil.changes.some((change) =>
-  change.key === "system.attributes.acBonus" && change.value === "-1"),
+  change.key === "system.attributes.acBonus" && change.value === "1"),
   "Protection from Evil must lower the numeric AC by one");
+check(BECMI_CONDITIONS.blinded.changes.some((change) =>
+  change.key === "system.attributes.acBonus" && change.value === "-4"),
+  "Blinded must raise the numeric AC by four");
 check(BECMI_CONDITIONS.blessed.changes.some((change) =>
   change.key === "system.attributes.attackBonus" && change.value === "1"),
   "Bless must add +1 to attacks");

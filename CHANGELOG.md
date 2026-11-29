@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.42
+
+- Corrected the AC sign on spell conditions found during the v0.1.41 live
+  playtest. Protection from Evil now improves AC by one and Blinded now
+  worsens AC by four, matching the printed penalties and the descending-AC
+  formula used by gear and custom effects.
+- The custom effect **AC modifier** hint now states that a positive value
+  improves Armor Class. Added regression checks for both conditions so the
+  sign cannot silently flip again.
+
 ## 0.1.41
 
 - The main attack button now rolls **attack and damage together** on a hit.

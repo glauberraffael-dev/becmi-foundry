@@ -813,7 +813,7 @@
   "BECMI.effects.remove": "Remove effect",
   "BECMI.effects.rounds": "rounds",
   "BECMI.effects.acModifier": "AC modifier",
-  "BECMI.effects.acHint": "BECMI AC is descending; a negative modifier improves Armor Class.",
+  "BECMI.effects.acHint": "BECMI AC is descending; a positive modifier improves Armor Class.",
   "BECMI.conditions.shielded": "Shielded",
   "BECMI.conditions.protectedEvil": "Protection from Evil",
   "BECMI.conditions.blessed": "Blessed",

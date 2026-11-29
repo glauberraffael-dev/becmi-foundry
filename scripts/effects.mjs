@@ -30,7 +30,7 @@ export const BECMI_CONDITIONS = Object.freeze({
     description: "Protection from Evil: +1 AC and +1 saving throws.",
     rounds: 12,
     changes: [
-      { key: "system.attributes.acBonus", mode: ADD, value: "-1" },
+      { key: "system.attributes.acBonus", mode: ADD, value: "1" },
       ...saves(+1)
     ],
     statuses: ["blessed"]
@@ -129,7 +129,7 @@ export const BECMI_CONDITIONS = Object.freeze({
     rounds: 10,
     changes: [
       { key: "system.attributes.attackBonus", mode: ADD, value: "-4" },
-      { key: "system.attributes.acBonus", mode: ADD, value: "4" }
+      { key: "system.attributes.acBonus", mode: ADD, value: "-4" }
     ],
     statuses: ["blind"]
   },
