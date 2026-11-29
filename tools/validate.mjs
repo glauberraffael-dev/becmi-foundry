@@ -342,8 +342,27 @@ for (const action of ["rollAttack", "rollDamage", "rollFormula", "castSpell"]) {
 const actorBody = await readFile(join(root, "templates/actor/body.hbs"), "utf8");
 if (!actorBody.includes("data-target-ac")) note("actor sheet: missing target AC input");
 if (!actorBody.includes("becmi-saves-scroll")) note("actor sheet: saves table is missing its scroll container");
+if (!actorBody.includes('data-tab="creation"') || !actorBody.includes("becmi-creation-panel")) {
+  note("actor sheet: creation tab is missing");
+}
+if (actorBody.includes("data-xp-input=") || actorBody.includes('data-tab="xp"')
+  || actorBody.includes('data-action="calculateXp"')) {
+  note("actor sheet: XP calculator was not removed");
+}
+const actorSheetLayoutSource = await readFile(join(root, "scripts/sheets/actor-sheet.mjs"), "utf8");
+if (!actorSheetLayoutSource.includes('["creation", "BECMI.sheet.tab.creation"]')) {
+  note("actor-sheet.mjs: creation tab is not registered");
+}
+if (actorSheetLayoutSource.includes('["xp",') || actorSheetLayoutSource.includes("calculateXp:")) {
+  note("actor-sheet.mjs: XP calculator tab/action is still registered");
+}
+const headerTemplate = await readFile(join(root, "templates/actor/header.hbs"), "utf8");
+if (!headerTemplate.includes("data-xp-next")) note("actor sheet: derived xpNext field is missing");
 const css = await readFile(join(root, "styles/becmi.css"), "utf8");
 if (!css.includes(".becmi-saves-scroll")) note("CSS: missing stable saves container styles");
+if (!css.includes(".becmi-creation-panel")) note("CSS: missing dark creation panel styles");
+if (!css.includes("width: 96px")) note("CSS: portrait was not enlarged");
+if (!css.includes(".becmi-table--saves input")) note("CSS: compact saves styles are missing");
 
 // --- Automatic level-up, class abilities and scrolling ----------------------
 const integrationsSource = await readFile(join(root, "scripts/integrations.mjs"), "utf8");

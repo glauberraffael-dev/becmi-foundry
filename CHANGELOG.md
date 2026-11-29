@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.38
+
+- Removed the interactive **XP Calculator** tab from the character sheet after
+  playtest feedback. Rules Cyclopedia award math remains in `rules-rc.mjs`, and
+  `xpNext` plus automatic level advancement stay derived behind the sheet.
+- Added a dedicated dark **Creation** tab. The guided wizard, quick generator
+  and level-up action moved there, leaving the play sheet uncluttered.
+- Enlarged the character portrait from 64px to 96px and made the saving-throw
+  table visibly smaller while keeping every save, modifier and roll button.
+- Updated validation and smoke tests to require the new layout and to reject
+  any reintroduction of the sheet calculator.
+
 ## 0.1.37
 
 - Added a **Crafting** panel to the Treasure tab with Rules Cyclopedia chapter 16

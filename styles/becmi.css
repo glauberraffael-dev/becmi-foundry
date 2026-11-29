@@ -190,8 +190,8 @@
 }
 
 .becmi-portrait {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   object-fit: cover;
   border: 2px solid var(--becmi-border);
   border-radius: 3px;
@@ -207,12 +207,12 @@
   position: absolute;
   right: -4px;
   bottom: -4px;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
   line-height: 1;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--becmi-paper);
   background: var(--becmi-ink);
   border: 1px solid var(--becmi-border);
@@ -498,6 +498,45 @@
   border-color: var(--becmi-border);
 }
 
+/* Creation lives in its own tab and uses a dark card, like the wizard window,
+   so setup actions stay visually separate from the play sheet. */
+.becmi-creation-panel {
+  max-width: 48rem;
+  padding: 0.75rem;
+  border: 2px solid #2b2620;
+  border-radius: 4px;
+  background: #1a1714;
+  color: #f5f2ea;
+}
+
+.becmi-creation-panel .becmi-section-title,
+.becmi-creation-panel h2,
+.becmi-creation-panel h3 {
+  color: #f5f2ea;
+  border-bottom-color: #d8d2c6;
+}
+
+.becmi-creation-panel .becmi-hint {
+  color: #c9c2b5;
+}
+
+.becmi-creation-panel .becmi-roll {
+  background: #f5f2ea;
+  border-color: #f5f2ea;
+  color: #1a1714;
+}
+
+.becmi-creation-panel .becmi-roll:hover {
+  background: #c9c2b5;
+}
+
+.becmi-creation-panel .becmi-roll:disabled {
+  background: #4a443c;
+  border-color: #4a443c;
+  color: #c9c2b5;
+  cursor: not-allowed;
+}
+
 /* ------------------------------------------------------- sidebar / layout */
 .becmi-layout {
   display: grid;
@@ -609,7 +648,7 @@
 }
 
 .becmi-saves-scroll .becmi-table--saves {
-  min-width: 34rem;
+  min-width: 27rem;
 }
 
 @container becmi-panels (max-width: 52rem) {
@@ -698,9 +737,28 @@
 
 .becmi-table--attributes td:nth-child(2),
 .becmi-table--attributes td:nth-child(3),
-.becmi-table--saves td,
 .becmi-table--skills td {
   width: 5.5rem;
+}
+
+/* Playtest feedback: saves stay visible but occupy much less vertical space. */
+.becmi-table--saves {
+  font-size: 0.82rem;
+}
+
+.becmi-table--saves th,
+.becmi-table--saves td {
+  padding: 0.05rem 0.15rem;
+}
+
+.becmi-table--saves td {
+  width: 4.25rem;
+}
+
+.becmi-table--saves input {
+  height: auto;
+  padding: 0.05rem;
+  font-size: 0.78rem;
 }
 
 .becmi-table--mastery input,

@@ -224,6 +224,12 @@ for (const action of ["rollTreasure", "rollMagicItem", "rollGemValue", "rollJewe
 if (typeof actions.openWizard !== "function") throw new Error("creation wizard action is not registered");
 if (!body.includes('data-action="openWizard"')) throw new Error("creation wizard button is missing from the sheet");
 for (const marker of [
+  'data-tab="creation"', 'becmi-creation-panel', 'data-action="createCharacter"',
+  'data-action="levelUp"', "BECMI.sheet.creationHint"
+]) {
+  if (!body.includes(marker)) throw new Error(`creation tab is missing ${marker}`);
+}
+for (const marker of [
   'data-tab="encounter"', 'data-action="encounterCheck"', 'data-action="surpriseCheck"',
   'data-action="encounterDistance"', 'data-action="wanderingDistance"',
   'data-action="reactionCheck"', 'data-action="resetReaction"', 'data-action="evasionCheck"',
@@ -404,46 +410,19 @@ if (slotUpdates.length !== 1 || Object.keys(slotUpdates[0]["system.spellbook.use
   throw new Error(`rest did not clear slots and log to chat: ${JSON.stringify({ slotUpdates, chats })}`);
 }
 
-// The XP calculator is transient sheet state: it reads DOM inputs, never
-// submits them as actor fields, and only awards derived XP in edit mode.
-if (!body.includes('data-tab="xp"')
-  || !body.includes('data-action="calculateXp"')
-  || !body.includes('data-action="xpFromHd"')
-  || !body.includes('data-action="awardXp"')
-  || !body.includes('data-xp-input="monsterXp"')
-  || !body.includes('data-xp-input="applyLevelCap"')) {
-  throw new Error("the XP calculator tab, inputs or actions are missing from the sheet");
+// Playtest feedback: the interactive XP calculator is gone. Award math and
+// xpNext stay behind the sheet in the data model and update hooks.
+for (const action of ["calculateXp", "xpFromHd", "awardXp"]) {
+  if (actions[action]) throw new Error(`XP calculator action ${action} is still registered`);
 }
-const xpFields = {
-  '[data-xp-input="monsterXp"]': { value: "1000" },
-  '[data-xp-input="participants"]': { value: "4" },
-  '[data-xp-input="applyPrimeRequisite"]': { checked: false },
-  '[data-xp-input="monsterHd"]': { value: "4" },
-  '[data-xp-input="monsterAsterisks"]': { value: "2" },
-  '[data-xp-input="monsterCount"]': { value: "3" }
-};
-sheet.element = { querySelector: (selector) => xpFields[selector] };
-sheet.xpInputs = {};
-sheet.editMode = false;
-await actions.calculateXp.call(sheet);
-if (sheet.xpInputs.monsterXp !== "1000" || sheet.xpInputs.participants !== "4"
-  || sheet.xpInputs.applyPrimeRequisite !== false) {
-  throw new Error(`XP calculator did not capture its inputs: ${JSON.stringify(sheet.xpInputs)}`);
+if (body.includes('data-tab="xp"') || body.includes("data-xp-input=")
+  || body.includes('data-action="calculateXp"') || body.includes('data-action="awardXp"')
+  || body.includes('data-action="xpFromHd"')) {
+  throw new Error("the XP calculator was not removed from the sheet template");
 }
-await actions.xpFromHd.call(sheet);
-if (sheet.xpInputs.monsterXp !== "525") {
-  throw new Error(`the HD table lookup did not fill monster XP: ${sheet.xpInputs.monsterXp}`);
-}
-const xpUpdates = [];
-sheet.editMode = true;
-sheet.xpResult = { awardedXp: 990, finalXp: 990 };
-sheet.actor = {
-  async update(changes) { xpUpdates.push(changes); }
-};
-await actions.awardXp.call(sheet);
-if (xpUpdates.length !== 1 || xpUpdates[0]["system.attributes.xp"] !== 990
-  || "system.attributes.xpNext" in xpUpdates[0]) {
-  throw new Error(`XP award wrote the wrong fields: ${JSON.stringify(xpUpdates)}`);
+const header = await readFile(new URL("../templates/actor/header.hbs", import.meta.url), "utf8");
+if (!header.includes("data-xp-next") || !header.includes("becmi-derived--readonly")) {
+  throw new Error("the derived, read-only xpNext field is missing from the header");
 }
 
-console.log("Sheet handling OK (drops, invalid payloads, edit/use mode, HP tracking, class field, derived XP, XP calculator, monster rolls, name level, optional mastery and general skills, spell slots and Auto AC).");
+console.log("Sheet handling OK (drops, invalid payloads, edit/use mode, HP tracking, class field, derived XP, creation tab, compact saves, larger portrait, monster rolls, name level, optional mastery and general skills, spell slots and Auto AC).");

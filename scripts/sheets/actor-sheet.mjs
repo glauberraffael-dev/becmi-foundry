@@ -17,10 +17,10 @@ import {
 } from "../travel.mjs";
 import { applySheetTheme, isDarkMode, sanitizeImageUpdate, setDarkMode } from "./preferences.mjs";
 import {
-  RC, SPELL_LISTS, GENERAL_SKILLS, attackRows, adjustment, calculateXpAward,
+  RC, SPELL_LISTS, GENERAL_SKILLS, attackRows, adjustment,
   encounterChance, equippedAcBonus, evasionChance, getRCClass, generalSkillInfo, hpForLevel,
   MAGIC_ITEM_CATEGORIES, masteryData, masteryRanks, masteryWeapon, masteryChoices,
-  monsterAttackRows, monsterSpellcasterInfo, monsterXpValue, movementForLoad, normalizeClassKey,
+  monsterAttackRows, monsterSpellcasterInfo, movementForLoad, normalizeClassKey,
   spellKey, spellSlotsForLevel, spellsFor, TRAVEL_MODES, travelFatigue, travelMilesPerDay,
   treasureTypeInfo, TREASURE_TYPES, turnUndeadColumn
 } from "../rules-rc.mjs";
@@ -34,56 +34,6 @@ const SAVES = ["deathRay", "magicWand", "paralysis", "breath", "spells"];
 /** HP tracking is the only sheet data a player may change in use mode. */
 const TRACKING_FIELDS = new Set(["system.attributes.hp.value"]);
 const HP_FIELDS = ["system.attributes.hp", "system.attributes.hp.value", "system.attributes.hp.max"];
-
-/** Calculator inputs are UI state only; they never become Actor data. */
-const XP_CALC_DEFAULTS = Object.freeze({
-  monsterXp: 0,
-  outcome: "victory",
-  participants: 1,
-  treasureGp: 0,
-  splitTreasure: true,
-  magicCreationGp: 0,
-  magicSaleValueGp: "",
-  goalXp: "",
-  roleplayAwards: 0,
-  exceptionalActions: 0,
-  exceptionalSkillUses: 0,
-  otherXp: 0,
-  applyPrimeRequisite: true,
-  acrobaticMystic: false,
-  mysticTreasureDonated: false,
-  applyLevelCap: true,
-  monsterHd: "",
-  monsterAsterisks: 0,
-  monsterCount: 1
-});
-
-function xpInputValue(element, key, fallback) {
-  const raw = element?.querySelector(`[data-xp-input="${key}"]`)?.value;
-  return raw === undefined || raw === "" ? fallback : raw;
-}
-
-function xpInputChecked(element, key, fallback) {
-  const input = element?.querySelector(`[data-xp-input="${key}"]`);
-  return input ? Boolean(input.checked) : fallback;
-}
-
-function readXpInputs(element, previous = {}) {
-  return Object.fromEntries(Object.entries(XP_CALC_DEFAULTS).map(([key, fallback]) => {
-    const stored = previous[key] ?? fallback;
-    return [key, typeof fallback === "boolean"
-      ? xpInputChecked(element, key, stored)
-      : xpInputValue(element, key, stored)];
-  }));
-}
-
-function xpSoldItems(inputs) {
-  const creationCostGp = Number(inputs.magicCreationGp) || 0;
-  if (creationCostGp <= 0) return [];
-  const sale = inputs.magicSaleValueGp === "" || inputs.magicSaleValueGp === null
-    ? undefined : Number(inputs.magicSaleValueGp) || 0;
-  return [{ creationCostGp, saleValueGp: sale }];
-}
 
 /** Encounter panel inputs are transient DM state, never Actor data. */
 const ENCOUNTER_DEFAULTS = Object.freeze({
@@ -239,7 +189,7 @@ function classUpdateFor(key) {
 const SHEET_TABS = [
   ["main", "BECMI.sheet.tab.main"],
   ["features", "BECMI.sheet.tab.features"],
-  ["xp", "BECMI.sheet.tab.xp"],
+  ["creation", "BECMI.sheet.tab.creation"],
   ["encounter", "BECMI.sheet.tab.encounter"],
   ["travel", "BECMI.sheet.tab.travel"],
   ["treasure", "BECMI.sheet.tab.treasure"],
@@ -383,8 +333,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   sidebarCollapsed = false;
   editMode = false;
   spellPicker = { level: 0, search: "", list: "" };
-  xpInputs = {};
-  xpResult = null;
   encounterInputs = {};
   treasureInputs = {};
   craftingInputs = {};
@@ -453,9 +401,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       openWizard: BECMIActorSheet.#openWizard,
       createCharacter: BECMIActorSheet.#createCharacter,
       levelUp: BECMIActorSheet.#levelUp,
-      calculateXp: BECMIActorSheet.#calculateXp,
-      xpFromHd: BECMIActorSheet.#xpFromHd,
-      awardXp: BECMIActorSheet.#awardXp,
       restSpells: BECMIActorSheet.#restSpells,
       castSpell: BECMIActorSheet.#castSpell,
       memorizeSpell: BECMIActorSheet.#memorizeSpell,
@@ -598,28 +543,12 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const generalEnabled = Boolean(actor.system.generalSkills?.enabled);
     const canGeneral = isCharacter && (generalEnabled || hasGeneralSkillRows(actor));
 
-    // XP calculator inputs are transient sheet state. Only the final award is
-    // written to the Actor, and xpNext stays derived by the data model.
-    const xpInputs = { ...XP_CALC_DEFAULTS, ...(this.xpInputs ?? {}) };
-    const xpClassInfo = flags.classInfo ?? classInfoFromRC(attrs.classKey || attrs.class) ?? {};
-    const xpResult = calculateXpAward({
-      ...xpInputs,
-      classInfo: xpClassInfo,
-      abilities: actor.system.abilities,
-      currentXp: xp,
-      level,
-      magicItemsSold: xpSoldItems(xpInputs)
-    });
-    this.xpResult = xpResult;
-    const xpCalc = {
-      inputs: xpInputs,
-      result: xpResult,
-      canAward: this.isEditable && this.editMode && xpResult.awardedXp > 0,
-      isMystic: xpResult.classKey === "mystic"
-    };
+    // XP awards and the next-level threshold stay behind the sheet: the data
+    // model derives xpNext and the update hook advances levels from XP. The
+    // interactive calculator was removed after playtest feedback.
 
-    // The encounter panel is DM tooling: its inputs stay off the Actor, like
-    // the XP calculator. RollTable lookup is best-effort so an offline or
+    // The encounter panel is DM tooling: its inputs stay off the Actor.
+    // RollTable lookup is best-effort so an offline or
     // partially loaded world still renders the sheet.
     const encounterInputs = { ...ENCOUNTER_DEFAULTS, ...(this.encounterInputs ?? {}) };
     this.encounterInputs = encounterInputs;
@@ -743,7 +672,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       level, xp, classKey, rcClass, isDruid, canCast, monsterSpellcaster, hasSpellsTab,
       spellClassKey, spellLevel, monsterSpellcastingText: casterInfo?.text ?? "",
       canTurn, turnUndeadLevel, nameLevel, nameLevelStored, nameLevelChoices, clericSpellSlots,
-      canThief, canMastery, masteryEnabled, canGeneral, generalEnabled, xpCalc, encounter, travel, treasure, crafting,
+      canThief, canMastery, masteryEnabled, canGeneral, generalEnabled, encounter, travel, treasure, crafting,
       masteryToggleLabel: game.i18n.localize(masteryEnabled
         ? "BECMI.sheet.masteryDisable" : "BECMI.sheet.masteryEnable"),
       generalToggleLabel: game.i18n.localize(generalEnabled
@@ -1431,44 +1360,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // The same helper used by the XP hook: one canonical XP table, HP added
     // once per level and no manual drift in "Next Level XP".
     await advanceActorLevels(this.actor);
-  }
-
-  /** Recalculate from DOM inputs; calculator values are never actor fields. */
-  static async #calculateXp() {
-    this.xpInputs = readXpInputs(this.element, this.xpInputs);
-    await this.render();
-  }
-
-  /** Fill the monster XP field from the RC Hit Dice/asterisk table. */
-  static async #xpFromHd() {
-    this.xpInputs = readXpInputs(this.element, this.xpInputs);
-    const hd = String(this.xpInputs.monsterHd ?? "").trim();
-    if (!hd) {
-      ui.notifications.warn(game.i18n.localize("BECMI.notification.xpHdRequired"));
-      return;
-    }
-    const value = monsterXpValue(hd, this.xpInputs.monsterAsterisks);
-    const count = Math.max(0, Number(this.xpInputs.monsterCount) || 0);
-    this.xpInputs.monsterXp = String(value.xp * count);
-    await this.render();
-  }
-
-  /** Apply only the awarded XP; the automatic hook derives level and xpNext. */
-  static async #awardXp() {
-    if (!this.isEditable || !this.editMode) {
-      ui.notifications.warn(game.i18n.localize("BECMI.notification.editModeRequired"));
-      return;
-    }
-    const result = this.xpResult;
-    if (!result || result.awardedXp <= 0) {
-      ui.notifications.warn(game.i18n.localize("BECMI.notification.noXpAward"));
-      return;
-    }
-    await this.actor.update({ "system.attributes.xp": result.finalXp });
-    ui.notifications.info(game.i18n.format("BECMI.notification.xpAwarded", {
-      amount: result.awardedXp
-    }));
-    this.xpInputs = { ...XP_CALC_DEFAULTS };
   }
 
   static async #restSpells() {
