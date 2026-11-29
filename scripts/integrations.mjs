@@ -312,13 +312,79 @@ export async function refreshActorFromClass(actor) {
   return removed;
 }
 
+function levelUpLabel(key, data = {}) {
+  const i18n = globalThis.game?.i18n;
+  if (i18n?.format) return i18n.format(key, data);
+  if (i18n?.localize) return i18n.localize(key);
+  return key;
+}
+
+function levelUpEscape(value) {
+  if (globalThis.foundry?.utils?.escapeHTML) {
+    return globalThis.foundry.utils.escapeHTML(String(value ?? ""));
+  }
+  return String(value ?? "").replace(/[&<>"]/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+  })[character]);
+}
+
+/**
+ * Ask how a level-up should determine HP. Returns "level" for the single new
+ * Hit Die, "reroll" for every Hit Die, or null to postpone the advancement.
+ */
+export async function promptLevelUpHitPoints(actor, { from, to, className = "", hitDie = "" } = {}) {
+  const dialog = globalThis.foundry?.applications?.api?.DialogV2;
+  if (!dialog?.wait) return "level";
+
+  const content = [
+    `<p>${levelUpEscape(levelUpLabel("BECMI.levelUp.intro", {
+      actor: actor?.name ?? "", from, to
+    }))}</p>`,
+    `<p class="becmi-level-up-meta">${levelUpEscape(levelUpLabel("BECMI.levelUp.subtitle", {
+      className, hitDie
+    }))}</p>`,
+    `<ul class="becmi-level-up-options">`,
+    `<li>${levelUpEscape(levelUpLabel("BECMI.levelUp.levelDie", { die: hitDie }))}</li>`,
+    `<li>${levelUpEscape(levelUpLabel("BECMI.levelUp.rerollAll"))}</li>`,
+    `</ul>`
+  ].join("");
+
+  return dialog.wait({
+    window: { title: levelUpLabel("BECMI.levelUp.title") },
+    content,
+    buttons: [
+      {
+        action: "level",
+        label: levelUpLabel("BECMI.levelUp.levelDieButton"),
+        callback: () => "level"
+      },
+      {
+        action: "reroll",
+        label: levelUpLabel("BECMI.levelUp.rerollAllButton"),
+        callback: () => "reroll"
+      },
+      {
+        action: "cancel",
+        label: levelUpLabel("BECMI.levelUp.cancel"),
+        callback: () => null
+      }
+    ],
+    rejectClose: false
+  });
+}
+
 /**
  * Advance an Actor to the level dictated by its XP, adding HP once per level.
  *
  * The class snapshot is the single source of truth, so the sheet button and the
- * automatic XP hook cannot diverge. Returns the number of levels gained.
+ * automatic XP hook cannot diverge. Real level-ups prompt for the HP method;
+ * headless callers can force one with `hpMode` or disable the dialog. Returns
+ * the number of levels gained.
  */
-export async function advanceActorLevels(actor, { targetLevel, announce = true } = {}) {
+export async function advanceActorLevels(
+  actor,
+  { targetLevel, announce = true, prompt = false, hpMode, rng = Math.random } = {}
+) {
   const info = classInfoFor(actor);
   if (!actor || !info) return 0;
 
@@ -335,11 +401,39 @@ export async function advanceActorLevels(actor, { targetLevel, announce = true }
   const conAdj = Number.isFinite(conScore) ? adjustment(conScore) ?? 0
     : Number(getProperty(actor.system, "attributes.adjustments.con")) || 0;
   const hp = { ...(getProperty(actor.system, "attributes.hp") ?? { value: 0, max: 0 }) };
+  const currentMax = Number(hp.max || 0);
+  const currentHp = Number(hp.value || 0);
 
-  for (let level = current + 1; level <= target; level++) {
-    const gain = hpForLevel(classKey || info.name, level, conAdj).gain;
-    hp.max = Number(hp.max || 0) + gain;
-    hp.value = Number(hp.value || 0) + gain;
+  let mode = hpMode;
+  if (!mode && prompt) {
+    // A closed dialog resolves without a value; treat that as "decide later".
+    mode = await promptLevelUpHitPoints(actor, {
+      from: current,
+      to: target,
+      className: info.name ?? "",
+      hitDie: getProperty(actor.system, "attributes.hd") ?? info.hitDice ?? ""
+    });
+    if (mode == null) return 0;
+  }
+  if (mode !== "reroll") mode = "level";
+
+  if (mode === "reroll") {
+    // Reroll every Hit Die up to the new level. A worse total never lowers the
+    // character: the current maximum is kept and the current HP rises only by
+    // the amount the new maximum actually exceeds it.
+    let total = 0;
+    for (let level = 1; level <= target; level++) {
+      total += hpForLevel(classKey || info.name, level, conAdj, rng).gain;
+    }
+    const increase = Math.max(0, total - currentMax);
+    hp.max = currentMax + increase;
+    hp.value = currentHp + increase;
+  } else {
+    for (let level = current + 1; level <= target; level++) {
+      const gain = hpForLevel(classKey || info.name, level, conAdj, rng).gain;
+      hp.max = Number(hp.max || 0) + gain;
+      hp.value = Number(hp.value || 0) + gain;
+    }
   }
 
   const changes = {
@@ -365,7 +459,7 @@ export function autoLevelFromXp(actor, options = {}) {
   if (!info) return Promise.resolve(0);
   const current = Math.max(1, Number(getProperty(actor.system, "attributes.level")) || 1);
   const target = levelForXp(info, Number(getProperty(actor.system, "attributes.xp")) || 0, current);
-  return advanceActorLevels(actor, { ...options, targetLevel: target });
+  return advanceActorLevels(actor, { prompt: true, ...options, targetLevel: target });
 }
 
 /** Register the Foundry hooks that drive the integrations. */

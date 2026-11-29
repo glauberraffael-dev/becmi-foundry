@@ -5,24 +5,13 @@ import {
 import { classFeaturesFor } from "../class-features.mjs";
 import { nameLevelDetails, nameLevelOptions } from "../name-level.mjs";
 import { hasMasteryRows } from "../mastery.mjs";
-import {
-  availableTables, drawEncounterTable, rollEncounterCheck, rollEncounterDistance,
-  rollEvasion, rollPursuitRound, rollReaction, rollSurprise, rollWanderingDistance
-} from "../encounters.mjs";
-import {
-  rollGemValue, rollJewelryValue, rollMagicCrafting, rollMagicItemCard, rollTreasure
-} from "../treasure.mjs";
-import {
-  rollForageCheck, rollLostCheck, rollSeaWeather, rollSwimCheck, rollTravelDay
-} from "../travel.mjs";
 import { applySheetTheme, isDarkMode, sanitizeImageUpdate, setDarkMode } from "./preferences.mjs";
 import {
   RC, SPELL_LISTS, GENERAL_SKILLS, attackRows, adjustment,
-  encounterChance, equippedAcBonus, evasionChance, getRCClass, generalSkillInfo, hpForLevel,
-  MAGIC_ITEM_CATEGORIES, masteryData, masteryRanks, masteryWeapon, masteryChoices,
-  monsterAttackRows, monsterSpellcasterInfo, movementForLoad, normalizeClassKey,
-  spellKey, spellSlotsForLevel, spellsFor, TRAVEL_MODES, travelFatigue, travelMilesPerDay,
-  treasureTypeInfo, TREASURE_TYPES, turnUndeadColumn
+  equippedAcBonus, getRCClass, generalSkillInfo, hpForLevel,
+  masteryData, masteryRanks, masteryWeapon, masteryChoices,
+  monsterAttackRows, monsterSpellcasterInfo, normalizeClassKey,
+  spellKey, spellSlotsForLevel, spellsFor, turnUndeadColumn
 } from "../rules-rc.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -34,132 +23,6 @@ const SAVES = ["deathRay", "magicWand", "paralysis", "breath", "spells"];
 /** HP tracking is the only sheet data a player may change in use mode. */
 const TRACKING_FIELDS = new Set(["system.attributes.hp.value"]);
 const HP_FIELDS = ["system.attributes.hp", "system.attributes.hp.value", "system.attributes.hp.max"];
-
-/** Encounter panel inputs are transient DM state, never Actor data. */
-const ENCOUNTER_DEFAULTS = Object.freeze({
-  area: "dungeon",
-  terrain: "clear",
-  setting: "dungeon",
-  visibility: "bright",
-  encounter: "monster",
-  night: false,
-  partySize: 1,
-  monsterCount: 1,
-  charisma: "",
-  action: 0,
-  wooded: false,
-  featureless: false,
-  pursuersFaster: false,
-  evadersFaster: false,
-  scouts: false,
-  customAdjustment: 0,
-  pursuitRound: 1,
-  table: "Monster Reactions (2d6)"
-});
-
-function readEncounterInputs(element, previous = {}) {
-  return Object.fromEntries(Object.entries(ENCOUNTER_DEFAULTS).map(([key, fallback]) => {
-    const input = element?.querySelector(`[data-encounter-input="${key}"]`);
-    if (!input) return [key, previous[key] ?? fallback];
-    return [key, typeof fallback === "boolean" ? Boolean(input.checked) : input.value];
-  }));
-}
-
-/** Treasure panel inputs are transient DM state, never Actor data. */
-const TREASURE_DEFAULTS = Object.freeze({
-  type: "A",
-  location: "auto",
-  category: "",
-  roll: "",
-  gemRoll: "",
-  jewelryRoll: "",
-  averageLevel: 9
-});
-
-function readTreasureInputs(element, previous = {}) {
-  return Object.fromEntries(Object.entries(TREASURE_DEFAULTS).map(([key, fallback]) => {
-    const input = element?.querySelector(`[data-treasure-input="${key}"]`);
-    if (!input) return [key, previous[key] ?? fallback];
-    return [key, input.value];
-  }));
-}
-
-/** Magic crafting inputs are transient DM state, never Actor data. */
-const CRAFTING_DEFAULTS = Object.freeze({
-  mode: "miscellaneous",
-  spellLevel: 1,
-  spellLevels: "",
-  priceGp: 0,
-  encumbranceCn: 0,
-  bonuses: 1,
-  opponentBonuses: 0,
-  restrictions: 0,
-  charges: 0,
-  permanent: false,
-  nonRechargeable: false,
-  usesPerPeriod: "",
-  usesPerPeriodCount: 0,
-  hitDice: 1,
-  asterisks: 0,
-  classKey: "",
-  abilityScore: "",
-  level: "",
-  newSpell: false,
-  failures: 0,
-  firstTime: true,
-  roll: ""
-});
-
-function readCraftingInputs(element, previous = {}) {
-  return Object.fromEntries(Object.entries(CRAFTING_DEFAULTS).map(([key, fallback]) => {
-    const input = element?.querySelector(`[data-crafting-input="${key}"]`);
-    if (!input) return [key, previous[key] ?? fallback];
-    return [key, typeof fallback === "boolean" ? Boolean(input.checked) : input.value];
-  }));
-}
-
-/** Travel panel inputs are transient DM state, never Actor data. */
-const TRAVEL_DEFAULTS = Object.freeze({
-  load: 0,
-  mode: "foot",
-  terrain: "clear",
-  forage: false,
-  road: false,
-  guide: false,
-  hunting: false,
-  fertile: true,
-  days: 1,
-  daysTraveled: 0,
-  restDays: 0,
-  exerting: false,
-  drowning: false,
-  attempt: 1,
-  constitution: "",
-  outdoorSpeed: 120,
-  aerial: ""
-});
-
-function readTravelInputs(element, previous = {}) {
-  return Object.fromEntries(Object.entries(TRAVEL_DEFAULTS).map(([key, fallback]) => {
-    const input = element?.querySelector(`[data-travel-input="${key}"]`);
-    if (!input) return [key, previous[key] ?? fallback];
-    if (typeof fallback === "boolean") return [key, Boolean(input.checked)];
-    return [key, input.value];
-  }));
-}
-
-function reactionCharisma(actor) {
-  const adjustmentValue = actor?.system?.attributes?.adjustments?.cha;
-  if (adjustmentValue !== undefined) return Number(adjustmentValue) || 0;
-  return adjustment(actor?.system?.abilities?.cha?.value) ?? 0;
-}
-
-function travelConstitution(actor, input = {}) {
-  if (input.constitution !== "" && input.constitution !== null && input.constitution !== undefined) {
-    return Number(input.constitution) || 10;
-  }
-  return Number(actor?.system?.abilities?.con?.value) || 10;
-}
 
 function trackingValue(path, value) {
   if (path !== "system.attributes.hp.value") return value;
@@ -190,9 +53,6 @@ const SHEET_TABS = [
   ["main", "BECMI.sheet.tab.main"],
   ["features", "BECMI.sheet.tab.features"],
   ["creation", "BECMI.sheet.tab.creation"],
-  ["encounter", "BECMI.sheet.tab.encounter"],
-  ["travel", "BECMI.sheet.tab.travel"],
-  ["treasure", "BECMI.sheet.tab.treasure"],
   ["equipment", "BECMI.sheet.tab.equipment"],
   ["spells", "BECMI.sheet.tab.spells"],
   ["thief", "BECMI.sheet.tab.thief"],
@@ -333,15 +193,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   sidebarCollapsed = false;
   editMode = false;
   spellPicker = { level: 0, search: "", list: "" };
-  encounterInputs = {};
-  treasureInputs = {};
-  craftingInputs = {};
-  travelInputs = {};
-  encounterState = {
-    surprise: "none",
-    reaction: { attempt: 1, pendingModifier: 0, done: false }
-  };
-  encounterTables = [];
   targetAC = 9;
   #dropUuidByEvent = new WeakMap();
 
@@ -368,25 +219,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       rollSave: BECMIActorSheet.#rollSave,
       rollInitiative: BECMIActorSheet.#rollInitiative,
       rollMorale: BECMIActorSheet.#rollMorale,
-      encounterCheck: BECMIActorSheet.#encounterCheck,
-      surpriseCheck: BECMIActorSheet.#surpriseCheck,
-      encounterDistance: BECMIActorSheet.#encounterDistance,
-      wanderingDistance: BECMIActorSheet.#wanderingDistance,
-      reactionCheck: BECMIActorSheet.#reactionCheck,
-      resetReaction: BECMIActorSheet.#resetReaction,
-      evasionCheck: BECMIActorSheet.#evasionCheck,
-      pursuitRound: BECMIActorSheet.#pursuitRound,
-      rollEncounterTable: BECMIActorSheet.#rollEncounterTable,
-      travelDay: BECMIActorSheet.#travelDay,
-      lostCheck: BECMIActorSheet.#lostCheck,
-      forageCheck: BECMIActorSheet.#forageCheck,
-      seaWeather: BECMIActorSheet.#seaWeather,
-      swimCheck: BECMIActorSheet.#swimCheck,
-      rollTreasure: BECMIActorSheet.#rollTreasure,
-      rollMagicItem: BECMIActorSheet.#rollMagicItem,
-      rollGemValue: BECMIActorSheet.#rollGemValue,
-      rollJewelryValue: BECMIActorSheet.#rollJewelryValue,
-      rollCrafting: BECMIActorSheet.#rollCrafting,
       rollHitDice: BECMIActorSheet.#rollHitDice,
       rollMonsterHp: BECMIActorSheet.#rollMonsterHp,
       monsterAttack: BECMIActorSheet.#monsterAttack,
@@ -547,121 +379,8 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // model derives xpNext and the update hook advances levels from XP. The
     // interactive calculator was removed after playtest feedback.
 
-    // The encounter panel is DM tooling: its inputs stay off the Actor.
-    // RollTable lookup is best-effort so an offline or
-    // partially loaded world still renders the sheet.
-    const encounterInputs = { ...ENCOUNTER_DEFAULTS, ...(this.encounterInputs ?? {}) };
-    this.encounterInputs = encounterInputs;
-    try {
-      this.encounterTables = await availableTables();
-    } catch {
-      this.encounterTables = [];
-    }
-    const reactionState = this.encounterState?.reaction ?? { attempt: 1, pendingModifier: 0, done: false };
-    this.encounterState.reaction = reactionState;
-    const surpriseState = this.encounterState?.surprise ?? "none";
-    const chanceInfo = encounterChance(encounterInputs);
-    const evasionInfo = evasionChance({
-      ...encounterInputs,
-      adjustments: {
-        wooded: encounterInputs.wooded,
-        featureless: encounterInputs.featureless,
-        pursuersFaster: encounterInputs.pursuersFaster,
-        evadersFaster: encounterInputs.evadersFaster,
-        scouts: encounterInputs.scouts,
-        custom: encounterInputs.customAdjustment
-      }
-    });
-    const charismaValue = encounterInputs.charisma === "" || encounterInputs.charisma === null
-      ? reactionCharisma(actor)
-      : Number(encounterInputs.charisma) || 0;
-    const option = (key) => ({ key, label: game.i18n.localize(`BECMI.encounter.${key}`) });
-    const encounter = {
-      inputs: encounterInputs,
-      chance: chanceInfo,
-      chanceLabel: `${chanceInfo.formula} ≤ ${chanceInfo.target}`,
-      chanceFrequency: chanceInfo.frequency,
-      surpriseLabel: game.i18n.localize(`BECMI.encounter.surprise.${surpriseState}`),
-      reactionAttempt: reactionState.attempt,
-      reactionModifier: reactionState.pendingModifier,
-      reactionDone: Boolean(reactionState.done),
-      reactionButtonLabel: game.i18n.localize(reactionState.done
-        ? "BECMI.encounter.reactionFinished" : "BECMI.encounter.reactionContinue"),
-      charismaValue,
-      evasionChance: evasionInfo.chance,
-      tables: this.encounterTables,
-      areaOptions: ["dungeon", "city", "wilderness"].map(option),
-      terrainOptions: ["clear", "grasslands", "inhabited", "settled", "forest", "river", "hills",
-        "barren", "desert", "ocean", "aerial", "swamp", "jungle", "mountains"].map(option),
-      visibilityOptions: ["bright", "dim", "none"].map(option),
-      encounterOptions: ["monster", "ship"].map(option)
-    };
-
-    const treasureInputs = { ...TREASURE_DEFAULTS, ...(this.treasureInputs ?? {}) };
-    this.treasureInputs = treasureInputs;
-    const selectedTreasure = treasureTypeInfo(treasureInputs.type, treasureInputs.location);
-    const treasure = {
-      inputs: treasureInputs,
-      typeOptions: Object.keys(TREASURE_TYPES).map((key) => ({ key })),
-      locationOptions: ["auto", "lair", "carried"].map(option),
-      categoryOptions: [
-        { key: "", label: game.i18n.localize("BECMI.treasure.randomCategory") },
-        ...MAGIC_ITEM_CATEGORIES.map((entry) => ({ key: entry.key, label: entry.name }))
-      ],
-      typeLabel: selectedTreasure?.key ?? "",
-      tableLabel: selectedTreasure
-        ? game.i18n.localize(`BECMI.treasure.${selectedTreasure.table}`) : "",
-      averageGp: selectedTreasure?.averageGp ?? null,
-      monsterTreasure: isCharacter ? "" : (actor.system.treasure ?? "")
-    };
-
-    const craftingInputs = { ...CRAFTING_DEFAULTS, ...(this.craftingInputs ?? {}) };
-    this.craftingInputs = craftingInputs;
-    const crafting = {
-      inputs: craftingInputs,
-      modeOptions: [
-        { key: "armor", label: game.i18n.localize("BECMI.crafting.mode.armor") },
-        { key: "weapon", label: game.i18n.localize("BECMI.crafting.mode.weapon") },
-        { key: "miscellaneous", label: game.i18n.localize("BECMI.crafting.mode.miscellaneous") },
-        { key: "construct", label: game.i18n.localize("BECMI.crafting.mode.construct") },
-        { key: "research", label: game.i18n.localize("BECMI.crafting.mode.research") }
-      ],
-      periodOptions: [
-        { key: "", label: game.i18n.localize("BECMI.crafting.period.none") },
-        { key: "hour", label: game.i18n.localize("BECMI.crafting.period.hour") },
-        { key: "day", label: game.i18n.localize("BECMI.crafting.period.day") },
-        { key: "week", label: game.i18n.localize("BECMI.crafting.period.week") },
-        { key: "month", label: game.i18n.localize("BECMI.crafting.period.month") }
-      ],
-      classOptions: [
-        { key: "", label: game.i18n.localize("BECMI.crafting.classDefault") },
-        ...Object.values(RC.classes).map((cls) => ({ key: cls.key, label: cls.name }))
-      ]
-    };
-
-    const travelInputs = { ...TRAVEL_DEFAULTS, ...(this.travelInputs ?? {}) };
-    this.travelInputs = travelInputs;
-    const travelLoad = travelInputs.load === "" ? 0 : Number(travelInputs.load) || 0;
-    const movement = movementForLoad(travelLoad);
-    const dailyTravel = travelMilesPerDay(travelInputs);
-    const travelOption = (key) => ({ key, label: game.i18n.localize(`BECMI.travel.terrain.${key}`) });
-    const travel = {
-      inputs: travelInputs,
-      movement,
-      loadBand: game.i18n.localize(`BECMI.travel.band.${movement.band}`),
-      dailyMiles: dailyTravel.miles,
-      terrainLabel: game.i18n.localize(`BECMI.travel.terrain.${dailyTravel.terrain}`),
-      fatigue: travelFatigue(travelInputs.daysTraveled, travelInputs.restDays),
-      constitution: travelConstitution(actor, travelInputs),
-      modeOptions: TRAVEL_MODES.map((entry) => ({ key: entry.key, label: entry.label })),
-      terrainOptions: ["trail", "clear", "grasslands", "city", "forest", "hills", "desert",
-        "mountains", "swamp", "jungle", "ice"].map(travelOption),
-      aerialOptions: [
-        { key: "", label: game.i18n.localize("BECMI.travel.none") },
-        { key: "mount", label: game.i18n.localize("BECMI.travel.aerialMount") },
-        { key: "device", label: game.i18n.localize("BECMI.travel.aerialDevice") }
-      ]
-    };
+    // Encounter, travel, treasure and magic-crafting generators were moved out
+    // of the actor sheet after playtest feedback; they belong in a future module.
 
     Object.assign(context, {
       actor, system: actor.system, flags, isCharacter,
@@ -672,7 +391,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       level, xp, classKey, rcClass, isDruid, canCast, monsterSpellcaster, hasSpellsTab,
       spellClassKey, spellLevel, monsterSpellcastingText: casterInfo?.text ?? "",
       canTurn, turnUndeadLevel, nameLevel, nameLevelStored, nameLevelChoices, clericSpellSlots,
-      canThief, canMastery, masteryEnabled, canGeneral, generalEnabled, encounter, travel, treasure, crafting,
+      canThief, canMastery, masteryEnabled, canGeneral, generalEnabled,
       masteryToggleLabel: game.i18n.localize(masteryEnabled
         ? "BECMI.sheet.masteryDisable" : "BECMI.sheet.masteryEnable"),
       generalToggleLabel: game.i18n.localize(generalEnabled
@@ -964,7 +683,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       if (id === "undead") return canTurn;
       if (id === "mastery") return canMastery;
       return true;
-    }) : SHEET_TABS.filter(([id]) => ["main", "equipment", "encounter", "treasure",
+    }) : SHEET_TABS.filter(([id]) => ["main", "equipment",
       ...(monsterSpellcaster ? ["spells"] : []), "notes"].includes(id));
     context.tabs = definitions.map(([id, label]) => ({
       id, label: game.i18n.localize(label), active: id === this.activeTab
@@ -1044,7 +763,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       // level-up update is not overwritten by stale form data.
       delete changes["system.attributes.level"];
       for (const path of HP_FIELDS) delete changes[path];
-      await advanceActorLevels(this.actor, { targetLevel: requestedLevel });
+      await advanceActorLevels(this.actor, { targetLevel: requestedLevel, prompt: true });
     }
     if (Object.keys(changes).length) await this.actor.update(changes);
     if (filterChanged) await this.render();
@@ -1128,142 +847,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #rollMorale() {
     await this.actor.rollMorale();
-  }
-
-  static async #encounterCheck() {
-    this.encounterInputs = readEncounterInputs(this.element, this.encounterInputs);
-    await rollEncounterCheck(this.actor, this.encounterInputs);
-  }
-
-  static async #surpriseCheck() {
-    const result = await rollSurprise(this.actor);
-    this.encounterState.surprise = result.state;
-    await this.render();
-  }
-
-  static async #encounterDistance() {
-    this.encounterInputs = readEncounterInputs(this.element, this.encounterInputs);
-    await rollEncounterDistance(this.actor, {
-      ...this.encounterInputs,
-      surprise: this.encounterState.surprise
-    });
-  }
-
-  static async #wanderingDistance() {
-    await rollWanderingDistance(this.actor);
-  }
-
-  static async #reactionCheck() {
-    this.encounterInputs = readEncounterInputs(this.element, this.encounterInputs);
-    const state = this.encounterState.reaction ?? { attempt: 1, pendingModifier: 0, done: false };
-    if (state.done) return;
-    const charisma = this.encounterInputs.charisma === "" || this.encounterInputs.charisma === null
-      ? reactionCharisma(this.actor)
-      : Number(this.encounterInputs.charisma) || 0;
-    const result = await rollReaction(this.actor, state, {
-      ...this.encounterInputs,
-      charisma
-    });
-    this.encounterState.reaction = result.state;
-    await this.render();
-  }
-
-  static async #resetReaction() {
-    this.encounterState.reaction = { attempt: 1, pendingModifier: 0, done: false };
-    await this.render();
-  }
-
-  static async #evasionCheck() {
-    this.encounterInputs = readEncounterInputs(this.element, this.encounterInputs);
-    await rollEvasion(this.actor, {
-      ...this.encounterInputs,
-      adjustments: {
-        wooded: this.encounterInputs.wooded,
-        featureless: this.encounterInputs.featureless,
-        pursuersFaster: this.encounterInputs.pursuersFaster,
-        evadersFaster: this.encounterInputs.evadersFaster,
-        scouts: this.encounterInputs.scouts,
-        custom: this.encounterInputs.customAdjustment
-      }
-    });
-  }
-
-  static async #pursuitRound() {
-    this.encounterInputs = readEncounterInputs(this.element, this.encounterInputs);
-    const result = await rollPursuitRound(this.actor, this.encounterInputs);
-    this.encounterInputs.pursuitRound = result.round + 1;
-    await this.render();
-  }
-
-  static async #rollEncounterTable() {
-    this.encounterInputs = readEncounterInputs(this.element, this.encounterInputs);
-    if (!this.encounterInputs.table) {
-      ui.notifications.warn(game.i18n.localize("BECMI.notification.tableMissing"));
-      return;
-    }
-    await drawEncounterTable(this.actor, this.encounterInputs.table);
-  }
-
-  static async #travelDay() {
-    this.travelInputs = readTravelInputs(this.element, this.travelInputs);
-    await rollTravelDay(this.actor, this.travelInputs);
-  }
-
-  static async #lostCheck() {
-    this.travelInputs = readTravelInputs(this.element, this.travelInputs);
-    await rollLostCheck(this.actor, this.travelInputs);
-  }
-
-  static async #forageCheck() {
-    this.travelInputs = readTravelInputs(this.element, this.travelInputs);
-    await rollForageCheck(this.actor, this.travelInputs);
-  }
-
-  static async #seaWeather() {
-    this.travelInputs = readTravelInputs(this.element, this.travelInputs);
-    await rollSeaWeather(this.actor, this.travelInputs);
-  }
-
-  static async #swimCheck() {
-    this.travelInputs = readTravelInputs(this.element, this.travelInputs);
-    await rollSwimCheck(this.actor, {
-      ...this.travelInputs,
-      constitution: travelConstitution(this.actor, this.travelInputs)
-    });
-  }
-
-  static async #rollTreasure() {
-    this.treasureInputs = readTreasureInputs(this.element, this.treasureInputs);
-    await rollTreasure(this.actor, this.treasureInputs);
-  }
-
-  static async #rollMagicItem() {
-    this.treasureInputs = readTreasureInputs(this.element, this.treasureInputs);
-    await rollMagicItemCard(this.actor, {
-      category: this.treasureInputs.category,
-      roll: this.treasureInputs.roll
-    });
-  }
-
-  static async #rollGemValue() {
-    this.treasureInputs = readTreasureInputs(this.element, this.treasureInputs);
-    await rollGemValue(this.actor, {
-      roll: this.treasureInputs.gemRoll,
-      averageLevel: this.treasureInputs.averageLevel
-    });
-  }
-
-  static async #rollJewelryValue() {
-    this.treasureInputs = readTreasureInputs(this.element, this.treasureInputs);
-    await rollJewelryValue(this.actor, {
-      roll: this.treasureInputs.jewelryRoll,
-      averageLevel: this.treasureInputs.averageLevel
-    });
-  }
-
-  static async #rollCrafting() {
-    this.craftingInputs = readCraftingInputs(this.element, this.craftingInputs);
-    await rollMagicCrafting(this.actor, this.craftingInputs);
   }
 
   static async #rollHitDice() {
@@ -1359,7 +942,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!this.isEditable || !this.editMode) return;
     // The same helper used by the XP hook: one canonical XP table, HP added
     // once per level and no manual drift in "Next Level XP".
-    await advanceActorLevels(this.actor);
+    await advanceActorLevels(this.actor, { prompt: true });
   }
 
   static async #restSpells() {

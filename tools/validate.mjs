@@ -361,12 +361,43 @@ if (!headerTemplate.includes("data-xp-next")) note("actor sheet: derived xpNext 
 const css = await readFile(join(root, "styles/becmi.css"), "utf8");
 if (!css.includes(".becmi-saves-scroll")) note("CSS: missing stable saves container styles");
 if (!css.includes(".becmi-creation-panel")) note("CSS: missing dark creation panel styles");
-if (!css.includes("width: 96px")) note("CSS: portrait was not enlarged");
+if (!css.includes("width: 640px")) note("CSS: portrait was not enlarged to 640px");
+if (!css.includes("grid-template-columns: repeat(2, minmax(0, 1fr))")) {
+  note("CSS: Main tab must not exceed two columns");
+}
 if (!css.includes(".becmi-table--saves input")) note("CSS: compact saves styles are missing");
+if (!actorBody.includes('data-portrait')
+  || !actorBody.includes('data-action="editImage"')
+  || headerTemplate.includes('data-action="editImage"')) {
+  note("actor sheet: portrait editing must live in the Main tab body");
+}
+if (headerTemplate.includes("data-name-level-title")
+  || actorBody.indexOf('data-tab="features"') > actorBody.indexOf("data-name-level")) {
+  note("actor sheet: name level must live in the class features tab");
+}
+const portraitAt = actorBody.indexOf("data-portrait");
+const attributesAt = actorBody.indexOf("BECMI.sheet.attributes");
+const savesAt = actorBody.indexOf("data-saves");
+if (!(portraitAt >= 0 && portraitAt < attributesAt && attributesAt < savesAt)) {
+  note("actor sheet: Main tab must show portrait, attributes and saves in that order");
+}
+for (const marker of [
+  'data-tab="encounter"', 'data-encounter-input=', 'data-tab="travel"',
+  'data-travel-input=', 'data-tab="treasure"', 'data-treasure-input=',
+  'data-crafting-input=', 'data-action="rollCrafting"'
+]) {
+  if (actorBody.includes(marker)) note(`actor sheet: generator marker ${marker} was not removed`);
+}
+if (actorSheetLayoutSource.includes('["encounter",')
+  || actorSheetLayoutSource.includes('["travel",')
+  || actorSheetLayoutSource.includes('["treasure",')) {
+  note("actor-sheet.mjs: generator tabs are still registered");
+}
 
 // --- Automatic level-up, class abilities and scrolling ----------------------
 const integrationsSource = await readFile(join(root, "scripts/integrations.mjs"), "utf8");
 for (const token of [
+  "export async function promptLevelUpHitPoints",
   "export async function advanceActorLevels",
   "export function autoLevelFromXp",
   'Hooks.on("updateActor"',
@@ -374,6 +405,12 @@ for (const token of [
   "new WeakSet()"
 ]) {
   if (!integrationsSource.includes(token)) note(`integrations.mjs: missing ${token}`);
+}
+for (const key of [
+  "BECMI.levelUp.title", "BECMI.levelUp.intro", "BECMI.levelUp.levelDie",
+  "BECMI.levelUp.rerollAll", "BECMI.levelUp.cancel"
+]) {
+  if (!lang[key]) note(`lang: missing ${key}`);
 }
 const rulesSource = await readFile(join(root, "scripts/rules-rc.mjs"), "utf8");
 for (const token of ["xpForNextLevel", "levelForXp", "normalizeClassKey", "generalSkillSlots", "GENERAL_SKILLS"]) {
@@ -501,7 +538,7 @@ for (const doc of monsterDocs) {
 if (monsterDocs.length < 150) note(`monsters: only ${monsterDocs.length} documents extracted`);
 
 // --- Sheet interactions ----------------------------------------------------
-for (const template of ["templates/actor/header.hbs", "templates/item/header.hbs"]) {
+for (const template of ["templates/actor/body.hbs", "templates/item/header.hbs"]) {
   const source = await readFile(join(root, template), "utf8");
   if (!source.includes('data-action="editImage"')) note(`${template}: missing the editImage action`);
 }

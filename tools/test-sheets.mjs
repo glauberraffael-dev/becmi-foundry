@@ -201,6 +201,8 @@ if (levelUpdate["system.attributes.level"] !== 2
 
 // Monster sheets expose one button per save and a named pair per attack row.
 const body = await readFile(new URL("../templates/actor/body.hbs", import.meta.url), "utf8");
+const header = await readFile(new URL("../templates/actor/header.hbs", import.meta.url), "utf8");
+const css = await readFile(new URL("../styles/becmi.css", import.meta.url), "utf8");
 if (!body.includes('data-action="rollSave" data-save="{{save.key}}"')
   || !body.includes('data-action="monsterAttack" data-attack-index="{{attack.index}}"')
   || !body.includes('data-action="monsterDamage" data-attack-index="{{attack.index}}"')
@@ -211,16 +213,6 @@ if (!body.includes('data-action="rollSave" data-save="{{save.key}}"')
   || !body.includes('data-tab="equipment"')) {
   throw new Error("monster save, HP, initiative, weapon or spell buttons are missing from the sheet template");
 }
-for (const action of ["encounterCheck", "surpriseCheck", "encounterDistance", "wanderingDistance",
-  "reactionCheck", "resetReaction", "evasionCheck", "pursuitRound", "rollEncounterTable"]) {
-  if (typeof actions[action] !== "function") throw new Error(`encounter action ${action} is not registered`);
-}
-for (const action of ["travelDay", "lostCheck", "forageCheck", "seaWeather", "swimCheck"]) {
-  if (typeof actions[action] !== "function") throw new Error(`travel action ${action} is not registered`);
-}
-for (const action of ["rollTreasure", "rollMagicItem", "rollGemValue", "rollJewelryValue", "rollCrafting"]) {
-  if (typeof actions[action] !== "function") throw new Error(`treasure action ${action} is not registered`);
-}
 if (typeof actions.openWizard !== "function") throw new Error("creation wizard action is not registered");
 if (!body.includes('data-action="openWizard"')) throw new Error("creation wizard button is missing from the sheet");
 for (const marker of [
@@ -229,33 +221,41 @@ for (const marker of [
 ]) {
   if (!body.includes(marker)) throw new Error(`creation tab is missing ${marker}`);
 }
-for (const marker of [
-  'data-tab="encounter"', 'data-action="encounterCheck"', 'data-action="surpriseCheck"',
-  'data-action="encounterDistance"', 'data-action="wanderingDistance"',
-  'data-action="reactionCheck"', 'data-action="resetReaction"', 'data-action="evasionCheck"',
-  'data-action="pursuitRound"', 'data-encounter-input="pursuitRound"',
-  'data-action="rollEncounterTable"', 'data-encounter-input="table"'
-]) {
-  if (!body.includes(marker)) throw new Error(`encounter panel is missing ${marker}`);
+
+// Playtest feedback: encounter, travel, treasure and crafting generators now
+// belong to a future module, not to the actor sheet. Keep the rule modules and
+// compendia, but reject any attempt to bring their UI back.
+for (const action of ["encounterCheck", "surpriseCheck", "encounterDistance", "wanderingDistance",
+  "reactionCheck", "resetReaction", "evasionCheck", "pursuitRound", "rollEncounterTable",
+  "travelDay", "lostCheck", "forageCheck", "seaWeather", "swimCheck",
+  "rollTreasure", "rollMagicItem", "rollGemValue", "rollJewelryValue", "rollCrafting"]) {
+  if (actions[action]) throw new Error(`generator action ${action} is still registered`);
 }
 for (const marker of [
-  'data-tab="travel"', 'data-action="travelDay"', 'data-action="lostCheck"',
-  'data-action="forageCheck"', 'data-action="seaWeather"', 'data-action="swimCheck"',
-  'data-travel-input="load"', 'data-travel-input="mode"', 'data-travel-input="terrain"',
-  'data-travel-input="road"', 'data-travel-input="guide"', 'data-travel-input="forage"',
-  'data-travel-input="constitution"', 'data-travel-input="drowning"'
+  'data-tab="encounter"', 'data-encounter-input=', 'data-tab="travel"',
+  'data-travel-input=', 'data-tab="treasure"', 'data-treasure-input=',
+  'data-crafting-input=', 'data-action="rollCrafting"'
 ]) {
-  if (!body.includes(marker)) throw new Error(`travel panel is missing ${marker}`);
+  if (body.includes(marker)) throw new Error(`generator UI marker ${marker} is still on the sheet`);
 }
-for (const marker of [
-  'data-tab="treasure"', 'data-action="rollTreasure"', 'data-action="rollMagicItem"',
-  'data-action="rollGemValue"', 'data-action="rollJewelryValue"',
-  'data-treasure-input="type"', 'data-treasure-input="location"',
-  'data-treasure-input="category"', 'data-treasure-input="averageLevel"',
-  'data-action="rollCrafting"', 'data-crafting-input="mode"',
-  'data-crafting-input="firstTime"', 'data-crafting-input="spellLevels"'
-]) {
-  if (!body.includes(marker)) throw new Error(`treasure panel is missing ${marker}`);
+
+// The Main tab is portrait -> attributes -> saves in at most two columns, and
+// name level lives with the class features instead of the header.
+const portraitAt = body.indexOf("data-portrait");
+const attributesAt = body.indexOf("BECMI.sheet.attributes");
+const savesAt = body.indexOf("data-saves");
+const featuresAt = body.indexOf('data-tab="features"');
+const nameLevelAt = body.indexOf("data-name-level");
+if (!(portraitAt >= 0 && portraitAt < attributesAt && attributesAt < savesAt
+  && featuresAt >= 0 && featuresAt < nameLevelAt)) {
+  throw new Error("Main tab must show portrait, attributes and saves; name level belongs to class features");
+}
+if (!body.includes('data-action="editImage"') || header.includes('data-action="editImage"')
+  || header.includes("data-name-level-title")) {
+  throw new Error("portrait editing must live in the Main tab and name level must leave the header");
+}
+if (!css.includes("width: 640px") || !css.includes("grid-template-columns: repeat(2, minmax(0, 1fr))")) {
+  throw new Error("Main tab must use a 640px portrait and no more than two columns");
 }
 const equipmentPartial = await readFile(new URL("../templates/actor/parts/equipment.hbs", import.meta.url), "utf8");
 if (!equipmentPartial.includes('data-action="itemAttack"')
@@ -420,9 +420,8 @@ if (body.includes('data-tab="xp"') || body.includes("data-xp-input=")
   || body.includes('data-action="xpFromHd"')) {
   throw new Error("the XP calculator was not removed from the sheet template");
 }
-const header = await readFile(new URL("../templates/actor/header.hbs", import.meta.url), "utf8");
 if (!header.includes("data-xp-next") || !header.includes("becmi-derived--readonly")) {
   throw new Error("the derived, read-only xpNext field is missing from the header");
 }
 
-console.log("Sheet handling OK (drops, invalid payloads, edit/use mode, HP tracking, class field, derived XP, creation tab, compact saves, larger portrait, monster rolls, name level, optional mastery and general skills, spell slots and Auto AC).");
+console.log("Sheet handling OK (drops, invalid payloads, edit/use mode, HP tracking, class field, derived XP, creation tab, compact saves, two-column Main with 640px portrait, monster rolls, name level in class features, no sheet generators, optional mastery and general skills, spell slots and Auto AC).");

@@ -27,6 +27,7 @@ const {
   applyDruidFeatureToActor,
   advanceActorLevels,
   autoLevelFromXp,
+  promptLevelUpHitPoints,
   importSpellToActor,
   registerIntegrations,
   repairMonsterHitPoints,
@@ -163,6 +164,88 @@ if (await autoLevelFromXp(leveling, { announce: false }) !== 1) throw new Error(
 if (await advanceActorLevels(leveling, { targetLevel: 2, announce: false }) !== 0) {
   throw new Error("manual level downgrade must be ignored");
 }
+
+// Every level-up asks how HP should be rolled, and both choices are honoured.
+function levelUpActor() {
+  return {
+    name: "HP Choice",
+    system: {
+      abilities: { con: { value: 14 } },
+      attributes: { level: 1, xp: 0, hd: "d8", hp: { value: 8, max: 8 } }
+    },
+    flags: { becmi: { classInfo: { name: "Fighter", key: "fighter", maxLevel: 36, xpTable } } },
+    items: [],
+    async update(changes) {
+      for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
+    }
+  };
+}
+
+const dialogConfigs = [];
+globalThis.foundry.applications ??= { api: {} };
+const originalDialog = globalThis.foundry.applications.api.DialogV2;
+globalThis.foundry.applications.api.DialogV2 = {
+  async wait(config) {
+    dialogConfigs.push(config);
+    return config.buttons[0].callback(); // "Roll new level's Hit Die"
+  }
+};
+const singleRoll = levelUpActor();
+if (await advanceActorLevels(singleRoll, {
+  targetLevel: 3, announce: false, prompt: true, rng: () => 0
+}) !== 2) {
+  throw new Error("prompted level-up did not advance two levels");
+}
+if (getProperty(singleRoll, "system.attributes.hp.max") !== 12
+  || getProperty(singleRoll, "system.attributes.hp.value") !== 12) {
+  throw new Error("rolling only the new Hit Dice must add 2 HP per level (d8=1, CON +1)");
+}
+if (dialogConfigs.length !== 1 || dialogConfigs[0].buttons.map((button) => button.action).join() !== "level,reroll,cancel") {
+  throw new Error("the level-up dialog must offer both HP methods and decide later");
+}
+if (!dialogConfigs[0].content.includes("BECMI.levelUp.rerollAll")) {
+  throw new Error("the level-up dialog does not explain the reroll-all choice");
+}
+
+const rerollLow = levelUpActor();
+if (await advanceActorLevels(rerollLow, {
+  targetLevel: 2, announce: false, hpMode: "reroll", rng: () => 0
+}) !== 1) {
+  throw new Error("reroll-all level-up did not advance");
+}
+if (getProperty(rerollLow, "system.attributes.hp.max") !== 8
+  || getProperty(rerollLow, "system.attributes.hp.value") !== 8) {
+  throw new Error("a lower reroll must preserve the current HP maximum");
+}
+
+const rerollHigh = levelUpActor();
+await advanceActorLevels(rerollHigh, { targetLevel: 2, announce: false, hpMode: "reroll", rng: () => 0.99 });
+if (getProperty(rerollHigh, "system.attributes.hp.max") !== 18
+  || getProperty(rerollHigh, "system.attributes.hp.value") !== 18) {
+  throw new Error("a higher reroll must raise both max and current HP by the increase");
+}
+
+const postponed = levelUpActor();
+globalThis.foundry.applications.api.DialogV2 = {
+  async wait(config) { return config.buttons.at(-1).callback(); }
+};
+if (await advanceActorLevels(postponed, { targetLevel: 2, announce: false, prompt: true }) !== 0
+  || getProperty(postponed, "system.attributes.level") !== 1
+  || getProperty(postponed, "system.attributes.hp.max") !== 8) {
+  throw new Error("deciding later must leave the Actor untouched");
+}
+const closeOnly = levelUpActor();
+globalThis.foundry.applications.api.DialogV2 = { async wait() { return undefined; } };
+if (await advanceActorLevels(closeOnly, { targetLevel: 2, announce: false, prompt: true }) !== 0
+  || getProperty(closeOnly, "system.attributes.level") !== 1) {
+  throw new Error("closing the level-up dialog must postpone the advancement");
+}
+if (typeof originalDialog?.wait !== "function") {
+  // The smoke test started without a dialog; restore that offline baseline.
+  delete globalThis.foundry.applications.api.DialogV2;
+}
+const directPrompt = await promptLevelUpHitPoints(levelUpActor(), { from: 1, to: 2 });
+if (directPrompt !== "level") throw new Error("prompt fallback must roll the new level without DialogV2");
 
 const grimoireActor = {
   system: { spellbook: { grimoire: "" } },

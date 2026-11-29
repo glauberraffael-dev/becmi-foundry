@@ -190,11 +190,29 @@
 }
 
 .becmi-portrait {
-  width: 96px;
-  height: 96px;
+  width: 640px;
+  height: 640px;
   object-fit: cover;
   border: 2px solid var(--becmi-border);
   border-radius: 3px;
+}
+
+.becmi-main-portrait {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.becmi-main-portrait .becmi-portrait {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.becmi-main-portrait .becmi-image-hint {
+  right: 0.5rem;
+  bottom: 0.5rem;
 }
 
 .becmi-image-wrap[data-editable="true"] .becmi-portrait,
@@ -633,9 +651,10 @@
   border-bottom: 1px solid var(--becmi-border);
 }
 
+/* Playtest feedback: the Main tab never exceeds two columns. */
 .becmi-main-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -896,6 +915,19 @@
 .becmi-name-level-columns li {
   font-size: 0.76rem;
   line-height: 1.25;
+}
+
+/* ------------------------------------------------------- level-up dialog */
+.becmi-level-up-meta {
+  font-size: 0.85rem;
+  color: var(--becmi-muted);
+}
+
+.becmi-level-up-options {
+  margin: 0.4rem 0 0.6rem;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
 }
 
 /* ------------------------------------------------------------ item sheet */

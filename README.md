@@ -11,7 +11,9 @@ short paraphrases; the PDF and OCR export are **not** included.
 - Actor, Item and Journal sheets built with Foundry v13+ `ApplicationV2` (verified on v14).
 - Parchment-style tabbed character sheet: Main, Equipment, Spells, Thief Skills,
   Turn Undead, Attack Table, Weapon Mastery, Magic Items and Notes, plus a collapsible
-  reference sidebar for quick rolls, class features and hidden details.
+  reference sidebar for quick rolls and hidden details. The Main tab uses at most
+  two columns, with a 640×640 portrait above the attributes and compact saves
+  directly below them; Name Level lives in Class Features.
 - Dropping a Character Class onto an Actor fills class, HD, prime requisite and the
   next-level XP from its compendium table; duplicate class items are removed.
 - The **Creation Wizard** walks through the RC steps (abilities, class, combat,
@@ -27,20 +29,12 @@ short paraphrases; the PDF and OCR export are **not** included.
   modifiers, and slot budgets derived from Intelligence, level and XP. The
   Chapter 5 reference journal carries the sample-skill and slot-acquisition tables.
 - Character creation lives in its own dark **Creation** tab; the play sheet keeps
-  saves compact and the portrait larger. XP awards and `xpNext` are derived in the
+  saves compact and the portrait large. XP awards and `xpNext` are derived in the
   data model and update hooks, so there is no interactive XP calculator on the sheet.
-- An **Encounters** tab gives the DM chapter 7 procedures: chance of encounter,
-  1d6 surprise and initiative, encounter distance, 2d6 reactions from the RollTable
-  compendium, d100 evasion and chase rounds. Every check posts a chat card and
-  never writes to the Actor.
-- A **Travel** tab gives the DM chapter 6 procedures: load-based movement, terrain
-  and daily travel rates, mandatory rest and fatigue, getting lost, foraging,
-  swimming/drowning, sea weather on 2d6 and aerial travel. These checks also post
-  chat cards and never write to the Actor.
-- Name Level choices are on the character sheet: Land Owner or Travelling, holding
-  style, and fighter specialization by alignment. The sheet derives the title and
-  shows the RC advantages and obligations; paladins/avengers get cleric-level spells,
-  turning undead and a Detect Evil action.
+- Name Level choices are in the **Class Features** tab: Land Owner or Travelling,
+  holding style, and fighter specialization by alignment. The tab derives the title
+  and shows the RC advantages and obligations; paladins/avengers get cleric-level
+  spells, turning undead and a Detect Evil action.
 - Spells are split into compendium folders by list and level, and are sorted by level
   and name on the sheet; equipment is grouped and alphabetized as weapons, armor,
   adventuring gear and transport/siege gear.
@@ -49,12 +43,15 @@ short paraphrases; the PDF and OCR export are **not** included.
 - All rolls work directly from item and actor sheets without a selected token: attack
   rolls take a Target AC field and default to AC 9; damage, spell effects and arbitrary
   dice formulas have dedicated buttons.
-- Automatic level-up whenever XP changes, using the same class table and HP advance
-  as the manual Level Up button; manually adjusted levels are never overwritten.
+- Automatic level-up whenever XP changes, using the same class table as the manual
+  Level Up button. Both ask whether to roll only the new level's Hit Die or to
+  reroll every Hit Die; a worse reroll preserves the current HP maximum, and
+  "Decide later" postpones the advancement. Manually adjusted levels are never
+  overwritten.
 - A Class Features tab and sidebar list every class and racial ability, including
   backstab, elven/dwarven/halfling abilities and the Mystic's martial arts.
-- Click the small pencil badge on the portrait (or item image) to change artwork
-  through the Foundry FilePicker.
+- Click the pencil badge on the Main-tab portrait (or an item image) to change
+  artwork through the Foundry FilePicker.
 - Actor and item sheets open in use mode; switch to edit mode to change fields.
   Rolls and item actions stay available in both modes. Each sheet also has a button
   to switch between the black-and-white light theme and the dark theme.
@@ -111,11 +108,11 @@ plane and index tables; each journal has its own scrollable table pages.
 
 ## Procedural tools
 
-The sheet **Encounters** and **Treasure** tabs implement the chapter 7 and 16
-procedures as chat-card rolls: encounter chance, surprise, reaction, distance,
-evasion and pursuit; treasure types A-V, gem and jewelry values, and the magical
-item tables. Their inputs are temporary GM state and are never written to an
-Actor. The same tables are printed in the `Core Rules Reference` journal.
+The Rules Cyclopedia encounter, travel, treasure and crafting procedures remain
+in `scripts/`, the rollable `BECMI Tables` compendium and the generated journals.
+After playtest feedback their interactive generators were removed from the actor
+sheet; they will return as a standalone module rather than cluttering character
+sheets. Class abilities and spell/attack rolls stay on the sheet as before.
 
 ## Installation
 
@@ -128,8 +125,8 @@ https://raw.githubusercontent.com/glauberraffael-dev/becmi-foundry/main/system.j
 ```
 
 If a cached manifest offers an older version, add a cache-busting query such as
-`.../system.json?v=0.1.38`. The manifest points to a versioned archive,
-`becmi-foundry-0.1.38.zip`, so Foundry never downloads a stale ZIP from `main`.
+`.../system.json?v=0.1.39`. The manifest points to a versioned archive,
+`becmi-foundry-0.1.39.zip`, so Foundry never downloads a stale ZIP from `main`.
 See [PUBLISHING.md](PUBLISHING.md) for regeneration and push instructions.
 
 ### From a local folder

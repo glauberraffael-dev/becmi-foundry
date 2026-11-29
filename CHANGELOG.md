@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.39
+
+- Level-ups now open a dialog asking whether to roll only the new level's Hit
+  Die or reroll every Hit Die. The automatic XP hook and the manual Level Up
+  button share the same choice; deciding later leaves the Actor untouched.
+- Rerolling every Hit Die keeps the current HP maximum when the fresh total is
+  lower, and raises both maximum and current HP by the increase when it is
+  higher. Rolling only the new level always adds that die's canonical result.
+- Reworked the Main tab after playtest feedback: the 640×640 portrait moved from
+  the header to the top of Main, saving throws moved under the attributes, and
+  the layout never exceeds two columns.
+- Moved Name Level details and its title out of the header into the Class
+  Features tab.
+- Removed the Encounter, Travel, Treasure and magic-crafting generator panels
+  from the actor sheet. The RC rule modules, rollable tables and journals remain
+  intact for the planned standalone module.
+- Updated smoke tests and validation to require the new layout and to reject
+  any reintroduction of the sheet generators.
+
 ## 0.1.38
 
 - Removed the interactive **XP Calculator** tab from the character sheet after
