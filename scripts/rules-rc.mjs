@@ -460,7 +460,7 @@ const MONSTER_SAVE_CLASSES = {
   D: "dwarf", E: "elf", H: "halfling"
 };
 
-/** Editable save categories offered on the monster Saves tab. */
+/** Editable save categories offered beside Save As on the monster Main tab. */
 export const MONSTER_SAVE_CATEGORIES = Object.freeze({
   fighter: { key: "fighter", code: "F", label: "BECMI.monsterSaveCategory.fighter" },
   cleric: { key: "cleric", code: "C", label: "BECMI.monsterSaveCategory.cleric" },

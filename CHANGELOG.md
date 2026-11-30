@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.51
+
+- Folded the removed monster Saves tab back into the Main tab beside `Save As`:
+  `Save Category`, `Save Level` and the full Base/Ability/Effects/Item/Target
+  table with Roll buttons are available again, without a second `Save As` input.
+- `Save Category` and `Save Level` are valid overrides again. The repair no
+  longer clears them; it only recovers `Save As` text joined by the duplicate
+  0.1.49 fields, leaving ordinary OCR comma noise intact.
+- Updated regression tests and validation for the migrated save controls.
+
 ## 0.1.50
 
 - Fixed monster saving throws: `Save As` was submitted by both the Main and

@@ -195,8 +195,8 @@ if (formClassUpdate["system.attributes.classKey"] !== "magic-user"
   throw new Error(`class field submit did not apply the RC snapshot: ${JSON.stringify(updates)}`);
 }
 
-// Monster Save As is editable on the Main tab; the five derived targets stay
-// read-only in the form payload.
+// Monster Save As, Save Category and Save Level are editable on the Main tab;
+// the five derived targets stay read-only in the form payload.
 updates.length = 0;
 sheet.editMode = true;
 sheet.actor = {
@@ -215,11 +215,11 @@ await submit.call(sheet, {}, {}, {
 });
 const monsterSaveUpdate = updates[0] ?? {};
 if (monsterSaveUpdate["system.saveAs"] !== "M10"
-  || monsterSaveUpdate["system.saveCategory"] !== ""
-  || monsterSaveUpdate["system.saveLevel"] !== null
+  || monsterSaveUpdate["system.saveCategory"] !== "fighter"
+  || monsterSaveUpdate["system.saveLevel"] !== 7
   || "system.saveDetail.deathRay.base" in monsterSaveUpdate
   || "system.saves.deathRay" in monsterSaveUpdate) {
-  throw new Error(`monster Save As did not survive submit: ${JSON.stringify(updates)}`);
+  throw new Error(`monster Save As overrides did not survive submit: ${JSON.stringify(updates)}`);
 }
 
 // A manual level edit rolls HP once, then ignores the stale HP fields that the
@@ -270,19 +270,32 @@ if (!body.includes('data-action="rollSave" data-save="{{save.key}}"')
   || !body.includes('data-tab="equipment"')) {
   throw new Error("monster save, HP, initiative, weapon or spell buttons are missing from the sheet template");
 }
-// Monster Save As lives only on the Main tab: the dedicated Saves tab was
-// unnecessary, and two inputs joined their values on submit in 0.1.49.
+// The old Saves tab was folded into Main: Save As stays unique, while Save
+// Category/Level and the detailed save table are available beside it.
 const saveAsFields = body.match(/name="system\.saveAs"/g) ?? [];
 if (saveAsFields.length !== 1) {
   throw new Error("Save As must appear exactly once on the monster sheet");
 }
 const monsterSaveMainAt = body.indexOf("MONSTER MAIN");
-const saveAsAt = body.indexOf('name="system.saveAs"');
-if (monsterSaveMainAt < 0 || saveAsAt < 0 || saveAsAt < monsterSaveMainAt) {
-  throw new Error("Save As must be inside the monster Main tab");
+const saveAsAt = body.indexOf('name="system.saveAs"', monsterSaveMainAt);
+const saveCategoryAt = body.indexOf('name="system.saveCategory"', monsterSaveMainAt);
+const saveLevelAt = body.indexOf('name="system.saveLevel"', monsterSaveMainAt);
+const monsterSavesAt = body.indexOf('data-saves', monsterSaveMainAt);
+if (monsterSaveMainAt < 0 || saveAsAt < 0 || saveCategoryAt < 0 || saveLevelAt < 0
+  || monsterSavesAt < 0 || saveAsAt > monsterSavesAt || saveCategoryAt > monsterSavesAt
+  || saveLevelAt > monsterSavesAt) {
+  throw new Error("Save As, Save Category, Save Level and saves must be inside the monster Main tab");
 }
 if (body.includes('data-tab="saves"') || body.includes('data-monster-saves')) {
-  throw new Error("the unnecessary monster Saves tab must be removed");
+  throw new Error("the obsolete monster Saves tab must not return");
+}
+for (const marker of [
+  'name="system.saveCategory"', 'name="system.saveLevel"',
+  "BECMI.sheet.useSaveAs", "BECMI.labels.saveBase",
+  "BECMI.labels.saveAuto", "BECMI.labels.saveMod",
+  "BECMI.labels.itemBonus", "BECMI.labels.saveTarget"
+]) {
+  if (!body.includes(marker)) throw new Error(`migrated Saves UI is missing ${marker}`);
 }
 if (!body.includes("BECMI.sheet.monsterSaveDerivationHint")) {
   throw new Error("the monster Save As derivation hint must remain on the sheet");

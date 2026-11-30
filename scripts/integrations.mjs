@@ -591,6 +591,8 @@ export async function repairMonsterHitPoints(actor) {
 /**
  * One-time repair for Save As values joined by the duplicate 0.1.49 fields.
  * OCR comma noise is left intact unless a second, typed token is recoverable.
+ * Save Category and Save Level are valid overrides on the Main tab and are
+ * deliberately preserved.
  */
 export async function repairMonsterSaveAs(actor) {
   if (actor?.type !== "monster" || !actor.update || actor.flags?.becmi?.saveAsRepaired) return 0;
@@ -599,11 +601,6 @@ export async function repairMonsterSaveAs(actor) {
   );
   const changes = { "flags.becmi.saveAsRepaired": true };
   if (repaired) changes["system.saveAs"] = repaired;
-  // The removed Saves tab could leave hidden category/level overrides behind.
-  // Save As on the Main tab is now the only editable save source.
-  if (getProperty(actor.system, "saveCategory")) changes["system.saveCategory"] = "";
-  const saveLevel = getProperty(actor.system, "saveLevel");
-  if (saveLevel !== null && saveLevel !== undefined) changes["system.saveLevel"] = null;
   await actor.update(changes, { becmiDerivedRepair: true });
   return Object.keys(changes).length - 1;
 }

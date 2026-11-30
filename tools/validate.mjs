@@ -552,6 +552,7 @@ for (const [key, expected] of Object.entries({
   "BECMI.labels.saveAs": "Save As",
   "BECMI.labels.saveCategory": "Save Category",
   "BECMI.labels.saveLevel": "Save Level",
+  "BECMI.sheet.useSaveAs": "Use Save As",
   "BECMI.sheet.monsterSaveDerivationHint": "Save As"
 })) {
   if (!String(lang[key] ?? "").includes(expected)) note(`lang/en.json: missing ${key}`);
@@ -560,10 +561,13 @@ const saveAsFields = actorBody.match(/name="system\.saveAs"/g) ?? [];
 if (saveAsFields.length !== 1) {
   note("monster sheets: Save As must appear exactly once, on the Main tab");
 }
+for (const field of ["saveCategory", "saveLevel"]) {
+  const fields = actorBody.match(new RegExp(`name="system\\.${field}"`, "g")) ?? [];
+  if (fields.length !== 1) note(`monster sheets: Save ${field} must appear exactly once, on the Main tab`);
+}
 if (sheetSource.includes('["saves", "BECMI.sheet.tab.saves"]')
   || actorBody.includes('data-tab="saves"')
-  || actorBody.includes('name="system.saveCategory"')
-  || actorBody.includes('name="system.saveLevel"')) {
+  || actorBody.includes('data-monster-saves')) {
   note("monster sheets: the obsolete Saves tab is still present");
 }
 if (!css.includes(".becmi-tab-panel.is-active")) note("CSS: tab panels cannot scroll");

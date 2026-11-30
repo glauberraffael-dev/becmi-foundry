@@ -297,12 +297,12 @@ const duplicatedMonster = {
     for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
   }
 };
-if (await repairMonsterSaveAs(duplicatedMonster) !== 3
+if (await repairMonsterSaveAs(duplicatedMonster) !== 1
   || getProperty(duplicatedMonster, "system.saveAs") !== "M10"
-  || getProperty(duplicatedMonster, "system.saveCategory") !== ""
-  || getProperty(duplicatedMonster, "system.saveLevel") !== null
+  || getProperty(duplicatedMonster, "system.saveCategory") !== "magic-user"
+  || getProperty(duplicatedMonster, "system.saveLevel") !== 10
   || getProperty(duplicatedMonster, "flags.becmi.saveAsRepaired") !== true) {
-  throw new Error("joined Save As values or hidden overrides were not repaired");
+  throw new Error("joined Save As values were not repaired or editable overrides were lost");
 }
 if (await repairMonsterSaveAs(duplicatedMonster) !== 0) {
   throw new Error("Save As repair was not idempotent");
@@ -326,11 +326,11 @@ const overrideMonster = {
     for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
   }
 };
-if (await repairMonsterSaveAs(overrideMonster) !== 2
+if (await repairMonsterSaveAs(overrideMonster) !== 0
   || overrideMonster.system.saveAs !== "F7"
-  || overrideMonster.system.saveCategory !== ""
-  || overrideMonster.system.saveLevel !== null) {
-  throw new Error("hidden Save Category/Level overrides were not cleared");
+  || overrideMonster.system.saveCategory !== "cleric"
+  || overrideMonster.system.saveLevel !== 5) {
+  throw new Error("editable Save Category/Level overrides were cleared");
 }
 
 // Stale manual save numbers from older actors are cleared once; the flag makes
