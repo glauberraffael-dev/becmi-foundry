@@ -495,16 +495,21 @@
       <div class="becmi-field becmi-field--wide"><label>{{localize 'BECMI.labels.damage'}}:</label><input name="system.damage" type="text" value="{{system.damage}}" {{#unless editable}}disabled{{/unless}}></div>
       <div class="becmi-field"><label>{{localize 'BECMI.labels.appearing'}}:</label><input name="system.appearing" type="text" value="{{system.appearing}}" {{#unless editable}}disabled{{/unless}}></div>
       <div class="becmi-field"><label>{{localize 'BECMI.labels.saveAs'}}:</label><input name="system.saveAs" type="text" value="{{system.saveAs}}" {{#unless editable}}disabled{{/unless}}></div>
-      <div class="becmi-field">
-        <label>{{localize 'BECMI.labels.saveCategory'}}:</label>
-        <select name="system.saveCategory" {{#unless editable}}disabled{{/unless}}>
-          <option value="">{{localize 'BECMI.sheet.useSaveAs'}}</option>
-          {{#each monsterSaveCategoryOptions as |option|}}
-          <option value="{{option.key}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
-          {{/each}}
-        </select>
+      <div class="becmi-field-pair">
+        <div class="becmi-field">
+          <label>{{localize 'BECMI.labels.saveCategory'}}:</label>
+          <select class="becmi-select-button" name="system.saveCategory" {{#unless editable}}disabled{{/unless}}>
+            <option value="">{{localize 'BECMI.sheet.useSaveAs'}}</option>
+            {{#each monsterSaveCategoryOptions as |option|}}
+            <option value="{{option.key}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="becmi-field">
+          <label>{{localize 'BECMI.labels.saveLevel'}}:</label>
+          <input name="system.saveLevel" type="number" min="1" max="36" value="{{system.saveLevel}}" title="{{localize 'BECMI.labels.saveAsLevelHint'}}" {{#unless editable}}disabled{{/unless}}>
+        </div>
       </div>
-      <div class="becmi-field"><label>{{localize 'BECMI.labels.saveLevel'}}:</label><input name="system.saveLevel" type="number" min="1" max="36" value="{{system.saveLevel}}" title="{{localize 'BECMI.labels.saveAsLevelHint'}}" {{#unless editable}}disabled{{/unless}}></div>
       <div class="becmi-field"><label>{{localize 'BECMI.labels.morale'}}:</label><input name="system.morale" type="number" value="{{system.morale}}" {{#unless editable}}disabled{{/unless}}></div>
       <div class="becmi-field"><label>{{localize 'BECMI.labels.treasure'}}:</label><input name="system.treasure" type="text" value="{{system.treasure}}" {{#unless editable}}disabled{{/unless}}></div>
       <div class="becmi-field"><label>{{localize 'BECMI.labels.intelligence'}}:</label><input name="system.intelligence" type="number" value="{{system.intelligence}}" {{#unless editable}}disabled{{/unless}}></div>

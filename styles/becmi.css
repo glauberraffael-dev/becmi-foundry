@@ -199,6 +199,30 @@
   opacity: 1;
 }
 
+/* Monster save class reads as a button, paired with its level input. */
+.becmi.sheet select.becmi-select-button {
+  appearance: none;
+  background-color: var(--becmi-paper-alt);
+  background-image: linear-gradient(45deg, transparent 50%, var(--becmi-ink) 50%),
+    linear-gradient(135deg, var(--becmi-ink) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 55%, calc(100% - 8px) 55%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px, 4px 4px;
+  border: 1px solid var(--becmi-border);
+  border-radius: 2px;
+  color: var(--becmi-ink);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 1.1rem 0.1rem 0.35rem;
+}
+
+.becmi.sheet select.becmi-select-button:disabled {
+  background-color: var(--becmi-input-disabled);
+  color: var(--becmi-muted);
+  cursor: default;
+}
+
 .becmi.sheet .window-content button:not(.header-control) {
   color: var(--becmi-ink);
   background: var(--becmi-paper-alt);

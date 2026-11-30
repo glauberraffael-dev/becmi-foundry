@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.52
+
+- Styled the monster `Save Category` selector as a button-like dropdown and
+  paired it with the `Save Level` input on the Main tab, matching the requested
+  class/level layout without adding a second `Save As` field.
+- Added CSS and regression checks for the paired button-style selector.
+
 ## 0.1.51
 
 - Folded the removed monster Saves tab back into the Main tab beside `Save As`:

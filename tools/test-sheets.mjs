@@ -291,6 +291,7 @@ if (body.includes('data-tab="saves"') || body.includes('data-monster-saves')) {
 }
 for (const marker of [
   'name="system.saveCategory"', 'name="system.saveLevel"',
+  'class="becmi-select-button"', 'class="becmi-field-pair"',
   "BECMI.sheet.useSaveAs", "BECMI.labels.saveBase",
   "BECMI.labels.saveAuto", "BECMI.labels.saveMod",
   "BECMI.labels.itemBonus", "BECMI.labels.saveTarget"

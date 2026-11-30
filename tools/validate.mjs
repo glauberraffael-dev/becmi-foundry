@@ -570,6 +570,11 @@ if (sheetSource.includes('["saves", "BECMI.sheet.tab.saves"]')
   || actorBody.includes('data-monster-saves')) {
   note("monster sheets: the obsolete Saves tab is still present");
 }
+if (!actorBody.includes('class="becmi-select-button"')
+  || !actorBody.includes('class="becmi-field-pair"')
+  || !css.includes(".becmi-select-button")) {
+  note("monster sheets: Save Category must be a button-style select paired with Save Level");
+}
 if (!css.includes(".becmi-tab-panel.is-active")) note("CSS: tab panels cannot scroll");
 if (!css.includes(".becmi-scroll-y")) note("CSS: reusable scroll container is missing");
 if (!css.includes("overscroll-behavior: contain")) note("CSS: scroll containers do not contain overscroll");
