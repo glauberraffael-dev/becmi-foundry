@@ -518,9 +518,45 @@ for (const marker of [
   if (!wizardTemplate.includes(marker)) note(`character wizard template: missing ${marker}`);
 }
 if (!actorBody.includes('data-action="openWizard"')) note("actor sheet: missing creation wizard button");
+
+const monsterCreationSource = await readFile(join(root, "scripts/monster-creation.mjs"), "utf8");
+for (const token of [
+  "export const MONSTER_WIZARD_MODES", "export const MONSTER_WIZARD_STEPS",
+  "export function normalizeMonsterHitDice", "export function monsterAsterisks",
+  "export function buildMonsterPlan", "export function toMonsterUpdates",
+  "constructCostWithAsterisks", '"flags.becmi.asterisks"'
+]) {
+  if (!monsterCreationSource.includes(token)) note(`monster-creation.mjs: missing ${token}`);
+}
+const monsterWizardSource = await readFile(join(root, "scripts/applications/monster-wizard.mjs"), "utf8");
+for (const token of [
+  "HandlebarsApplicationMixin(ApplicationV2)", "static PARTS", "static async #apply",
+  "buildMonsterPlan", "Actor.create", "await this.actor.update(changes)",
+  "switchMode", "addAsterisk", "rollHp"
+]) {
+  if (!monsterWizardSource.includes(token)) note(`monster-wizard.mjs: missing ${token}`);
+}
+const monsterWizardTemplate = await readFile(join(root, "templates/actor/monster-wizard.hbs"), "utf8");
+for (const marker of [
+  'data-action="switchMode" data-mode=', 'data-action="switchStep" data-step=',
+  'data-action="addAsterisk"', 'data-action="removeAsterisk"', 'data-action="rollHp"',
+  'data-action="apply"', 'name="asterisks"', 'name="saveAs"', 'name="casterClass"'
+]) {
+  if (!monsterWizardTemplate.includes(marker)) note(`monster wizard template: missing ${marker}`);
+}
+if (!actorBody.includes('data-action="openMonsterWizard"')) note("actor sheet: missing monster wizard button");
+const monsterApiSource = await readFile(join(root, "scripts/monster-wizard-actions.mjs"), "utf8");
+if (!monsterApiSource.includes("export function registerMonsterWizardApi")) {
+  note("monster-wizard-actions.mjs: missing registerMonsterWizardApi");
+}
+const systemSource = await readFile(join(root, "scripts/becmi.mjs"), "utf8");
+if (!systemSource.includes("registerMonsterWizardApi()")) note("becmi.mjs: monster wizard API not registered");
 for (const key of [
   "BECMI.wizard.open", "BECMI.wizard.title", "BECMI.wizard.step.combat",
-  "BECMI.wizard.step.languages", "BECMI.notification.wizardApplied"
+  "BECMI.wizard.step.languages", "BECMI.notification.wizardApplied",
+  "BECMI.monsterWizard.open", "BECMI.monsterWizard.title",
+  "BECMI.monsterWizard.step.construct", "BECMI.monsterWizard.asterisks",
+  "BECMI.notification.monsterWizardApplied"
 ]) {
   if (!lang[key]) note(`lang: missing ${key}`);
 }

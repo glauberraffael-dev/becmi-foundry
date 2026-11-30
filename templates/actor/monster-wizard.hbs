@@ -1,0 +1,249 @@
+<div class="becmi-wizard">
+  <nav class="becmi-wizard-nav becmi-monster-wizard-modes" aria-label="{{localize 'BECMI.monsterWizard.modes'}}">
+    {{#each modes as |mode|}}
+    <button type="button" class="becmi-wizard-step-button{{#if mode.active}} is-active{{/if}}"
+      data-action="switchMode" data-mode="{{mode.key}}">{{mode.label}}</button>
+    {{/each}}
+  </nav>
+
+  <nav class="becmi-wizard-nav" aria-label="{{localize 'BECMI.monsterWizard.steps'}}">
+    {{#each steps as |step|}}
+    <button type="button" class="becmi-wizard-step-button{{#if step.active}} is-active{{/if}}"
+      data-action="switchStep" data-step="{{step.key}}">{{step.label}}</button>
+    {{/each}}
+  </nav>
+
+  <div class="becmi-wizard-scroll">
+    {{#if (eq activeStep "identity")}}
+    <section class="becmi-wizard-panel">
+      <h2>{{localize 'BECMI.monsterWizard.identity'}}</h2>
+      <div class="becmi-wizard-grid">
+        <label>{{localize 'BECMI.labels.name'}}
+          <input type="text" name="name" value="{{state.name}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.labels.monsterType'}}
+          <input type="text" name="monsterType" value="{{state.monsterType}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.labels.alignment'}}
+          <input type="text" name="alignment" value="{{state.alignment}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.labels.appearing'}}
+          <input type="text" name="appearing" value="{{state.appearing}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.labels.terrain'}}
+          <input type="text" name="terrain" value="{{state.terrain}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.labels.source'}}
+          <input type="text" name="source" value="{{state.source}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.labels.page'}}
+          <input type="number" name="page" min="0" value="{{state.page}}">
+        </label>
+      </div>
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.identityHint'}}</p>
+    </section>
+    {{/if}}
+
+    {{#if (eq activeStep "hitDice")}}
+    <section class="becmi-wizard-panel">
+      <h2>{{localize 'BECMI.monsterWizard.hitDice'}}</h2>
+      <div class="becmi-wizard-grid">
+        <label>{{localize 'BECMI.labels.hd'}}
+          <input type="text" name="hd" value="{{state.hd}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.monsterWizard.asterisks'}}
+          <input type="number" name="asterisks" min="0" max="30" value="{{state.asterisks}}">
+        </label>
+      </div>
+      <div class="becmi-wizard-actions">
+        <button type="button" data-action="removeAsterisk" data-delta="-1" title="{{localize 'BECMI.monsterWizard.removeAsterisk'}}">−</button>
+        <span class="becmi-wizard-readout">{{localize 'BECMI.monsterWizard.asteriskMarks'}}: {{asteriskMarks}}</span>
+        <button type="button" data-action="addAsterisk" data-delta="1" title="{{localize 'BECMI.monsterWizard.addAsterisk'}}">+</button>
+      </div>
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.asterisksHint'}}</p>
+      <div class="becmi-wizard-grid">
+        <label>{{localize 'BECMI.monsterWizard.hpMode'}}
+          <select name="hpMode">
+            <option value="average" {{#if (eq state.hpMode "average")}}selected{{/if}}>{{localize 'BECMI.monsterWizard.hpAverage'}}</option>
+            <option value="rolled" {{#if (eq state.hpMode "rolled")}}selected{{/if}}>{{localize 'BECMI.monsterWizard.hpRolled'}}</option>
+            <option value="manual" {{#if (eq state.hpMode "manual")}}selected{{/if}}>{{localize 'BECMI.monsterWizard.hpManual'}}</option>
+          </select>
+        </label>
+        <label>{{localize 'BECMI.labels.hp'}}
+          <input type="number" name="hp" min="1" value="{{state.hp}}">
+        </label>
+        <button type="button" data-action="rollHp">{{localize 'BECMI.rolls.hitPoints'}}</button>
+        <button type="button" data-action="averageHp">{{localize 'BECMI.monsterWizard.hpAverage'}}</button>
+        <label>{{localize 'BECMI.labels.ac'}}
+          <input type="number" name="ac" value="{{state.ac}}">
+        </label>
+        <label>{{localize 'BECMI.labels.morale'}}
+          <input type="number" name="morale" min="2" max="12" value="{{state.morale}}">
+        </label>
+        <label>{{localize 'BECMI.labels.intelligence'}}
+          <input type="number" name="intelligence" min="0" max="20" value="{{state.intelligence}}">
+        </label>
+        <label>{{localize 'BECMI.labels.treasure'}}
+          <input type="text" name="treasure" value="{{state.treasure}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.monsterWizard.moveDungeon'}}
+          <input type="number" name="moveDungeon" min="0" value="{{state.moveDungeon}}">
+        </label>
+        <label>{{localize 'BECMI.monsterWizard.moveOutdoor'}}
+          <input type="number" name="moveOutdoor" min="0" value="{{state.moveOutdoor}}">
+        </label>
+      </div>
+      <div class="becmi-wizard-readout">
+        <span>{{localize 'BECMI.monsterWizard.hdFormula'}}: {{plan.preview.hdDisplay}} → {{plan.preview.hdFormula}}</span>
+        <span>{{localize 'BECMI.labels.thac0'}}: {{plan.preview.thac0}}</span>
+        <span>{{localize 'BECMI.monsterWizard.xpRow'}}: {{plan.preview.xp.row}}</span>
+        <span>{{localize 'BECMI.monsterWizard.xpBase'}}: {{plan.preview.xp.base}}</span>
+        <span>{{localize 'BECMI.monsterWizard.xpBonus'}}: {{plan.preview.xp.bonusPerAsterisk}} × {{plan.preview.asterisks}}</span>
+        <span>{{localize 'BECMI.labels.xpValue'}}: {{plan.preview.xp.xp}}</span>
+      </div>
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.derivedHint'}}</p>
+    </section>
+    {{/if}}
+
+    {{#if (eq activeStep "construct")}}
+    <section class="becmi-wizard-panel">
+      <h2>{{localize 'BECMI.monsterWizard.construct'}}</h2>
+      <div class="becmi-wizard-grid">
+        <label>{{localize 'BECMI.monsterWizard.casterClass'}}
+          <select name="casterClass">
+            {{#each constructClassOptions as |option|}}
+            <option value="{{option.key}}" {{#if (eq option.key ../state.casterClass)}}selected{{/if}}>{{option.label}}</option>
+            {{/each}}
+          </select>
+        </label>
+        <label>{{localize 'BECMI.monsterWizard.casterLevel'}}
+          <input type="number" name="casterLevel" min="1" max="36" value="{{state.casterLevel}}">
+        </label>
+        <label>{{localize 'BECMI.monsterWizard.casterAbility'}}
+          <input type="number" name="casterAbility" min="3" max="18" value="{{state.casterAbility}}">
+        </label>
+        <label>{{localize 'BECMI.labels.hd'}}
+          <input type="text" name="hd" value="{{state.hd}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.monsterWizard.asterisks'}}
+          <input type="number" name="asterisks" min="0" max="30" value="{{state.asterisks}}">
+        </label>
+      </div>
+      <div class="becmi-wizard-readout">
+        <span>{{localize 'BECMI.labels.hp'}}: {{plan.preview.hp}}</span>
+        <span>{{localize 'BECMI.labels.thac0'}}: {{plan.preview.thac0}}</span>
+        <span>{{localize 'BECMI.labels.xpValue'}}: {{plan.preview.xp.xp}}</span>
+        <span>{{localize 'BECMI.monsterWizard.costHd'}}: {{plan.preview.construct.cost.hitDiceGp}} gp</span>
+        <span>{{localize 'BECMI.monsterWizard.costAsterisks'}}: {{plan.preview.construct.cost.asteriskGp}} gp</span>
+        <span>{{localize 'BECMI.monsterWizard.costTotal'}}: {{plan.preview.construct.cost.totalGp}} gp</span>
+        <span>{{localize 'BECMI.monsterWizard.chance'}}: {{constructChanceText}}</span>
+        <span>{{localize 'BECMI.monsterWizard.requiredLevel'}}: {{plan.preview.construct.requiredLevel}}</span>
+        <span>{{localize 'BECMI.monsterWizard.requiredSpell'}}: {{plan.preview.construct.requiredSpell}}</span>
+      </div>
+      {{#if plan.preview.construct.doubledCost}}
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.doubledCostHint'}}</p>
+      {{/if}}
+      {{#unless plan.preview.construct.clericAllowed}}
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.clericHint'}}</p>
+      {{/unless}}
+      {{#if plan.preview.construct.overMaximum}}
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.overMaximumHint'}}</p>
+      {{/if}}
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.constructHint'}}</p>
+    </section>
+    {{/if}}
+
+    {{#if (eq activeStep "saves")}}
+    <section class="becmi-wizard-panel">
+      <h2>{{localize 'BECMI.sheet.savingThrows'}}</h2>
+      <div class="becmi-wizard-grid">
+        <label>{{localize 'BECMI.labels.saveAs'}}
+          <input type="text" name="saveAs" value="{{state.saveAs}}" autocomplete="off">
+        </label>
+        <label>{{localize 'BECMI.labels.saveCategory'}}
+          <select name="saveCategory">
+            <option value="">{{localize 'BECMI.sheet.useSaveAs'}}</option>
+            {{#each saveCategoryOptions as |option|}}
+            <option value="{{option.key}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
+            {{/each}}
+          </select>
+        </label>
+        <label>{{localize 'BECMI.labels.saveLevel'}}
+          <input type="number" name="saveLevel" min="1" max="36" value="{{state.saveLevel}}">
+        </label>
+      </div>
+      <table class="becmi-table">
+        <thead><tr>
+          <th>{{localize 'BECMI.sheet.skill'}}</th>
+          <th>{{localize 'BECMI.monsterWizard.target'}}</th>
+        </tr></thead>
+        <tbody>
+          {{#each saveRows as |row|}}
+          <tr><th>{{row.label}}</th><td class="becmi-derived">{{row.target}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.savesHint'}}</p>
+    </section>
+    {{/if}}
+
+    {{#if (eq activeStep "attacks")}}
+    <section class="becmi-wizard-panel">
+      <h2>{{localize 'BECMI.labels.attacks'}}</h2>
+      <label class="becmi-wizard-full">{{localize 'BECMI.labels.attacks'}}
+        <textarea name="attacks" rows="2">{{state.attacks}}</textarea>
+      </label>
+      <label class="becmi-wizard-full">{{localize 'BECMI.labels.damage'}}
+        <textarea name="damage" rows="2">{{state.damage}}</textarea>
+      </label>
+      {{#if attackRows.length}}
+      <table class="becmi-table">
+        <thead><tr>
+          <th>{{localize 'BECMI.monsterWizard.attack'}}</th>
+          <th>{{localize 'BECMI.labels.damage'}}</th>
+          <th>{{localize 'BECMI.monsterWizard.attackNote'}}</th>
+        </tr></thead>
+        <tbody>
+          {{#each attackRows as |row|}}
+          <tr><th>{{row.name}}</th><td>{{row.damage}}</td><td>{{row.note}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+      {{else}}
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.noAttacks'}}</p>
+      {{/if}}
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.attacksHint'}}</p>
+    </section>
+    {{/if}}
+
+    {{#if (eq activeStep "review")}}
+    <section class="becmi-wizard-panel">
+      <h2>{{localize 'BECMI.monsterWizard.review'}}</h2>
+      <div class="becmi-wizard-readout">
+        <span>{{localize 'BECMI.labels.name'}}: {{plan.preview.name}}</span>
+        <span>{{localize 'BECMI.labels.hd'}}: {{plan.preview.hdDisplay}}</span>
+        <span>{{localize 'BECMI.labels.hp'}}: {{plan.preview.hp}}</span>
+        <span>{{localize 'BECMI.labels.ac'}}: {{plan.preview.ac}}</span>
+        <span>{{localize 'BECMI.labels.thac0'}}: {{plan.preview.thac0}}</span>
+        <span>{{localize 'BECMI.labels.xpValue'}}: {{plan.preview.xp.xp}}</span>
+        <span>{{localize 'BECMI.monsterWizard.modes'}}: {{modeLabel}}</span>
+      </div>
+      <p class="becmi-wizard-hint">{{localize 'BECMI.monsterWizard.reviewHint'}}</p>
+      {{#if issues.length}}
+      <ul class="becmi-wizard-issues">
+        {{#each issues as |entry|}}
+        <li class="{{entry.severity}}">{{entry.label}}</li>
+        {{/each}}
+      </ul>
+      {{else}}
+      <p class="becmi-wizard-ok">{{localize 'BECMI.monsterWizard.noIssues'}}</p>
+      {{/if}}
+    </section>
+    {{/if}}
+  </div>
+
+  <footer class="becmi-wizard-footer">
+    <button type="button" data-action="cancel">{{localize 'BECMI.monsterWizard.cancel'}}</button>
+    <button type="button" class="becmi-wizard-apply" data-action="apply">{{applyLabel}}</button>
+  </footer>
+</div>

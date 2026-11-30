@@ -251,6 +251,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       rollTurnUndead: BECMIActorSheet.#rollTurnUndead,
       detectEvil: BECMIActorSheet.#detectEvil,
       openWizard: BECMIActorSheet.#openWizard,
+      openMonsterWizard: BECMIActorSheet.#openMonsterWizard,
       createCharacter: BECMIActorSheet.#createCharacter,
       levelUp: BECMIActorSheet.#levelUp,
       restSpells: BECMIActorSheet.#restSpells,
@@ -1002,6 +1003,16 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
     const { CharacterWizard } = await import("../applications/character-wizard.mjs");
     new CharacterWizard(this.actor).render(true);
+  }
+
+  /** Open the monster wizard for this Actor; macros can also open it without one. */
+  static async #openMonsterWizard() {
+    if (!this.isEditable || !this.editMode) {
+      ui.notifications.warn(game.i18n.localize("BECMI.notification.editModeRequired"));
+      return;
+    }
+    const { MonsterWizard } = await import("../applications/monster-wizard.mjs");
+    new MonsterWizard(this.actor).render(true);
   }
 
   static async #createCharacter() {

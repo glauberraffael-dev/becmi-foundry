@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.54
+
+- Added a **Monster Wizard** with two modes. `Statistics` builds a statted
+  monster from Hit Dice, asterisks, HP, AC, saves and attack notation;
+  `Magical construction` applies the RC construct rules (2,000 gp per HD plus
+  5,000 gp per asterisk, doubled at four or more asterisks; creation chance;
+  spell tier; minimum level and clerical restrictions).
+- One asterisk per special ability is now a durable flag. XP uses the RC table
+  row plus that row's asterisk bonus, while the stored HD stays plain so rolls,
+  THAC0 and saves are unchanged. Derived combat values are previewed but never
+  written.
+- The wizard can edit an existing monster from its Main tab or create a new one
+  through `game.becmi.monsterWizard.open()` (no Actor argument).
+- Added pure rule tests, wizard smoke tests, validation markers and localization.
+
 ## 0.1.53
 
 - Removed commas from `Save As` everywhere: parsing, sheet submissions, every
