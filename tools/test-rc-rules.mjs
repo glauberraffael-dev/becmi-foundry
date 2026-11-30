@@ -27,6 +27,7 @@ import {
   monsterSaveTargetsForConfig, monsterSpellcasterInfo, monsterThac0, monsterXpValue,
   MONSTER_XP_TABLE, normalizeClassKey, normalizeMonsterSaveCategory, parseMonsterHitDice,
   parseMonsterSaveAs, planAbilityAdjustment, primeRequisiteBonus, pursuitRound,
+  repairMonsterSaveAsValue,
   reactionBand, reactionStep, resolveMonsterSaveConfig, resolveTurnResult, rollExpression, rollMagicItem,
   rollTreasureType, spellKey, spellSlotsForLevel, spellsFor, sumDamage, surpriseCheck,
   treasureTypeInfo, TREASURE_TYPES, turnUndeadCell, turnUndeadColumn, turnUndeadTable,
@@ -397,7 +398,17 @@ check("monster Save As resolves to character saving-throw targets", () => {
   assert.equal(monsterSaveTargets("Character type and level"), null);
 });
 
-check("monster save category and level override imported Save As", () => {
+check("duplicate Save As fields recover the typed token without touching OCR noise", () => {
+  assert.equal(repairMonsterSaveAsValue("F1,,,,,,M10", "1"), "M10");
+  assert.equal(repairMonsterSaveAsValue("M10,F1,,,,,,F1,,,,,", "1"), "M10");
+  assert.equal(repairMonsterSaveAsValue(",,,,,,,,M10,F1,,,,,,M10", "1"), "M10");
+  assert.equal(repairMonsterSaveAsValue("F1,,,,,", "1"), null);
+  assert.equal(repairMonsterSaveAsValue("F7 F21 F36", "9"), null);
+  assert.equal(repairMonsterSaveAsValue("Normal Man", "1"), null);
+  assert.equal(repairMonsterSaveAsValue("M10", "1"), null);
+});
+
+check("legacy monster save category and level still resolve when present", () => {
   assert.deepEqual(normalizeMonsterSaveCategory("M"), "magic-user");
   assert.deepEqual(normalizeMonsterSaveCategory("Normal Man"), "normalMan");
   assert.equal(normalizeMonsterSaveCategory("not-a-class"), null);

@@ -67,7 +67,6 @@ function classUpdateFor(key) {
 
 const SHEET_TABS = [
   ["main", "BECMI.sheet.tab.main"],
-  ["saves", "BECMI.sheet.tab.saves"],
   ["features", "BECMI.sheet.tab.features"],
   ["creation", "BECMI.sheet.tab.creation"],
   ["equipment", "BECMI.sheet.tab.equipment"],
@@ -381,7 +380,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       casterInfo || flags.spellcaster || actor.items.some((item) => item.type === "spell")
     );
     const monsterSaveConfig = isCharacter ? null : resolveMonsterSaveConfig(actor.system);
-    const storedSaveCategory = String(actor.system.saveCategory ?? "");
     const hasSpellsTab = canCast || monsterSpellcaster;
     const spellClassKey = nameLevel.canCastCleric
       ? "cleric" : canCast ? classKey : (casterInfo?.classKey ?? "magic-user");
@@ -423,11 +421,6 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       monsterSaveSummary: monsterSaveConfig
         ? `${game.i18n.localize(MONSTER_SAVE_CATEGORIES[monsterSaveConfig.classKey]?.label ?? "BECMI.labels.saveAs")} ${monsterSaveConfig.classKey === "normalMan" ? "" : monsterSaveConfig.level}`.trim()
         : game.i18n.localize("BECMI.labels.saveAs"),
-      monsterSaveCategoryOptions: Object.values(MONSTER_SAVE_CATEGORIES).map((entry) => ({
-        key: entry.key,
-        label: game.i18n.localize(entry.label),
-        selected: storedSaveCategory === entry.key
-      })),
       canTurn, turnUndeadLevel, nameLevel, nameLevelStored, nameLevelChoices, clericSpellSlots,
       canThief, canMastery, masteryEnabled, canGeneral, generalEnabled,
       masteryToggleLabel: game.i18n.localize(masteryEnabled
@@ -733,14 +726,13 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }));
 
     const definitions = isCharacter ? SHEET_TABS.filter(([id]) => {
-      if (id === "saves") return false;
       if (id === "spells") return canCast;
       if (id === "thief") return canThief;
       if (id === "general") return canGeneral;
       if (id === "undead") return canTurn;
       if (id === "mastery") return canMastery;
       return true;
-    }) : SHEET_TABS.filter(([id]) => ["main", "saves", "equipment", "effects",
+    }) : SHEET_TABS.filter(([id]) => ["main", "equipment", "effects",
       ...(monsterSpellcaster ? ["spells"] : []), "notes"].includes(id));
     context.tabs = definitions.map(([id, label]) => ({
       id, label: game.i18n.localize(label), active: id === this.activeTab
@@ -809,6 +801,12 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // them. The data model re-derives the value on every prepare cycle.
     delete changes["system.attributes.xpNext"];
     stripDerivedSaveFields(changes);
+    // The Saves tab was removed: Save As on the Main tab is the only editable
+    // source. Clear legacy overrides so a new Save As always drives the targets.
+    if (this.actor.type === "monster" && "system.saveAs" in changes) {
+      changes["system.saveCategory"] = "";
+      changes["system.saveLevel"] = null;
+    }
 
     if ("system.attributes.classKey" in changes) {
       const classChanges = classUpdateFor(changes["system.attributes.classKey"]);

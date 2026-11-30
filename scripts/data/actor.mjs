@@ -390,8 +390,8 @@ export class MonsterData extends foundry.abstract.TypeDataModel {
       }), { initial: [] }),
       appearing: new f.StringField({ initial: "", label: "BECMI.labels.appearing" }),
       saveAs: new f.StringField({ initial: "", label: "BECMI.labels.saveAs" }),
-      // Optional explicit save category/level. Blank values keep the imported
-      // Save As text as the source, so existing compendium monsters are stable.
+      // Legacy explicit save category/level. No sheet edits these any more;
+      // the one-time repair clears them so Save As remains the only source.
       saveCategory: new f.StringField({ initial: "", label: "BECMI.labels.saveCategory" }),
       saveLevel: new f.NumberField({ initial: null, nullable: true, integer: true, min: 1, max: 36, label: "BECMI.labels.saveLevel" }),
       morale: new f.NumberField({ initial: 7, integer: true, min: 2, max: 12, label: "BECMI.labels.morale" }),

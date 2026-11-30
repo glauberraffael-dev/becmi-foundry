@@ -505,7 +505,6 @@
 
   "BECMI.sheet.tabs": "Character sheet sections",
   "BECMI.sheet.tab.main": "Main",
-  "BECMI.sheet.tab.saves": "Saves",
   "BECMI.sheet.tab.equipment": "Equipment",
   "BECMI.sheet.tab.spells": "Spells",
   "BECMI.sheet.tab.thief": "Thief Skills",
@@ -796,8 +795,7 @@
   "BECMI.sheet.tab.bonus": "Bonuses",
   "BECMI.sheet.acBonusHint": "AC bonuses come from equipped items on the Bonuses tab of armor and magic items.",
   "BECMI.sheet.saveDerivationHint": "Save targets are derived from class level, ability scores, active effects and equipped items; they cannot be edited here.",
-  "BECMI.sheet.monsterSaveDerivationHint": "Monster saves come from the Save Category and Level, then active effects and equipped items. Wisdom is not applied to monsters.",
-  "BECMI.sheet.useSaveAs": "Use Save As",
+  "BECMI.sheet.monsterSaveDerivationHint": "Monster saves come from Save As and Hit Dice, then active effects and equipped items. Wisdom is not applied to monsters.",
   "BECMI.sheet.itemBonusHint": "Bonuses apply only while the item is equipped. Lower save targets are easier to roll.",
   "BECMI.sheet.rollMonsterHpHint": "Roll hit dice and apply the result to this monster's HP.",
   "BECMI.sheet.monsterWeaponHint": "Drop weapon items here to give a monster weapons. A \"by weapon\" attack uses the first weapon.",

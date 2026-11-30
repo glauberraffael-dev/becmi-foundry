@@ -518,6 +518,30 @@ export function parseMonsterSaveAs(saveAs, hd = "1") {
   return { classKey, level: Math.max(1, Math.min(36, Number(match[2]))), label: raw };
 }
 
+/**
+ * Recover a Save As value damaged by the duplicate sheet fields in 0.1.49.
+ *
+ * The Main and Saves tabs both submitted `system.saveAs`, so Foundry joined the
+ * two values with commas. OCR noise also leaves trailing empty comma segments;
+ * those old entries must not be rewritten. Only the token that was typed into
+ * the form (the one not followed by an empty segment) is a safe recovery.
+ */
+export function repairMonsterSaveAsValue(saveAs, hd = "1") {
+  const raw = String(saveAs ?? "");
+  if (!raw.includes(",,")) return null;
+  const segments = raw.split(",");
+  const candidates = [];
+  for (let index = 0; index < segments.length; index += 1) {
+    const token = segments[index].trim();
+    if (!token || !parseMonsterSaveAs(token, hd)) continue;
+    const next = segments[index + 1];
+    if (next !== undefined && next.trim() === "") continue;
+    candidates.push(token);
+  }
+  if (!candidates.length || candidates[0] === raw) return null;
+  return candidates[0];
+}
+
 const MONSTER_CASTER_PATTERNS = [
   ["magic-user", /\bmagic[\s-]?user\b|\bwizard\b/i],
   ["cleric", /\bcleric\b|\bpriest\b/i],

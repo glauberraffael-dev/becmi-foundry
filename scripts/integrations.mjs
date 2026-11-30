@@ -79,7 +79,7 @@ function stripDerivedSaveFields(changed, options) {
 
 import {
   RC, adjustment, getRCClass, hpForLevel, levelForXp, monsterHpFromHitDice,
-  normalizeClassKey, parseMonsterHitDice, spellKey
+  normalizeClassKey, parseMonsterHitDice, repairMonsterSaveAsValue, spellKey
 } from "./rules-rc.mjs";
 
 export function spellListsForClass(classInfo, { druid = false } = {}) {
@@ -505,6 +505,7 @@ export function registerIntegrations() {
     if (game.userId !== userId) return;
     if (actor.type === "monster") {
       repairMonsterHitPoints(actor).catch((err) => console.error("BECMI | repairMonsterHitPoints", err));
+      repairMonsterSaveAs(actor).catch((err) => console.error("BECMI | repairMonsterSaveAs", err));
     }
     const classItem = actor.items.find((item) => item.type === "class");
     if (classItem) {
@@ -518,7 +519,10 @@ export function registerIntegrations() {
 
   Hooks.once("ready", () => {
     for (const actor of game.actors) {
-      if (actor.type === "monster") repairMonsterHitPoints(actor);
+      if (actor.type === "monster") {
+        repairMonsterHitPoints(actor);
+        repairMonsterSaveAs(actor).catch((err) => console.error("BECMI | repairMonsterSaveAs", err));
+      }
       repairSpellFormulas(actor).catch((err) => console.error("BECMI | repairSpellFormulas", err));
       repairDerivedSaves(actor).catch((err) => console.error("BECMI | repairDerivedSaves", err));
       refreshActorFromClass(actor).catch((err) => console.error("BECMI | refreshActorFromClass", err));
@@ -582,4 +586,24 @@ export async function repairMonsterHitPoints(actor) {
     "system.attributes.hp": { value: expected, max: expected }
   });
   return 1;
+}
+
+/**
+ * One-time repair for Save As values joined by the duplicate 0.1.49 fields.
+ * OCR comma noise is left intact unless a second, typed token is recoverable.
+ */
+export async function repairMonsterSaveAs(actor) {
+  if (actor?.type !== "monster" || !actor.update || actor.flags?.becmi?.saveAsRepaired) return 0;
+  const repaired = repairMonsterSaveAsValue(
+    getProperty(actor.system, "saveAs"), getProperty(actor.system, "hd")
+  );
+  const changes = { "flags.becmi.saveAsRepaired": true };
+  if (repaired) changes["system.saveAs"] = repaired;
+  // The removed Saves tab could leave hidden category/level overrides behind.
+  // Save As on the Main tab is now the only editable save source.
+  if (getProperty(actor.system, "saveCategory")) changes["system.saveCategory"] = "";
+  const saveLevel = getProperty(actor.system, "saveLevel");
+  if (saveLevel !== null && saveLevel !== undefined) changes["system.saveLevel"] = null;
+  await actor.update(changes, { becmiDerivedRepair: true });
+  return Object.keys(changes).length - 1;
 }

@@ -32,6 +32,7 @@ const {
   registerIntegrations,
   repairDerivedSaves,
   repairMonsterHitPoints,
+  repairMonsterSaveAs,
   repairSpellFormulas,
   spellFormulaFor,
   spellItemData,
@@ -286,6 +287,52 @@ const rolledMonster = {
 };
 if (await repairMonsterHitPoints(rolledMonster) !== 0) throw new Error("a rolled monster HP was changed");
 
+// The 0.1.49 sheet submitted Save As twice, joining the Main and Saves values.
+const duplicatedMonster = {
+  type: "monster",
+  system: { hd: "1", saveAs: "F1,,,,,,M10", saveCategory: "magic-user", saveLevel: 10 },
+  flags: {},
+  async update(changes, options) {
+    if (options?.becmiDerivedRepair !== true) throw new Error("Save As repair must bypass derived-field stripping");
+    for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
+  }
+};
+if (await repairMonsterSaveAs(duplicatedMonster) !== 3
+  || getProperty(duplicatedMonster, "system.saveAs") !== "M10"
+  || getProperty(duplicatedMonster, "system.saveCategory") !== ""
+  || getProperty(duplicatedMonster, "system.saveLevel") !== null
+  || getProperty(duplicatedMonster, "flags.becmi.saveAsRepaired") !== true) {
+  throw new Error("joined Save As values or hidden overrides were not repaired");
+}
+if (await repairMonsterSaveAs(duplicatedMonster) !== 0) {
+  throw new Error("Save As repair was not idempotent");
+}
+const ocrMonster = {
+  type: "monster",
+  system: { hd: "1", saveAs: "F1,,,,," },
+  flags: {},
+  async update(changes) {
+    for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
+  }
+};
+if (await repairMonsterSaveAs(ocrMonster) !== 0 || ocrMonster.system.saveAs !== "F1,,,,,") {
+  throw new Error("regular OCR comma noise in Save As was rewritten");
+}
+const overrideMonster = {
+  type: "monster",
+  system: { hd: "9", saveAs: "F7", saveCategory: "cleric", saveLevel: 5 },
+  flags: {},
+  async update(changes) {
+    for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
+  }
+};
+if (await repairMonsterSaveAs(overrideMonster) !== 2
+  || overrideMonster.system.saveAs !== "F7"
+  || overrideMonster.system.saveCategory !== ""
+  || overrideMonster.system.saveLevel !== null) {
+  throw new Error("hidden Save Category/Level overrides were not cleared");
+}
+
 // Stale manual save numbers from older actors are cleared once; the flag makes
 // the repair idempotent and ActiveEffect documents are left untouched.
 const staleSaves = {
@@ -372,4 +419,4 @@ if (getProperty(nested, "system.saveCategory") !== "elf"
   throw new Error("editable monster save controls were stripped from a nested update");
 }
 
-console.log("Integrations OK (class apply, XP, spell lists, dedupe, druid, spell import, grimoire sync, auto level, monster HP, token HP, derived xpNext and saves).");
+console.log("Integrations OK (class apply, XP, spell lists, dedupe, druid, spell import, grimoire sync, auto level, monster HP, Save As repair, token HP, derived xpNext and saves).");

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.50
+
+- Fixed monster saving throws: `Save As` was submitted by both the Main and
+  Saves panels, so edits were concatenated with a stale value and appeared to
+  do nothing. The dedicated Saves tab was removed; `Save As` is now editable
+  only on the Main tab and remains the single source for the derived targets.
+- Added a one-time repair for values joined by the duplicate fields in 0.1.49
+  and for hidden Save Category/Level overrides left by the removed tab. Only
+  the typed token is recovered; ordinary OCR comma noise is preserved.
+- Added regression tests for the single Save As field, the joined-value repair
+  and the updated sheet behaviour.
+
 ## 0.1.49
 
 - Added macro APIs and read-only chat cards for Weapon Mastery, special

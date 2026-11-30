@@ -505,7 +505,8 @@
       <button type="button" class="becmi-roll" data-action="rollHitDice">{{localize 'BECMI.rolls.hitDice'}}</button>
       <button type="button" class="becmi-roll" data-action="rollMonsterHp" title="{{localize 'BECMI.sheet.rollMonsterHpHint'}}">{{localize 'BECMI.rolls.hitPoints'}}</button>
     </div>
-    <h3 class="becmi-subtitle">{{localize 'BECMI.sheet.savingThrows'}} <small>{{system.saveAs}}</small></h3>
+    <p class="becmi-hint">{{localize 'BECMI.sheet.monsterSaveDerivationHint'}}</p>
+    <h3 class="becmi-subtitle">{{localize 'BECMI.sheet.savingThrows'}} <small>{{monsterSaveSummary}}</small></h3>
     <table class="becmi-table becmi-table--saves">
       <thead><tr><th>{{localize 'BECMI.sheet.skill'}}</th><th>{{localize 'BECMI.labels.itemBonus'}}</th><th>{{localize 'BECMI.labels.saveTarget'}}</th><th></th></tr></thead>
       <tbody>
@@ -543,60 +544,6 @@
       <div class="becmi-field"><label>{{localize 'BECMI.labels.source'}}:</label><span class="becmi-derived">{{system.source}}</span></div>
       <div class="becmi-field"><label>{{localize 'BECMI.labels.page'}}:</label><span class="becmi-derived">{{system.page}}</span></div>
     </div>
-  </div>
-</section>
-
-<!-- Monsters save as an RC class of a given level; the five targets are derived. -->
-<section class="becmi-tab-panel{{#if (eq activeTab "saves")}} is-active{{/if}}" data-tab="saves" data-monster-saves>
-  <div class="becmi-scroll-y">
-    <h2 class="becmi-section-title">{{localize 'BECMI.sheet.tab.saves'}} <small>{{monsterSaveSummary}}</small></h2>
-    <div class="becmi-grid becmi-grid--combat">
-      <div class="becmi-field">
-        <label>{{localize 'BECMI.labels.saveCategory'}}:</label>
-        <select name="system.saveCategory" {{#unless editable}}disabled{{/unless}}>
-          <option value="">{{localize 'BECMI.sheet.useSaveAs'}}</option>
-          {{#each monsterSaveCategoryOptions as |option|}}
-          <option value="{{option.key}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
-          {{/each}}
-        </select>
-      </div>
-      <div class="becmi-field">
-        <label>{{localize 'BECMI.labels.saveLevel'}}:</label>
-        <input name="system.saveLevel" type="number" min="1" max="36" value="{{system.saveLevel}}" title="{{localize 'BECMI.labels.saveAsLevelHint'}}" {{#unless editable}}disabled{{/unless}}>
-      </div>
-      <div class="becmi-field becmi-field--wide">
-        <label>{{localize 'BECMI.labels.saveAs'}}:</label>
-        <input name="system.saveAs" type="text" value="{{system.saveAs}}" {{#unless editable}}disabled{{/unless}}>
-      </div>
-    </div>
-    <h3 class="becmi-subtitle">{{localize 'BECMI.sheet.savingThrows'}} <small>{{monsterSaveSummary}}</small></h3>
-    <div class="becmi-saves-scroll">
-      <table class="becmi-table becmi-table--saves">
-        <thead><tr>
-          <th>{{localize 'BECMI.sheet.skill'}}</th>
-          <th>{{localize 'BECMI.labels.saveBase'}}</th>
-          <th>{{localize 'BECMI.labels.saveAuto'}}</th>
-          <th>{{localize 'BECMI.labels.saveMod'}}</th>
-          <th>{{localize 'BECMI.labels.itemBonus'}}</th>
-          <th>{{localize 'BECMI.labels.saveTarget'}}</th>
-          <th></th>
-        </tr></thead>
-        <tbody>
-          {{#each saveRows as |save|}}
-          <tr>
-            <th>{{save.label}}</th>
-            <td class="becmi-derived">{{save.base}}</td>
-            <td class="becmi-derived">{{save.auto}}</td>
-            <td class="becmi-derived">{{save.mod}}</td>
-            <td class="becmi-derived">{{save.item}}</td>
-            <td class="becmi-derived">{{save.target}}</td>
-            <td><button type="button" class="becmi-roll" data-action="rollSave" data-save="{{save.key}}">{{localize 'BECMI.sheet.roll'}}</button></td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-    </div>
-    <p class="becmi-hint">{{localize 'BECMI.sheet.monsterSaveDerivationHint'}}</p>
   </div>
 </section>
 
