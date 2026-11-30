@@ -195,6 +195,20 @@ for (const [type, key] of [["poison", "deathRay"], ["wands", "magicWand"],
 }
 console.log("savingThrow aliases and outcome OK.");
 
+// --- rollAllSaves: one card for the whole saving throw row -------------------
+reset();
+diceQueue.push(12, 8, 14, 15, 11);
+const allSaves = await rolls.rollAllSaves(saver);
+check(allSaves.length === 5 && chats.length === 1 && renders.length === 1,
+  "rollAllSaves must post a single chat card with five saves");
+check(chats[0].rolls.length === 5 && chats[0].flavor === "BECMI.rolls.allSaves",
+  "rollAllSaves must attach every roll to the shared card");
+check(renders[0].path === "systems/becmi/templates/chat/saves.hbs"
+  && renders[0].data.rows.length === 5
+  && renders[0].data.rows.map((row) => row.success).join(",") === "true,false,true,true,true",
+  "rollAllSaves must resolve all five targets and outcomes");
+console.log("rollAllSaves single-card roll OK.");
+
 // --- abilityCheck / initiative / morale -------------------------------------
 reset();
 diceQueue.push(9);

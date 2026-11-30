@@ -301,7 +301,8 @@ if (await repairMonsterSaveAs(duplicatedMonster) !== 1
   || getProperty(duplicatedMonster, "system.saveAs") !== "M10"
   || getProperty(duplicatedMonster, "system.saveCategory") !== "magic-user"
   || getProperty(duplicatedMonster, "system.saveLevel") !== 10
-  || getProperty(duplicatedMonster, "flags.becmi.saveAsRepaired") !== true) {
+  || getProperty(duplicatedMonster, "flags.becmi.saveAsRepaired") !== true
+  || getProperty(duplicatedMonster, "flags.becmi.saveAsCommasRemoved") !== true) {
   throw new Error("joined Save As values were not repaired or editable overrides were lost");
 }
 if (await repairMonsterSaveAs(duplicatedMonster) !== 0) {
@@ -315,8 +316,20 @@ const ocrMonster = {
     for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
   }
 };
-if (await repairMonsterSaveAs(ocrMonster) !== 0 || ocrMonster.system.saveAs !== "F1,,,,,") {
-  throw new Error("regular OCR comma noise in Save As was rewritten");
+if (await repairMonsterSaveAs(ocrMonster) !== 1 || ocrMonster.system.saveAs !== "F1") {
+  throw new Error("OCR comma noise in Save As was not removed");
+}
+const legacyRepairedMonster = {
+  type: "monster",
+  system: { hd: "1", saveAs: "F1,,,,," },
+  flags: { becmi: { saveAsRepaired: true } },
+  async update(changes) {
+    for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
+  }
+};
+if (await repairMonsterSaveAs(legacyRepairedMonster) !== 1
+  || legacyRepairedMonster.system.saveAs !== "F1") {
+  throw new Error("commas survived on an actor repaired by an older version");
 }
 const overrideMonster = {
   type: "monster",

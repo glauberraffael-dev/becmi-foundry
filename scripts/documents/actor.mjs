@@ -1,7 +1,7 @@
 import {
   abilityCheck, detectEvilRoll, freeRoll, generalSkillRoll, hitDiceRoll, initiativeRoll,
-  monsterAttackRoll, monsterDamageRoll, monsterHpRoll, moraleCheck, savingThrow,
-  thiefSkillRoll, turnUndeadRoll
+  monsterAttackRoll, monsterDamageRoll, monsterHpRoll, moraleCheck, rollAllSaves,
+  savingThrow, thiefSkillRoll, turnUndeadRoll
 } from "../rolls.mjs";
 import { computeArmorClass, equippedAcBonus } from "../rules-rc.mjs";
 
@@ -38,6 +38,10 @@ export class BECMIActor extends Actor {
 
   async rollSave(type, options = {}) {
     return savingThrow(this, type, options);
+  }
+
+  async rollAllSaves(options = {}) {
+    return rollAllSaves(this, options);
   }
 
   async rollInitiative(options = {}) {

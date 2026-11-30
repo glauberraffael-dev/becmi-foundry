@@ -1,0 +1,24 @@
+<div class="becmi-roll-card becmi-roll-card--saves{{#if darkMode}} becmi-dark{{/if}}">
+  <div class="becmi-roll-card__flavor">{{flavor}}</div>
+  <h3 class="becmi-roll-card__title">{{title}}</h3>
+  <table class="becmi-save-results">
+    <thead>
+      <tr>
+        <th>{{localize "BECMI.sheet.skill"}}</th>
+        <th>{{localize "BECMI.rolls.total"}}</th>
+        <th>{{localize "BECMI.labels.saveTarget"}}</th>
+        <th>{{localize "BECMI.rolls.result"}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each rows as |row|}}
+      <tr data-save="{{row.key}}" data-outcome="{{#if row.success}}hit{{else}}miss{{/if}}">
+        <th>{{row.label}}</th>
+        <td>{{row.total}}</td>
+        <td>{{row.target}}</td>
+        <td>{{#if row.success}}{{localize "BECMI.rolls.success"}}{{else}}{{localize "BECMI.rolls.failure"}}{{/if}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

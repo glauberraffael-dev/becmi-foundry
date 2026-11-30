@@ -25,7 +25,8 @@ import {
   monsterDamageFormula,
   monsterHpFormula, monsterHpFromHitDice, MONSTER_SAVE_CATEGORIES, monsterSaveTargets,
   monsterSaveTargetsForConfig, monsterSpellcasterInfo, monsterThac0, monsterXpValue,
-  MONSTER_XP_TABLE, normalizeClassKey, normalizeMonsterSaveCategory, parseMonsterHitDice,
+  MONSTER_XP_TABLE, normalizeClassKey, normalizeMonsterSaveCategory,
+  normalizeMonsterSaveAsValue, parseMonsterHitDice,
   parseMonsterSaveAs, planAbilityAdjustment, primeRequisiteBonus, pursuitRound,
   repairMonsterSaveAsValue,
   reactionBand, reactionStep, resolveMonsterSaveConfig, resolveTurnResult, rollExpression, rollMagicItem,
@@ -398,11 +399,18 @@ check("monster Save As resolves to character saving-throw targets", () => {
   assert.equal(monsterSaveTargets("Character type and level"), null);
 });
 
-check("duplicate Save As fields recover the typed token without touching OCR noise", () => {
+check("Save As drops commas and duplicate fields recover the typed token", () => {
+  assert.equal(normalizeMonsterSaveAsValue("F1,,,,,"), "F1");
+  assert.equal(normalizeMonsterSaveAsValue("F7, F21, F36"), "F7 F21 F36");
+  assert.equal(normalizeMonsterSaveAsValue("  F (level = HD)  "), "F (level = HD)");
+  assert.deepEqual(parseMonsterSaveAs("F7,,,,,", "9"), {
+    classKey: "fighter", level: 7, label: "F7"
+  });
+
   assert.equal(repairMonsterSaveAsValue("F1,,,,,,M10", "1"), "M10");
   assert.equal(repairMonsterSaveAsValue("M10,F1,,,,,,F1,,,,,", "1"), "M10");
   assert.equal(repairMonsterSaveAsValue(",,,,,,,,M10,F1,,,,,,M10", "1"), "M10");
-  assert.equal(repairMonsterSaveAsValue("F1,,,,,", "1"), null);
+  assert.equal(repairMonsterSaveAsValue("F1,,,,,", "1"), "F1");
   assert.equal(repairMonsterSaveAsValue("F7 F21 F36", "9"), null);
   assert.equal(repairMonsterSaveAsValue("Normal Man", "1"), null);
   assert.equal(repairMonsterSaveAsValue("M10", "1"), null);

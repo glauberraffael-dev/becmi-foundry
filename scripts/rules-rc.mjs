@@ -484,6 +484,20 @@ function monsterLevelFromHitDice(hd) {
 }
 
 /**
+ * Normalize stored Save As text. Commas are never meaningful here: they came
+ * from the old duplicate form field or OCR table columns, and the UI now
+ * removes them on every write. Keeping this in one place makes parsing,
+ * repairs and sheet submissions agree on a single clean value.
+ */
+export function normalizeMonsterSaveAsValue(value) {
+  return String(value ?? "")
+    .replace(/,/g, " ")
+    .replace(/[•·]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
  * Resolve a monster's "Save As" entry to a character class and level.
  *
  * The RC allows `F7`, `Normal Man`, `F (level = HD)` and similar shorthand.
@@ -492,7 +506,7 @@ function monsterLevelFromHitDice(hd) {
  * readable token as a safe fallback for manually created actors.
  */
 export function parseMonsterSaveAs(saveAs, hd = "1") {
-  const raw = String(saveAs ?? "").replace(/[•·]/g, " ").replace(/\s+/g, " ").trim();
+  const raw = normalizeMonsterSaveAsValue(saveAs);
   if (!raw || /^(?:see below|npc class and level|character type and level)$/i.test(raw)) return null;
   if (/normal man/i.test(raw)) return { classKey: "normalMan", level: 0, label: "Normal Man" };
 
@@ -519,27 +533,26 @@ export function parseMonsterSaveAs(saveAs, hd = "1") {
 }
 
 /**
- * Recover a Save As value damaged by the duplicate sheet fields in 0.1.49.
- *
- * The Main and Saves tabs both submitted `system.saveAs`, so Foundry joined the
- * two values with commas. OCR noise also leaves trailing empty comma segments;
- * those old entries must not be rewritten. Only the token that was typed into
- * the form (the one not followed by an empty segment) is a safe recovery.
+ * Recover a Save As value damaged by the duplicate sheet fields in 0.1.49 and
+ * strip every remaining comma. The Main and Saves tabs both submitted
+ * `system.saveAs`, so Foundry joined the two values with commas. Only the token
+ * not followed by an empty segment was typed into the form, so it wins over
+ * stale OCR text. Plain comma noise such as `F1,,,,,` is simply cleaned.
  */
 export function repairMonsterSaveAsValue(saveAs, hd = "1") {
   const raw = String(saveAs ?? "");
-  if (!raw.includes(",,")) return null;
+  const cleaned = normalizeMonsterSaveAsValue(raw);
+  if (cleaned === raw) return null;
   const segments = raw.split(",");
   const candidates = [];
   for (let index = 0; index < segments.length; index += 1) {
-    const token = segments[index].trim();
+    const token = normalizeMonsterSaveAsValue(segments[index]);
     if (!token || !parseMonsterSaveAs(token, hd)) continue;
     const next = segments[index + 1];
     if (next !== undefined && next.trim() === "") continue;
     candidates.push(token);
   }
-  if (!candidates.length || candidates[0] === raw) return null;
-  return candidates[0];
+  return candidates[0] ?? cleaned;
 }
 
 const MONSTER_CASTER_PATTERNS = [

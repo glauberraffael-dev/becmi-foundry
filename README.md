@@ -7,7 +7,8 @@ short paraphrases; the PDF and OCR export are **not** included.
 
 ## Features
 
-- Descending AC and THAC0, saving throws, ability checks, initiative and morale.
+- Descending AC and THAC0, saving throws, ability checks, initiative and morale;
+  one-click **Roll All Saves** posts the five targets in a single chat card.
 - Actor, Item and Journal sheets built with Foundry v13+ `ApplicationV2` (verified on v14).
 - Parchment-style tabbed character sheet: Main, Equipment, Spells, Thief Skills,
   Turn Undead, Attack Table, Weapon Mastery, Magic Items and Notes, plus a collapsible
@@ -134,8 +135,8 @@ https://raw.githubusercontent.com/glauberraffael-dev/becmi-foundry/main/system.j
 ```
 
 If a cached manifest offers an older version, add a cache-busting query such as
-`.../system.json?v=0.1.52`. The manifest points to a versioned archive,
-`becmi-foundry-0.1.52.zip`, so Foundry never downloads a stale ZIP from `main`.
+`.../system.json?v=0.1.53`. The manifest points to a versioned archive,
+`becmi-foundry-0.1.53.zip`, so Foundry never downloads a stale ZIP from `main`.
 See [PUBLISHING.md](PUBLISHING.md) for regeneration and push instructions.
 
 ### From a local folder

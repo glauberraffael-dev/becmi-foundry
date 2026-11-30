@@ -1291,6 +1291,12 @@
 .becmi-roll-card__outcome { font-weight: 700; text-transform: uppercase; }
 .becmi-roll-card__detail, .becmi-roll-card__formula { font-size: 0.85rem; }
 .becmi-roll-card__formula { color: var(--becmi-muted); }
+.becmi-save-results { width: 100%; margin-top: 0.35rem; border-collapse: collapse; font-size: 0.82rem; }
+.becmi-save-results th,
+.becmi-save-results td { padding: 0.15rem 0.3rem; text-align: left; border-bottom: 1px solid var(--becmi-border); }
+.becmi-save-results thead th { font-weight: 700; text-transform: uppercase; }
+.becmi-save-results tr[data-outcome="hit"] td:last-child { color: var(--becmi-good); }
+.becmi-save-results tr[data-outcome="miss"] td:last-child { color: var(--becmi-bad); }
 .becmi-die { margin-right: 0.35rem; }
 .becmi-die-face {
   display: inline-block;

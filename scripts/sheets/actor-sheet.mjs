@@ -12,7 +12,7 @@ import {
   equippedAcBonus, getRCClass, generalSkillInfo, hpForLevel,
   masteryData, masteryRanks, masteryWeapon, masteryChoices,
   MONSTER_SAVE_CATEGORIES, monsterAttackRows, monsterSpellcasterInfo,
-  normalizeClassKey, resolveMonsterSaveConfig,
+  normalizeClassKey, normalizeMonsterSaveAsValue, resolveMonsterSaveConfig,
   spellKey, spellSlotsForLevel, spellsFor, turnUndeadColumn
 } from "../rules-rc.mjs";
 
@@ -235,6 +235,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       importSpell: BECMIActorSheet.#importSpell,
       rollAbility: BECMIActorSheet.#rollAbility,
       rollSave: BECMIActorSheet.#rollSave,
+      rollAllSaves: BECMIActorSheet.#rollAllSaves,
       rollInitiative: BECMIActorSheet.#rollInitiative,
       rollMorale: BECMIActorSheet.#rollMorale,
       rollHitDice: BECMIActorSheet.#rollHitDice,
@@ -380,6 +381,14 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       casterInfo || flags.spellcaster || actor.items.some((item) => item.type === "spell")
     );
     const monsterSaveConfig = isCharacter ? null : resolveMonsterSaveConfig(actor.system);
+    const explicitSaveLevel = Number(actor.system.saveLevel);
+    const monsterSaveSourceKey = !monsterSaveConfig
+      ? "BECMI.sheet.saveSourceFallback"
+      : monsterSaveConfig.source !== "category"
+        ? "BECMI.sheet.saveSourceSaveAs"
+        : Number.isFinite(explicitSaveLevel) && explicitSaveLevel > 0
+          ? "BECMI.sheet.saveSourceCategoryLevel"
+          : "BECMI.sheet.saveSourceCategory";
     const storedSaveCategory = String(actor.system.saveCategory ?? "");
     const hasSpellsTab = canCast || monsterSpellcaster;
     const spellClassKey = nameLevel.canCastCleric
@@ -419,6 +428,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       level, xp, classKey, rcClass, isDruid, canCast, monsterSpellcaster, hasSpellsTab,
       spellClassKey, spellLevel, monsterSpellcastingText: casterInfo?.text ?? "",
       monsterSaveConfig,
+      monsterSaveSource: game.i18n.localize(monsterSaveSourceKey),
       monsterSaveSummary: monsterSaveConfig
         ? `${game.i18n.localize(MONSTER_SAVE_CATEGORIES[monsterSaveConfig.classKey]?.label ?? "BECMI.labels.saveAs")} ${monsterSaveConfig.classKey === "normalMan" ? "" : monsterSaveConfig.level}`.trim()
         : game.i18n.localize("BECMI.labels.saveAs"),
@@ -807,6 +817,9 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // them. The data model re-derives the value on every prepare cycle.
     delete changes["system.attributes.xpNext"];
     stripDerivedSaveFields(changes);
+    if ("system.saveAs" in changes) {
+      changes["system.saveAs"] = normalizeMonsterSaveAsValue(changes["system.saveAs"]);
+    }
 
     if ("system.attributes.classKey" in changes) {
       const classChanges = classUpdateFor(changes["system.attributes.classKey"]);
@@ -911,6 +924,10 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #rollSave(event, target) {
     await this.actor.rollSave(target.dataset.save);
+  }
+
+  static async #rollAllSaves() {
+    await this.actor.rollAllSaves();
   }
 
   static async #rollInitiative() {

@@ -79,7 +79,8 @@ function stripDerivedSaveFields(changed, options) {
 
 import {
   RC, adjustment, getRCClass, hpForLevel, levelForXp, monsterHpFromHitDice,
-  normalizeClassKey, parseMonsterHitDice, repairMonsterSaveAsValue, spellKey
+  normalizeClassKey, normalizeMonsterSaveAsValue, parseMonsterHitDice,
+  repairMonsterSaveAsValue, spellKey
 } from "./rules-rc.mjs";
 
 export function spellListsForClass(classInfo, { druid = false } = {}) {
@@ -499,6 +500,9 @@ export function registerIntegrations() {
   Hooks.on("preUpdateActor", (_actor, changed, options) => {
     deleteProperty(changed, "system.attributes.xpNext");
     stripDerivedSaveFields(changed, options);
+    if (Object.hasOwn(changed, "system.saveAs")) {
+      changed["system.saveAs"] = normalizeMonsterSaveAsValue(changed["system.saveAs"]);
+    }
   });
 
   Hooks.on("createActor", (actor, options, userId) => {
@@ -590,17 +594,19 @@ export async function repairMonsterHitPoints(actor) {
 
 /**
  * One-time repair for Save As values joined by the duplicate 0.1.49 fields.
- * OCR comma noise is left intact unless a second, typed token is recoverable.
- * Save Category and Save Level are valid overrides on the Main tab and are
- * deliberately preserved.
+ * Every comma is now removed, including old OCR noise; Save Category and Save
+ * Level are valid overrides on the Main tab and are deliberately preserved.
+ * The extra flag also cleans actors repaired before commas were normalized.
  */
 export async function repairMonsterSaveAs(actor) {
-  if (actor?.type !== "monster" || !actor.update || actor.flags?.becmi?.saveAsRepaired) return 0;
-  const repaired = repairMonsterSaveAsValue(
-    getProperty(actor.system, "saveAs"), getProperty(actor.system, "hd")
-  );
-  const changes = { "flags.becmi.saveAsRepaired": true };
+  if (actor?.type !== "monster" || !actor.update) return 0;
+  const flags = actor.flags?.becmi ?? {};
+  if (flags.saveAsCommasRemoved) return 0;
+  const raw = getProperty(actor.system, "saveAs");
+  const repaired = repairMonsterSaveAsValue(raw, getProperty(actor.system, "hd"));
+  const changes = { "flags.becmi.saveAsCommasRemoved": true };
+  if (!flags.saveAsRepaired) changes["flags.becmi.saveAsRepaired"] = true;
   if (repaired) changes["system.saveAs"] = repaired;
   await actor.update(changes, { becmiDerivedRepair: true });
-  return Object.keys(changes).length - 1;
+  return Object.keys(changes).filter((path) => !path.startsWith("flags.")).length;
 }

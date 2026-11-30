@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.53
+
+- Removed commas from `Save As` everywhere: parsing, sheet submissions, every
+  actor update and a one-time repair that also cleans actors repaired by older
+  versions. Legacy values such as `F1,,,,,` become `F1` while `Save Category`
+  and `Save Level` overrides are preserved.
+- Added **Roll All Saves** to character and monster sheets. It rolls the five
+  saving throws into one chat card with targets and success/failure, instead of
+  posting five separate messages.
+- The monster Main tab now shows which field is driving the saving throws
+  (`Save As`, `Save Category`/`Save Level`, or fallback), so the GM can spot an
+  override at a glance.
+- Updated regression tests, validation and localization for the new controls.
+
 ## 0.1.52
 
 - Styled the monster `Save Category` selector as a button-like dropdown and

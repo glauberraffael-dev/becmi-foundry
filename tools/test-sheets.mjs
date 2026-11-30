@@ -206,7 +206,7 @@ sheet.actor = {
 };
 await submit.call(sheet, {}, {}, {
   object: {
-    "system.saveAs": "M10",
+    "system.saveAs": "M10,,,,,",
     "system.saveCategory": "fighter",
     "system.saveLevel": 7,
     "system.saveDetail.deathRay.base": "2",
@@ -292,7 +292,8 @@ if (body.includes('data-tab="saves"') || body.includes('data-monster-saves')) {
 for (const marker of [
   'name="system.saveCategory"', 'name="system.saveLevel"',
   'class="becmi-select-button"', 'class="becmi-field-pair"',
-  "BECMI.sheet.useSaveAs", "BECMI.labels.saveBase",
+  "BECMI.sheet.useSaveAs", "BECMI.labels.saveAsHint", "BECMI.sheet.saveSourceHint",
+  "BECMI.labels.saveBase",
   "BECMI.labels.saveAuto", "BECMI.labels.saveMod",
   "BECMI.labels.itemBonus", "BECMI.labels.saveTarget"
 ]) {
@@ -300,6 +301,12 @@ for (const marker of [
 }
 if (!body.includes("BECMI.sheet.monsterSaveDerivationHint")) {
   throw new Error("the monster Save As derivation hint must remain on the sheet");
+}
+if (typeof actions.rollAllSaves !== "function") {
+  throw new Error("roll-all-saves action is not registered");
+}
+if (!body.includes('data-action="rollAllSaves"')) {
+  throw new Error("roll-all-saves button is missing from the sheet template");
 }
 if (typeof actions.openWizard !== "function") throw new Error("creation wizard action is not registered");
 if (!body.includes('data-action="openWizard"')) throw new Error("creation wizard button is missing from the sheet");
@@ -392,6 +399,7 @@ if (!equipmentPartial.includes('data-action="itemAttack"')
 const rolled = [];
 sheet.actor = {
   async rollSave(key) { rolled.push(["save", key]); },
+  async rollAllSaves() { rolled.push(["allSaves"]); },
   async rollInitiative() { rolled.push(["initiative"]); },
   async rollMonsterHitPoints() { rolled.push(["monsterHp"]); },
   async rollMonsterAttack(index, options) {
@@ -400,6 +408,7 @@ sheet.actor = {
   async rollMonsterDamage(index) { rolled.push(["damage", index]); }
 };
 await actions.rollSave.call(sheet, {}, { dataset: { save: "breath" } });
+await actions.rollAllSaves.call(sheet);
 await actions.rollInitiative.call(sheet);
 sheet.editMode = false; // rolling HP is an action, available in use mode
 await actions.rollMonsterHp.call(sheet);
@@ -407,7 +416,7 @@ await actions.monsterAttack.call(sheet, {}, { dataset: { attackIndex: "2" } });
 await actions.monsterAttackOnly.call(sheet, {}, { dataset: { attackIndex: "2" } });
 await actions.monsterDamage.call(sheet, {}, { dataset: { attackIndex: "2" } });
 if (JSON.stringify(rolled) !== JSON.stringify([
-  ["save", "breath"], ["initiative"], ["monsterHp"],
+  ["save", "breath"], ["allSaves"], ["initiative"], ["monsterHp"],
   ["attack", 2, 9, "both"], ["attack", 2, 9, "attack"], ["damage", 2]
 ])) {
   throw new Error(`monster roll actions did not reach the actor: ${JSON.stringify(rolled)}`);

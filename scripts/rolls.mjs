@@ -20,6 +20,7 @@ import { expandSpellFormula } from "./spell-formulas.mjs";
 
 const ABILITY_BONUS = { str: "str", dex: "dex", wis: "wis" };
 const DEFAULT_TARGET_AC = 9;
+const SAVE_KEYS = ["deathRay", "magicWand", "paralysis", "breath", "spells"];
 
 function modifierFor(actor, ability) {
   const ab = actor?.system?.abilities?.[ability];
@@ -244,6 +245,48 @@ export async function savingThrow(actor, type, { rollMode } = {}) {
     actor
   });
   return { roll, success, target };
+}
+
+/**
+ * Roll all five saving throws into one chat card. The GM can resolve a monster
+ * or NPC with a single click instead of posting five separate messages.
+ */
+export async function rollAllSaves(actor, { rollMode } = {}) {
+  const saves = actor?.system?.saves ?? {};
+  const rolls = [];
+  const rows = [];
+  for (const key of SAVE_KEYS) {
+    const target = Number(saves[key] ?? 10);
+    const roll = await new Roll("1d20").evaluate();
+    const total = Math.round(roll.total);
+    rolls.push(roll);
+    rows.push({
+      key,
+      label: game.i18n.localize(`BECMI.saves.${key}`),
+      total,
+      target,
+      success: total >= target
+    });
+  }
+  const title = game.i18n.localize("BECMI.rolls.allSaves");
+  const html = await foundry.applications.handlebars.renderTemplate(
+    "systems/becmi/templates/chat/saves.hbs",
+    {
+      title,
+      flavor: rollName(actor),
+      rows,
+      darkMode: Boolean(game.settings?.get?.("becmi", "darkMode"))
+    }
+  );
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: html,
+    flavor: title,
+    rollMode: rollMode ?? game.settings.get("core", "rollMode"),
+    rolls,
+    sound: "sounds/dice.wav"
+  });
+  return rows;
 }
 
 /** BECMI optional ability check: roll d20 <= ability score (with modifier). */

@@ -361,6 +361,9 @@ if (!journalText.includes("Attack Matrix") || !journalText.includes("Saving Thro
 // --- Dice rolls must work from sheets without a token -----------------------
 const rollsSource = await readFile(join(root, "scripts/rolls.mjs"), "utf8");
 if (!rollsSource.includes("DEFAULT_TARGET_AC")) note("rolls.mjs: missing default target AC fallback");
+if (!rollsSource.includes("export async function rollAllSaves")) {
+  note("rolls.mjs: missing the one-card roll for all saving throws");
+}
 if (/actor\.name/.test(rollsSource)) note("rolls.mjs: unguarded actor.name breaks rolls without an actor");
 const itemSheet = await readFile(join(root, "templates/item/body.hbs"), "utf8");
 for (const action of ["rollAttack", "rollDamage", "rollFormula", "castSpell"]) {
@@ -369,6 +372,9 @@ for (const action of ["rollAttack", "rollDamage", "rollFormula", "castSpell"]) {
 const actorBody = await readFile(join(root, "templates/actor/body.hbs"), "utf8");
 if (!actorBody.includes("data-target-ac")) note("actor sheet: missing target AC input");
 if (!actorBody.includes("becmi-saves-scroll")) note("actor sheet: saves table is missing its scroll container");
+if (!actorBody.includes('data-action="rollAllSaves"')) {
+  note("actor sheet: roll-all-saves button is missing");
+}
 if (!actorBody.includes('data-tab="creation"') || !actorBody.includes("becmi-creation-panel")) {
   note("actor sheet: creation tab is missing");
 }
@@ -531,6 +537,14 @@ for (const ability of ["backstab", "infravision", "secretDoors", "druidRestricti
   if (!classFeaturesSource.includes(ability)) note(`class-features.mjs: missing ${ability}`);
 }
 const sheetSource = await readFile(join(root, "scripts/sheets/actor-sheet.mjs"), "utf8");
+const actorDocumentSource = await readFile(join(root, "scripts/documents/actor.mjs"), "utf8");
+if (!sheetSource.includes("rollAllSaves: BECMIActorSheet.#rollAllSaves")
+  || !actorDocumentSource.includes("async rollAllSaves(options = {})")) {
+  note("actor sheet: roll-all-saves action is not wired to the actor document");
+}
+if (!sheetSource.includes("monsterSaveSource:")) {
+  note("actor sheet: effective monster save source is not exposed to the template");
+}
 if (!sheetSource.includes("advanceActorLevels")) note("actor sheet: level-up button does not use advanceActorLevels");
 if (!sheetSource.includes("classFeaturesFor")) note("actor sheet: class abilities are not indexed");
 if (!sheetSource.includes("context.classFeatures")) note("actor sheet: class abilities are not passed to the template");
@@ -550,9 +564,13 @@ if (!actorBody.includes('data-tab="general"')
 if (!actorBody.includes("becmi-feature-grid")) note("actor sheet: missing class ability grid");
 for (const [key, expected] of Object.entries({
   "BECMI.labels.saveAs": "Save As",
+  "BECMI.labels.saveAsHint": "Commas are removed",
   "BECMI.labels.saveCategory": "Save Category",
   "BECMI.labels.saveLevel": "Save Level",
   "BECMI.sheet.useSaveAs": "Use Save As",
+  "BECMI.sheet.rollAllSavesHint": "single chat card",
+  "BECMI.sheet.saveSourceSaveAs": "Using Save As",
+  "BECMI.sheet.saveSourceHint": "Main-tab field",
   "BECMI.sheet.monsterSaveDerivationHint": "Save As"
 })) {
   if (!String(lang[key] ?? "").includes(expected)) note(`lang/en.json: missing ${key}`);
@@ -564,6 +582,11 @@ if (saveAsFields.length !== 1) {
 for (const field of ["saveCategory", "saveLevel"]) {
   const fields = actorBody.match(new RegExp(`name="system\\.${field}"`, "g")) ?? [];
   if (fields.length !== 1) note(`monster sheets: Save ${field} must appear exactly once, on the Main tab`);
+}
+if (!rulesSource.includes("normalizeMonsterSaveAsValue")
+  || !sheetSource.includes("normalizeMonsterSaveAsValue")
+  || !integrationsSource.includes('changed["system.saveAs"] = normalizeMonsterSaveAsValue')) {
+  note("Save As: commas must be stripped on parse, submit and every actor update");
 }
 if (sheetSource.includes('["saves", "BECMI.sheet.tab.saves"]')
   || actorBody.includes('data-tab="saves"')
