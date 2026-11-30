@@ -9,6 +9,8 @@ import { BECMIItemSheet } from "./sheets/item-sheet.mjs";
 import { registerIntegrations } from "./integrations.mjs";
 import { registerMassCombatApi } from "./mass-combat-actions.mjs";
 import { registerCampaignApi } from "./campaign-actions.mjs";
+import { registerMasteryApi } from "./mastery-actions.mjs";
+import { registerReferenceApi } from "./reference-actions.mjs";
 
 const ACTOR_TYPES = ["character", "npc", "monster"];
 const ITEM_TYPES = ["weapon", "armor", "equipment", "spell", "class", "feature", "treasure"];
@@ -88,6 +90,8 @@ Hooks.once("init", () => {
 Hooks.once("setup", () => {
   registerMassCombatApi();
   registerCampaignApi();
+  registerMasteryApi();
+  registerReferenceApi();
 
   game.settings.register("becmi", "showDice", {
     name: "Show individual dice in roll cards",

@@ -7,7 +7,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Arrows",
+          "baseCostGp": 5,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -27,8 +35,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.5
     }
   },
   {
@@ -39,7 +47,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Arrows",
+          "baseCostGp": 5,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -59,8 +75,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.5
     }
   },
   {
@@ -71,7 +87,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Arrows",
+          "baseCostGp": 5,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -91,8 +115,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.5
     }
   },
   {
@@ -135,7 +159,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Arrows",
+          "baseCostGp": 5,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -155,8 +187,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.5
     }
   },
   {
@@ -167,7 +199,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Arrows",
+          "baseCostGp": 5,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -187,8 +227,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.5
     }
   },
   {
@@ -199,7 +239,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Arrows",
+          "baseCostGp": 5,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -219,8 +267,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.5
     }
   },
   {
@@ -260,7 +308,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Axe, Battle",
+          "baseCostGp": 7,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 2100
+        }
       }
     },
     "system": {
@@ -280,7 +336,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "2100 gp",
       "weight": 60
     }
   },
@@ -292,7 +348,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Axe, Battle",
+          "baseCostGp": 7,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 4200
+        }
       }
     },
     "system": {
@@ -312,7 +376,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "4200 gp",
       "weight": 60
     }
   },
@@ -324,7 +388,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Axe, Battle",
+          "baseCostGp": 7,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 6300
+        }
       }
     },
     "system": {
@@ -344,7 +416,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "6300 gp",
       "weight": 60
     }
   },
@@ -385,7 +457,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Axe, Hand",
+          "baseCostGp": 4,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 600
+        }
       }
     },
     "system": {
@@ -405,7 +485,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "600 gp",
       "weight": 30
     }
   },
@@ -417,7 +497,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Axe, Hand",
+          "baseCostGp": 4,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1200
+        }
       }
     },
     "system": {
@@ -437,7 +525,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1200 gp",
       "weight": 30
     }
   },
@@ -449,7 +537,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Axe, Hand",
+          "baseCostGp": 4,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1800
+        }
       }
     },
     "system": {
@@ -469,7 +565,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1800 gp",
       "weight": 30
     }
   },
@@ -510,7 +606,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Blowgun, 2'+",
+          "baseCostGp": 6,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 450
+        }
       }
     },
     "system": {
@@ -530,7 +634,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "450 gp",
       "weight": 15
     }
   },
@@ -661,7 +765,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Bola",
+          "baseCostGp": 5,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 130
+        }
       }
     },
     "system": {
@@ -681,7 +793,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "130 gp",
       "weight": 5
     }
   },
@@ -722,7 +834,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Bow, Long",
+          "baseCostGp": 40,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 6000
+        }
       }
     },
     "system": {
@@ -742,7 +862,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "6000 gp",
       "weight": 30
     }
   },
@@ -754,7 +874,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Bow, Long",
+          "baseCostGp": 40,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 12000
+        }
       }
     },
     "system": {
@@ -774,7 +902,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "12000 gp",
       "weight": 30
     }
   },
@@ -786,7 +914,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Bow, Long",
+          "baseCostGp": 40,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 18000
+        }
       }
     },
     "system": {
@@ -806,7 +942,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "18000 gp",
       "weight": 30
     }
   },
@@ -847,7 +983,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Bow, Short",
+          "baseCostGp": 25,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 2500
+        }
       }
     },
     "system": {
@@ -867,7 +1011,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "2500 gp",
       "weight": 20
     }
   },
@@ -879,7 +1023,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Bow, Short",
+          "baseCostGp": 25,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 5000
+        }
       }
     },
     "system": {
@@ -899,7 +1051,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "5000 gp",
       "weight": 20
     }
   },
@@ -911,7 +1063,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Bow, Short",
+          "baseCostGp": 25,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -931,7 +1091,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 20
     }
   },
@@ -1030,7 +1190,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Crossbow, Heavy",
+          "baseCostGp": 50,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 20000
+        }
       }
     },
     "system": {
@@ -1050,7 +1218,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "20000 gp",
       "weight": 80
     }
   },
@@ -1062,7 +1230,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Crossbow, Heavy",
+          "baseCostGp": 50,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 40000
+        }
       }
     },
     "system": {
@@ -1082,7 +1258,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "40000 gp",
       "weight": 80
     }
   },
@@ -1094,7 +1270,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Crossbow, Heavy",
+          "baseCostGp": 50,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 60000
+        }
       }
     },
     "system": {
@@ -1114,7 +1298,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "60000 gp",
       "weight": 80
     }
   },
@@ -1155,7 +1339,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Crossbow, Light",
+          "baseCostGp": 30,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -1175,7 +1367,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 50
     }
   },
@@ -1187,7 +1379,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Crossbow, Light",
+          "baseCostGp": 30,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -1207,7 +1407,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 50
     }
   },
@@ -1219,7 +1419,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Crossbow, Light",
+          "baseCostGp": 30,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 22500
+        }
       }
     },
     "system": {
@@ -1239,7 +1447,7 @@
       "hands": 2,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "22500 gp",
       "weight": 50
     }
   },
@@ -1251,7 +1459,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Dagger, Normal",
+          "baseCostGp": 3,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 150
+        }
       }
     },
     "system": {
@@ -1271,7 +1487,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "150 gp",
       "weight": 10
     }
   },
@@ -1283,7 +1499,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Dagger, Normal",
+          "baseCostGp": 3,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 300
+        }
       }
     },
     "system": {
@@ -1303,7 +1527,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "300 gp",
       "weight": 10
     }
   },
@@ -1315,7 +1539,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Dagger, Normal",
+          "baseCostGp": 3,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 450
+        }
       }
     },
     "system": {
@@ -1335,7 +1567,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "450 gp",
       "weight": 10
     }
   },
@@ -1463,7 +1695,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Hammer, Throwing",
+          "baseCostGp": 4,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 500
+        }
       }
     },
     "system": {
@@ -1483,7 +1723,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "500 gp",
       "weight": 25
     }
   },
@@ -1495,7 +1735,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Hammer, Throwing",
+          "baseCostGp": 4,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1000
+        }
       }
     },
     "system": {
@@ -1515,7 +1763,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1000 gp",
       "weight": 25
     }
   },
@@ -1527,7 +1775,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Hammer, Throwing",
+          "baseCostGp": 4,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1500
+        }
       }
     },
     "system": {
@@ -1547,7 +1803,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1500 gp",
       "weight": 25
     }
   },
@@ -1588,7 +1844,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Hammer, War",
+          "baseCostGp": 5,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1250
+        }
       }
     },
     "system": {
@@ -1608,7 +1872,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1250 gp",
       "weight": 50
     }
   },
@@ -1620,7 +1884,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Hammer, War",
+          "baseCostGp": 5,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 2500
+        }
       }
     },
     "system": {
@@ -1640,7 +1912,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "2500 gp",
       "weight": 50
     }
   },
@@ -1652,7 +1924,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Hammer, War",
+          "baseCostGp": 5,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 3750
+        }
       }
     },
     "system": {
@@ -1672,7 +1952,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "3750 gp",
       "weight": 50
     }
   },
@@ -1800,7 +2080,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Mace",
+          "baseCostGp": 5,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 750
+        }
       }
     },
     "system": {
@@ -1820,7 +2108,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "750 gp",
       "weight": 30
     }
   },
@@ -1832,7 +2120,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Mace",
+          "baseCostGp": 5,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1500
+        }
       }
     },
     "system": {
@@ -1852,7 +2148,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1500 gp",
       "weight": 30
     }
   },
@@ -1864,7 +2160,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Mace",
+          "baseCostGp": 5,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 2250
+        }
       }
     },
     "system": {
@@ -1884,7 +2188,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "2250 gp",
       "weight": 30
     }
   },
@@ -2012,7 +2316,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Polearm",
+          "baseCostGp": 7,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 5250
+        }
       }
     },
     "system": {
@@ -2032,7 +2344,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "5250 gp",
       "weight": 150
     }
   },
@@ -2044,7 +2356,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Polearm",
+          "baseCostGp": 7,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 10500
+        }
       }
     },
     "system": {
@@ -2064,7 +2384,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "10500 gp",
       "weight": 150
     }
   },
@@ -2076,7 +2396,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Polearm",
+          "baseCostGp": 7,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 15750
+        }
       }
     },
     "system": {
@@ -2096,7 +2424,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15750 gp",
       "weight": 150
     }
   },
@@ -2137,7 +2465,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Quarrels",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -2157,8 +2493,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.33
     }
   },
   {
@@ -2169,7 +2505,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Quarrels",
+          "baseCostGp": 10,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -2189,8 +2533,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.33
     }
   },
   {
@@ -2201,7 +2545,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Quarrels",
+          "baseCostGp": 10,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -2221,8 +2573,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.33
     }
   },
   {
@@ -2265,7 +2617,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Quarrels",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -2285,8 +2645,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.33
     }
   },
   {
@@ -2297,7 +2657,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Quarrels",
+          "baseCostGp": 10,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -2317,8 +2685,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.33
     }
   },
   {
@@ -2329,7 +2697,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Quarrels",
+          "baseCostGp": 10,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 100
+        }
       }
     },
     "system": {
@@ -2349,8 +2725,8 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
-      "weight": 0
+      "cost": "100 gp",
+      "weight": 0.33
     }
   },
   {
@@ -2419,7 +2795,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Shield, Horned",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1500
+        }
       }
     },
     "system": {
@@ -2439,7 +2823,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1500 gp",
       "weight": 20
     }
   },
@@ -2480,7 +2864,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Shield, Knife",
+          "baseCostGp": 65,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 22750
+        }
       }
     },
     "system": {
@@ -2500,7 +2892,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "22750 gp",
       "weight": 70
     }
   },
@@ -2541,7 +2933,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Shield, Sword",
+          "baseCostGp": 200,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 185000
+        }
       }
     },
     "system": {
@@ -2561,7 +2961,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "185000 gp",
       "weight": 185
     }
   },
@@ -2602,7 +3002,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Shield, Tusked",
+          "baseCostGp": 200,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 275000
+        }
       }
     },
     "system": {
@@ -2622,7 +3030,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "275000 gp",
       "weight": 275
     }
   },
@@ -2759,7 +3167,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 7",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sling",
+          "baseCostGp": 2,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 200
+        }
       }
     },
     "system": {
@@ -2779,7 +3195,7 @@
       "hands": 1,
       "weaponType": "missile",
       "attackAbility": "dex",
-      "cost": "",
+      "cost": "200 gp",
       "weight": 20
     }
   },
@@ -2852,7 +3268,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Spear",
+          "baseCostGp": 3,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 450
+        }
       }
     },
     "system": {
@@ -2872,7 +3296,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "450 gp",
       "weight": 30
     }
   },
@@ -2884,7 +3308,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Spear",
+          "baseCostGp": 3,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 900
+        }
       }
     },
     "system": {
@@ -2904,7 +3336,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "900 gp",
       "weight": 30
     }
   },
@@ -2916,7 +3348,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Spear",
+          "baseCostGp": 3,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1350
+        }
       }
     },
     "system": {
@@ -2936,7 +3376,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1350 gp",
       "weight": 30
     }
   },
@@ -2977,7 +3417,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Staff",
+          "baseCostGp": 5,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1000
+        }
       }
     },
     "system": {
@@ -2997,7 +3445,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1000 gp",
       "weight": 40
     }
   },
@@ -3009,7 +3457,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Staff",
+          "baseCostGp": 5,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 2000
+        }
       }
     },
     "system": {
@@ -3029,7 +3485,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "2000 gp",
       "weight": 40
     }
   },
@@ -3041,7 +3497,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 9",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Staff",
+          "baseCostGp": 5,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 3000
+        }
       }
     },
     "system": {
@@ -3061,7 +3525,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "3000 gp",
       "weight": 40
     }
   },
@@ -3131,7 +3595,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 6000
+        }
       }
     },
     "system": {
@@ -3151,7 +3623,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "6000 gp",
       "weight": 80
     }
   },
@@ -3163,7 +3635,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -3183,7 +3663,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 80
     }
   },
@@ -3195,7 +3675,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -3215,7 +3703,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 80
     }
   },
@@ -3227,7 +3715,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -3247,7 +3743,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 80
     }
   },
@@ -3259,7 +3755,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -3279,7 +3783,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 80
     }
   },
@@ -3291,7 +3795,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -3311,7 +3823,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 80
     }
   },
@@ -3323,7 +3835,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -3343,7 +3863,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 80
     }
   },
@@ -3355,7 +3875,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 12000
+        }
       }
     },
     "system": {
@@ -3375,7 +3903,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "12000 gp",
       "weight": 80
     }
   },
@@ -3387,7 +3915,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Bastard (1H)",
+          "baseCostGp": 15,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 18000
+        }
       }
     },
     "system": {
@@ -3407,7 +3943,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "18000 gp",
       "weight": 80
     }
   },
@@ -3448,7 +3984,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 3000
+        }
       }
     },
     "system": {
@@ -3468,7 +4012,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "3000 gp",
       "weight": 60
     }
   },
@@ -3480,7 +4024,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -3500,7 +4052,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 60
     }
   },
@@ -3512,7 +4064,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -3532,7 +4092,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 60
     }
   },
@@ -3544,7 +4104,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -3564,7 +4132,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 60
     }
   },
@@ -3576,7 +4144,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -3596,7 +4172,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 60
     }
   },
@@ -3608,7 +4184,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -3628,7 +4212,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 60
     }
   },
@@ -3640,7 +4224,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -3660,7 +4252,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 60
     }
   },
@@ -3672,7 +4264,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 6000
+        }
       }
     },
     "system": {
@@ -3692,7 +4292,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "6000 gp",
       "weight": 60
     }
   },
@@ -3704,7 +4304,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Normal",
+          "baseCostGp": 10,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 9000
+        }
       }
     },
     "system": {
@@ -3724,7 +4332,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "9000 gp",
       "weight": 60
     }
   },
@@ -3765,7 +4373,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Short",
+          "baseCostGp": 7,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 1050
+        }
       }
     },
     "system": {
@@ -3785,7 +4401,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "1050 gp",
       "weight": 30
     }
   },
@@ -3797,7 +4413,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Short",
+          "baseCostGp": 7,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 2100
+        }
       }
     },
     "system": {
@@ -3817,7 +4441,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "2100 gp",
       "weight": 30
     }
   },
@@ -3829,7 +4453,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Short",
+          "baseCostGp": 7,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 3150
+        }
       }
     },
     "system": {
@@ -3849,7 +4481,7 @@
       "hands": 1,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "3150 gp",
       "weight": 30
     }
   },
@@ -3890,7 +4522,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 7500
+        }
       }
     },
     "system": {
@@ -3910,7 +4550,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "7500 gp",
       "weight": 100
     }
   },
@@ -3922,7 +4562,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 18750
+        }
       }
     },
     "system": {
@@ -3942,7 +4590,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "18750 gp",
       "weight": 100
     }
   },
@@ -3954,7 +4602,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 18750
+        }
       }
     },
     "system": {
@@ -3974,7 +4630,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "18750 gp",
       "weight": 100
     }
   },
@@ -3986,7 +4642,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 18750
+        }
       }
     },
     "system": {
@@ -4006,7 +4670,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "18750 gp",
       "weight": 100
     }
   },
@@ -4018,7 +4682,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 18750
+        }
       }
     },
     "system": {
@@ -4038,7 +4710,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "18750 gp",
       "weight": 100
     }
   },
@@ -4050,7 +4722,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 18750
+        }
       }
     },
     "system": {
@@ -4070,7 +4750,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "18750 gp",
       "weight": 100
     }
   },
@@ -4082,7 +4762,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 1,
+          "bonusesAgainstOpponents": 3,
+          "costGp": 18750
+        }
       }
     },
     "system": {
@@ -4102,7 +4790,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "18750 gp",
       "weight": 100
     }
   },
@@ -4114,7 +4802,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 2,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 15000
+        }
       }
     },
     "system": {
@@ -4134,7 +4830,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "15000 gp",
       "weight": 100
     }
   },
@@ -4146,7 +4842,15 @@
         "source": "Rules Cyclopedia",
         "generated": true,
         "notes": "Magical item Table 8",
-        "group": "weapons"
+        "group": "weapons",
+        "priceBasis": {
+          "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+          "base": "Sword, Two-Handed",
+          "baseCostGp": 15,
+          "bonus": 3,
+          "bonusesAgainstOpponents": 0,
+          "costGp": 22500
+        }
       }
     },
     "system": {
@@ -4166,7 +4870,7 @@
       "hands": 2,
       "weaponType": "melee",
       "attackAbility": "str",
-      "cost": "",
+      "cost": "22500 gp",
       "weight": 100
     }
   },

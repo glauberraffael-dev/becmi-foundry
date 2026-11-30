@@ -12,24 +12,14 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MAGIC_ITEM_SUBTABLES } from "../scripts/rules-rc.mjs";
+import {
+  baseWeaponFor, displayName, magicBonus, norm
+} from "../scripts/magic-item-aliases.mjs";
 import { sortDocuments } from "./pack-layout.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const readJson = async (name) => JSON.parse(await readFile(join(root, "data", name), "utf8"));
 const writeJson = async (name, value) => writeFile(join(root, "data", name), `${JSON.stringify(value, null, 2)}\n`);
-
-const norm = (value) => String(value ?? "")
-  .toLowerCase()
-  .replace(/[’']/g, "")
-  .replace(/[^a-z0-9]+/g, " ")
-  .trim();
-
-/** Remove class codes (M), (S), (C), (DR), (E), (N) from display names. */
-const displayName = (value) => String(value ?? "")
-  .replace(/\s*\((?:M|S|C|DR|E|N)(?:\s*,\s*(?:M|S|C|DR|E|N))*\)\s*$/i, "")
-  .replace(/\s*\(\d+d\d+\)\s*$/i, "")
-  .replace(/\s*\(see Spell Scrolls\)\s*$/i, "")
-  .trim();
 
 const treasureConfig = {
   potions: { folder: "Potions", label: "Potion", table: 1, prefix: "" },
@@ -44,38 +34,6 @@ const weaponConfig = {
   missileGeneration: { label: "Magical missile", table: 7 },
   swords: { label: "Magic sword", table: 8 },
   miscWeapons: { label: "Magic weapon", table: 9 }
-};
-
-const BASE_ALIASES = {
-  arrows: "Arrows",
-  arrow: "Arrows",
-  quarrels: "Quarrels",
-  quarrel: "Quarrels",
-  "sling stones": "Sling Stones",
-  blowgun: "Blowgun, 2'+",
-  bola: "Bola",
-  "bow short": "Bow, Short",
-  "bow long": "Bow, Long",
-  "crossbow light": "Crossbow, Light",
-  "crossbow heavy": "Crossbow, Heavy",
-  sling: "Sling",
-  "sword short": "Sword, Short",
-  "sword normal": "Sword, Normal",
-  "sword bastard": "Sword, Bastard (1H)",
-  "sword two handed": "Sword, Two-Handed",
-  "axe battle": "Axe, Battle",
-  "axe hand": "Axe, Hand",
-  dagger: "Dagger, Normal",
-  "hammer throwing": "Hammer, Throwing",
-  "hammer war": "Hammer, War",
-  mace: "Mace",
-  polearm: "Polearm",
-  "shield horned": "Shield, Horned",
-  "shield knife": "Shield, Knife",
-  "shield sword": "Shield, Sword",
-  "shield tusked": "Shield, Tusked",
-  spear: "Spear",
-  staff: "Staff"
 };
 
 const range = (row) => `${String(row.min).padStart(2, "0")}-${String(row.max).padStart(2, "0")}`;
@@ -143,23 +101,6 @@ function makeTreasureDoc(config, row) {
       notes: config.folder
     }
   };
-}
-
-function baseKey(rowName) {
-  let cleaned = String(rowName ?? "");
-  cleaned = cleaned.replace(/,\s*\+3\s+vs\s+[^)]*$/i, "");
-  cleaned = displayName(cleaned);
-  cleaned = cleaned.replace(/\s*\+\d+\s*$/, "");
-  return norm(cleaned);
-}
-
-function baseWeaponFor(rowName, weaponByName) {
-  const key = baseKey(rowName);
-  return weaponByName.get(norm(BASE_ALIASES[key] ?? key)) ?? null;
-}
-
-function magicBonus(rowName) {
-  return Number((String(rowName).match(/\+(\d+)/) ?? [])[1] ?? 0);
 }
 
 function weaponDescription(config, row, base) {

@@ -21,7 +21,7 @@
     "hands": 1,
     "weaponType": "missile",
     "attackAbility": "dex",
-    "cost": "",
+    "cost": "200 gp",
     "weight": 20
   },
   "flags": {
@@ -29,7 +29,15 @@
       "source": "Rules Cyclopedia",
       "generated": true,
       "notes": "Magical item Table 7",
-      "group": "weapons"
+      "group": "weapons",
+      "priceBasis": {
+        "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+        "base": "Sling",
+        "baseCostGp": 2,
+        "bonus": 1,
+        "bonusesAgainstOpponents": 0,
+        "costGp": 200
+      }
     }
   },
   "ownership": {

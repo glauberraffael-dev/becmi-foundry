@@ -33,6 +33,36 @@ export function fixOnes(text) {
     .replace(/\b([FM])l\b/g, "$11");
 }
 
+/**
+ * Join words broken across an OCR column break. Only a hyphen followed by
+ * whitespace is repaired; genuine hyphenated words keep their hyphen.
+ */
+const DEHYPHEN_STOP_WORDS = new Set([
+  "or", "and", "a", "an", "the", "of", "in", "on", "to", "by", "for", "with", "from", "as", "at"
+]);
+
+export function dehyphen(text) {
+  return String(text ?? "")
+    .replace(/([A-Za-z])-\s+([a-z]+)([^\w]|$)/g, (match, left, right, trailing) => {
+      // "lake- or sea" and "10th- to 16th" are printed alternatives, but
+      // "hand- to-hand" is one word broken by the column layout.
+      if (DEHYPHEN_STOP_WORDS.has(right.toLowerCase()) && trailing !== "-") return match;
+      return `${left}${right}${trailing}`;
+    });
+}
+
+/** Remove consecutive duplicate words caused by overlapping OCR windows. */
+export function dedupeWords(text) {
+  return String(text ?? "").replace(/\b([A-Za-z]+)(?:\s+\1)+\b/gi, (_match, word) => word);
+}
+
+/** Apply the prose-only OCR repairs used on monster descriptions and notes. */
+export function repairProse(text) {
+  return dedupeWords(dehyphen(String(text ?? "")))
+    .replace(/\s+(%|[,.!?])/g, "$1")
+    .replace(/\*\*+/g, "");
+}
+
 /** Clean a numeric value such as "1,200", "1 1 5" or "5" into a number. */
 export function toNumber(value, fallback = null) {
   if (value === null || value === undefined) return fallback;

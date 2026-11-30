@@ -21,7 +21,7 @@
     "hands": 2,
     "weaponType": "melee",
     "attackAbility": "str",
-    "cost": "",
+    "cost": "10500 gp",
     "weight": 150
   },
   "flags": {
@@ -29,7 +29,15 @@
       "source": "Rules Cyclopedia",
       "generated": true,
       "notes": "Magical item Table 9",
-      "group": "weapons"
+      "group": "weapons",
+      "priceBasis": {
+        "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+        "base": "Polearm",
+        "baseCostGp": 7,
+        "bonus": 2,
+        "bonusesAgainstOpponents": 0,
+        "costGp": 10500
+      }
     }
   },
   "ownership": {

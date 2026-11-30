@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.49
+
+- Added macro APIs and read-only chat cards for Weapon Mastery, special
+  effects and ship passage under `game.becmi.mastery`,
+  `game.becmi.specialEffects` and `game.becmi.passage`. Portuguese grade
+  aliases are accepted; the tables come from a single canonical module shared
+  with the generated journals.
+- Added `game.becmi.reference` for static attack, saving throw, thief skill,
+  turn undead, spell slot, XP and monster lookups, plus the magic-creation
+  formulas. Results can be posted to chat without changing actors or
+  compendia.
+- Derived only demonstrable equipment costs and weights from the Rules
+  Cyclopedia tables and magic-creation formulas. Prices already present are
+  never overwritten, each derived value records its basis in
+  `flags.becmi.priceBasis`, and no sale price was invented for magical
+  treasure.
+- Repaired deterministic OCR artifacts in monster prose and added validation
+  so those artifacts and untraceable equipment prices cannot return.
+
 ## 0.1.48
 
 - Added Foundry-independent rule modules for the War Machine (chapter 9),

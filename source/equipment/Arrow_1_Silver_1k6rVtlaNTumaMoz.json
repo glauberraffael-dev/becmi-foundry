@@ -21,15 +21,23 @@
     "hands": 1,
     "weaponType": "missile",
     "attackAbility": "dex",
-    "cost": "",
-    "weight": 0
+    "cost": "100 gp",
+    "weight": 0.5
   },
   "flags": {
     "becmi": {
       "source": "Rules Cyclopedia",
       "generated": true,
       "notes": "Magical item Table 7",
-      "group": "weapons"
+      "group": "weapons",
+      "priceBasis": {
+        "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+        "base": "Arrows",
+        "baseCostGp": 5,
+        "bonus": 1,
+        "bonusesAgainstOpponents": 0,
+        "costGp": 100
+      }
     }
   },
   "ownership": {

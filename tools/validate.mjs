@@ -12,6 +12,9 @@ import {
 } from "./pack-layout.mjs";
 import { ENCOUNTER_TABLES, REACTION_TABLE } from "./encounter-tables.mjs";
 import { SPELL_MATH_OVERRIDES } from "./spell-math.mjs";
+import { repairProse } from "./normalize.mjs";
+import { BASIC_WEAPONS } from "./mastery-data.mjs";
+import { PURCHASE_ITEMS } from "../scripts/character-creation.mjs";
 import { RC } from "../scripts/rc-data.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -321,6 +324,30 @@ for (const doc of treasureDocs) {
   if (doc.system?.treasureType !== category) note(`treasure: ${doc.name} has a mismatched treasureType`);
 }
 
+// --- Derived equipment prices keep a traceable basis ------------------------
+const equipmentDocs = await readJson("data/equipment.json");
+const equipmentByName = new Map(equipmentDocs.map((doc) => [doc.name, doc]));
+const curatedPrices = new Map();
+for (const [name, , , cost, weight] of BASIC_WEAPONS) {
+  curatedPrices.set(name, { cost: /^\d+(?:\.\d+)?$/.test(String(cost)) ? Number(cost) : null, weight: Number(weight) });
+}
+for (const item of PURCHASE_ITEMS) {
+  curatedPrices.set(item.name, { cost: Number(item.cost), weight: Number(item.weight) });
+}
+for (const [name, price] of curatedPrices) {
+  const doc = equipmentByName.get(name);
+  if (!doc) continue;
+  if (price.cost !== null && !doc.system?.cost) note(`equipment: ${name} is missing its curated cost`);
+  if (Number.isFinite(price.weight) && price.weight > 0 && !Number(doc.system?.weight)) {
+    note(`equipment: ${name} is missing its curated weight`);
+  }
+}
+for (const doc of equipmentDocs) {
+  const basis = doc.flags?.becmi?.priceBasis;
+  if (!basis) continue;
+  if (!basis.source || !basis.base) note(`equipment: ${doc.name} has an incomplete price basis`);
+}
+
 // --- Reference rules are reproduced in the journals ------------------------
 const journalDocs = await readJson("data/journals.json");
 const journalText = journalDocs.map((doc) => (doc.pages ?? []).map((page) => page.text?.content ?? "").join("")).join("");
@@ -579,6 +606,12 @@ for (const doc of monsterDocs) {
   if (!(doc.system?.xpValue > 0)) note(`monsters: missing XP value on ${doc.name}`);
   if (/(?:Armor Class|Hit Dice|XP Value)\s*:/i.test(`${doc.system?.description} ${doc.system?.special}`)) {
     note(`monsters: raw stat table leaked into ${doc.name}`);
+  }
+  for (const field of ["description", "special", "notes", "monsterType"]) {
+    const text = String(doc.system?.[field] ?? "");
+    if (repairProse(text) !== text) {
+      note(`monsters: ${doc.name} has unrepaired OCR prose in ${field}`);
+    }
   }
 }
 if (monsterDocs.length < 150) note(`monsters: only ${monsterDocs.length} documents extracted`);

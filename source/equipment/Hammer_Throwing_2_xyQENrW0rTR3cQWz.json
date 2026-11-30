@@ -21,7 +21,7 @@
     "hands": 1,
     "weaponType": "melee",
     "attackAbility": "str",
-    "cost": "",
+    "cost": "1000 gp",
     "weight": 25
   },
   "flags": {
@@ -29,7 +29,15 @@
       "source": "Rules Cyclopedia",
       "generated": true,
       "notes": "Magical item Table 9",
-      "group": "weapons"
+      "group": "weapons",
+      "priceBasis": {
+        "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+        "base": "Hammer, Throwing",
+        "baseCostGp": 4,
+        "bonus": 2,
+        "bonusesAgainstOpponents": 0,
+        "costGp": 1000
+      }
     }
   },
   "ownership": {

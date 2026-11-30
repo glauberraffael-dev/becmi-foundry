@@ -8,6 +8,7 @@
  */
 import { monsterCategory } from "./pack-layout.mjs";
 import { monsterHpFromHitDice } from "../scripts/rules-rc.mjs";
+import { repairProse } from "./normalize.mjs";
 
 const NAME_FIXES = new Map([
   ["Shark (Great_ _White)", "Shark (Great White)"],
@@ -208,7 +209,17 @@ export function normalizeMonsterDocument(doc) {
   const name = NAME_FIXES.get(sourceName) ?? sourceName;
   if (!name || /^(?:DM Checklist|Variant \d+)$/i.test(name)) return null;
 
-  const raw = { ...(doc.system ?? {}), ...(STAT_FIXES.get(name) ?? {}) };
+  const sourceSystem = { ...(doc.system ?? {}), ...(STAT_FIXES.get(name) ?? {}) };
+  // OCR column breaks split words ("her- bivores") and repeated windows
+  // duplicated others ("two two"). Repair prose before it is categorized.
+  const raw = {
+    ...sourceSystem,
+    description: repairProse(sourceSystem.description),
+    monsterType: repairProse(sourceSystem.monsterType),
+    special: Array.isArray(sourceSystem.special)
+      ? sourceSystem.special.map(repairProse)
+      : repairProse(sourceSystem.special)
+  };
   const hd = clean(raw.hd) || "1";
   const type = splitMonsterType(raw.monsterType);
   const statFallback = [

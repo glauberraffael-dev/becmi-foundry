@@ -21,7 +21,7 @@
     "hands": 1,
     "weaponType": "melee",
     "attackAbility": "str",
-    "cost": "",
+    "cost": "6000 gp",
     "weight": 60
   },
   "flags": {
@@ -29,7 +29,15 @@
       "source": "Rules Cyclopedia",
       "generated": true,
       "notes": "Magical item Table 8",
-      "group": "weapons"
+      "group": "weapons",
+      "priceBasis": {
+        "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+        "base": "Sword, Normal",
+        "baseCostGp": 10,
+        "bonus": 2,
+        "bonusesAgainstOpponents": 0,
+        "costGp": 6000
+      }
     }
   },
   "ownership": {

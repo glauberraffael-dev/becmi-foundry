@@ -21,7 +21,7 @@
     "hands": 2,
     "weaponType": "missile",
     "attackAbility": "dex",
-    "cost": "",
+    "cost": "40000 gp",
     "weight": 80
   },
   "flags": {
@@ -29,7 +29,15 @@
       "source": "Rules Cyclopedia",
       "generated": true,
       "notes": "Magical item Table 7",
-      "group": "weapons"
+      "group": "weapons",
+      "priceBasis": {
+        "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+        "base": "Crossbow, Heavy",
+        "baseCostGp": 50,
+        "bonus": 2,
+        "bonusesAgainstOpponents": 0,
+        "costGp": 40000
+      }
     }
   },
   "ownership": {

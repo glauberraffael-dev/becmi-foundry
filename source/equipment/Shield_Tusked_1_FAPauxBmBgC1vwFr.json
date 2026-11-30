@@ -21,7 +21,7 @@
     "hands": 2,
     "weaponType": "melee",
     "attackAbility": "str",
-    "cost": "",
+    "cost": "275000 gp",
     "weight": 275
   },
   "flags": {
@@ -29,7 +29,15 @@
       "source": "Rules Cyclopedia",
       "generated": true,
       "notes": "Magical item Table 9",
-      "group": "weapons"
+      "group": "weapons",
+      "priceBasis": {
+        "source": "Rules Cyclopedia magic creation (pp. 251-252)",
+        "base": "Shield, Tusked",
+        "baseCostGp": 200,
+        "bonus": 1,
+        "bonusesAgainstOpponents": 0,
+        "costGp": 275000
+      }
     }
   },
   "ownership": {
