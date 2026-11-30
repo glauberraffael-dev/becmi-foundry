@@ -21,6 +21,20 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 const ABILITIES = ["str", "int", "wis", "dex", "con", "cha"];
 const SAVES = ["deathRay", "magicWand", "paralysis", "breath", "spells"];
 
+/** Save targets are derived; no form or action may write these paths. */
+const DERIVED_SAVE_PATHS = SAVES.flatMap((key) => [
+  `system.saveDetail.${key}.base`,
+  `system.saveDetail.${key}.auto`,
+  `system.saveDetail.${key}.mod`,
+  `system.saveDetail.${key}.item`,
+  `system.saveDetail.${key}.target`,
+  `system.saves.${key}`
+]);
+
+function stripDerivedSaveFields(changes) {
+  for (const path of DERIVED_SAVE_PATHS) delete changes[path];
+}
+
 /** HP tracking is the only sheet data a player may change in use mode. */
 const TRACKING_FIELDS = new Set(["system.attributes.hp.value"]);
 const HP_FIELDS = ["system.attributes.hp", "system.attributes.hp.value", "system.attributes.hp.max"];
@@ -259,7 +273,10 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static PARTS = {
     header: { template: "systems/becmi/templates/actor/header.hbs" },
-    body: { template: "systems/becmi/templates/actor/body.hbs" }
+    body: {
+      template: "systems/becmi/templates/actor/body.hbs",
+      scrollable: [".becmi-tab-panel.is-active", ".becmi-scroll-y", ".becmi-sidebar"]
+    }
   };
 
   async _onRender(context, options) {
@@ -777,6 +794,7 @@ export class BECMIActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // XP thresholds come from the class table only; no form or action may write
     // them. The data model re-derives the value on every prepare cycle.
     delete changes["system.attributes.xpNext"];
+    stripDerivedSaveFields(changes);
 
     if ("system.attributes.classKey" in changes) {
       const classChanges = classUpdateFor(changes["system.attributes.classKey"]);

@@ -153,6 +153,46 @@ if ("bogus" in generalActor.generalSkills.rows) {
 }
 console.log("General skills derive slots and discard unknown rows OK.");
 
+// Save targets come from the RC class table, WIS, active effects and equipped
+// items. Manual values left by older sheets must not survive preparation.
+const { baseSaves } = await import("../scripts/rules-rc.mjs");
+const fighterBases = baseSaves("fighter", 5);
+generalActor.saveDetail.deathRay.base = 2;
+generalActor.saveDetail.deathRay.auto = 9;
+generalActor.saveDetail.deathRay.item = 8;
+generalActor.saveDetail.deathRay.target = 1;
+generalActor.saveDetail.deathRay.mod = 2;
+generalActor.abilities.wis.value = 16;
+generalActor.parent = {
+  effects: [],
+  items: [{ system: { equipped: true, saveBonuses: { deathRay: 1, spells: 2 } } }],
+  magicItems: []
+};
+actorModels.CharacterData.prototype.prepareDerivedData.call(generalActor);
+for (const [key, base] of Object.entries(fighterBases)) {
+  if (generalActor.saveDetail[key].base !== base) {
+    throw new Error(`Character save base ${key} must come from the class table, got ${generalActor.saveDetail[key].base}`);
+  }
+}
+if (generalActor.saveDetail.deathRay.item !== 1 || generalActor.saveDetail.deathRay.mod !== 2) {
+  throw new Error("equipped items and effects must occupy separate derived save columns");
+}
+if (generalActor.saveDetail.spells.auto !== 2) {
+  throw new Error(`WIS must derive spell saves automatically, got ${generalActor.saveDetail.spells.auto}`);
+}
+if (generalActor.saves.deathRay !== fighterBases.deathRay - 2 - 1) {
+  throw new Error(`Derived save target ignored effects or equipment: ${generalActor.saves.deathRay}`);
+}
+generalActor.attributes.classKey = "";
+actorModels.CharacterData.prototype.prepareDerivedData.call(generalActor);
+if (generalActor.saveDetail.deathRay.base !== 10
+  || generalActor.saves.deathRay !== 10 - 2 - 1) {
+  throw new Error("a character without a valid class must still derive clean save defaults");
+}
+generalActor.attributes.classKey = "fighter";
+generalActor.abilities.wis.value = 10;
+console.log("Character saves derive from class level, WIS, effects and equipped items OK.");
+
 // Monster-like actors have no system.attributes.ac; preparation must not throw.
 const { BECMIActor } = await import("../scripts/documents/actor.mjs");
 const withoutAc = new BECMIActor();

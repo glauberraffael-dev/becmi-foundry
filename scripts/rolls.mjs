@@ -230,7 +230,7 @@ export async function savingThrow(actor, type, { rollMode } = {}) {
   }[type] ?? type;
 
   const saves = actor?.system?.saves ?? {};
-  // The derived target already includes Wisdom, equipped items and the manual modifier.
+  // The derived target already includes class level, Wisdom, active effects and equipped items.
   const target = Number(saves[key] ?? saves.value ?? 10);
 
   const roll = await new Roll("1d20").evaluate();

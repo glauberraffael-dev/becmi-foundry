@@ -62,6 +62,21 @@ function clone(value) {
   return value == null ? value : JSON.parse(JSON.stringify(value));
 }
 
+const SAVE_KEYS = ["deathRay", "magicWand", "paralysis", "breath", "spells"];
+const DERIVED_SAVE_PATHS = SAVE_KEYS.flatMap((key) => [
+  `system.saveDetail.${key}.base`,
+  `system.saveDetail.${key}.auto`,
+  `system.saveDetail.${key}.mod`,
+  `system.saveDetail.${key}.item`,
+  `system.saveDetail.${key}.target`,
+  `system.saves.${key}`
+]);
+
+function stripDerivedSaveFields(changed, options) {
+  if (options?.becmiDerivedRepair) return;
+  for (const path of DERIVED_SAVE_PATHS) deleteProperty(changed, path);
+}
+
 import {
   RC, adjustment, getRCClass, hpForLevel, levelForXp, monsterHpFromHitDice,
   normalizeClassKey, parseMonsterHitDice, spellKey
@@ -478,10 +493,12 @@ export function registerIntegrations() {
       .finally(() => leveling.delete(actor));
   });
 
-  // xpNext is a derived display field. Strip any attempt to write it, including
-  // updates from macros or other modules, so the level-up table cannot drift.
-  Hooks.on("preUpdateActor", (_actor, changed) => {
+  // xpNext and every save number are derived display fields. Strip attempts to
+  // write them, including updates from macros or modules, so neither the level
+  // table nor a character's save targets can drift away from the rules.
+  Hooks.on("preUpdateActor", (_actor, changed, options) => {
     deleteProperty(changed, "system.attributes.xpNext");
+    stripDerivedSaveFields(changed, options);
   });
 
   Hooks.on("createActor", (actor, options, userId) => {
@@ -503,9 +520,30 @@ export function registerIntegrations() {
     for (const actor of game.actors) {
       if (actor.type === "monster") repairMonsterHitPoints(actor);
       repairSpellFormulas(actor).catch((err) => console.error("BECMI | repairSpellFormulas", err));
+      repairDerivedSaves(actor).catch((err) => console.error("BECMI | repairDerivedSaves", err));
       refreshActorFromClass(actor).catch((err) => console.error("BECMI | refreshActorFromClass", err));
     }
   });
+}
+
+/**
+ * One-time repair for actors saved before save targets became read-only. The
+ * values are re-derived on every prepare cycle; clearing the stored copies
+ * removes stale manual entries without touching ActiveEffect documents.
+ */
+export async function repairDerivedSaves(actor) {
+  if (!actor?.update || actor.flags?.becmi?.derivedSavesRepaired) return 0;
+  const changes = { "flags.becmi.derivedSavesRepaired": true };
+  for (const key of SAVE_KEYS) {
+    for (const [field, initial] of [["base", 10], ["auto", 0], ["mod", 0], ["item", 0], ["target", 10]]) {
+      const path = `system.saveDetail.${key}.${field}`;
+      if (Number(getProperty(actor.system, path)) !== initial) changes[path] = initial;
+    }
+    const targetPath = `system.saves.${key}`;
+    if (Number(getProperty(actor.system, targetPath)) !== 10) changes[targetPath] = 10;
+  }
+  await actor.update(changes, { becmiDerivedRepair: true });
+  return Object.keys(changes).length - 1;
 }
 
 /** Fill blank dice formulas on spells imported before the compendium fix. */

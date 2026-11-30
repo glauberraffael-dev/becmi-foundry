@@ -44,9 +44,9 @@
             {{#each saveRows as |save|}}
             <tr>
               <th>{{save.label}}</th>
-              <td><input name="system.saveDetail.{{save.key}}.base" type="number" value="{{save.base}}" {{#unless ../editable}}disabled{{/unless}}></td>
-              <td><input name="system.saveDetail.{{save.key}}.auto" type="number" value="{{save.auto}}" {{#unless ../editable}}disabled{{/unless}}></td>
-              <td><input name="system.saveDetail.{{save.key}}.mod" type="number" value="{{save.mod}}" {{#unless ../editable}}disabled{{/unless}}></td>
+              <td class="becmi-derived">{{save.base}}</td>
+              <td class="becmi-derived">{{save.auto}}</td>
+              <td class="becmi-derived">{{save.mod}}</td>
               <td class="becmi-derived">{{save.item}}</td>
               <td class="becmi-derived">{{save.target}}</td>
               <td><button type="button" class="becmi-roll" data-action="rollSave" data-save="{{save.key}}">{{localize 'BECMI.sheet.roll'}}</button></td>
@@ -55,6 +55,7 @@
           </tbody>
         </table>
       </div>
+      <p class="becmi-hint">{{localize 'BECMI.sheet.saveDerivationHint'}}</p>
     </div>
 
     <div class="becmi-column">

@@ -30,6 +30,7 @@ const {
   promptLevelUpHitPoints,
   importSpellToActor,
   registerIntegrations,
+  repairDerivedSaves,
   repairMonsterHitPoints,
   repairSpellFormulas,
   spellFormulaFor,
@@ -285,7 +286,34 @@ const rolledMonster = {
 };
 if (await repairMonsterHitPoints(rolledMonster) !== 0) throw new Error("a rolled monster HP was changed");
 
-// Hooks bind the shared HP path to the token and forbid every xpNext write.
+// Stale manual save numbers from older actors are cleared once; the flag makes
+// the repair idempotent and ActiveEffect documents are left untouched.
+const staleSaves = {
+  system: {
+    saveDetail: {
+      deathRay: { base: 2, auto: 9, mod: 4, item: 8, target: 1 },
+      magicWand: { base: 10, auto: 0, mod: 0, item: 0, target: 10 },
+      paralysis: { base: 10, auto: 0, mod: 0, item: 0, target: 10 },
+      breath: { base: 10, auto: 0, mod: 0, item: 0, target: 10 },
+      spells: { base: 10, auto: 0, mod: 0, item: 0, target: 10 }
+    },
+    saves: { deathRay: 3, magicWand: 10, paralysis: 10, breath: 10, spells: 10 }
+  },
+  flags: {},
+  async update(changes) {
+    for (const [path, value] of Object.entries(changes)) setProperty(this, path, value);
+  }
+};
+if (await repairDerivedSaves(staleSaves) === 0) throw new Error("stale save values were not repaired");
+if (getProperty(staleSaves, "system.saveDetail.deathRay.base") !== 10
+  || getProperty(staleSaves, "system.saveDetail.deathRay.mod") !== 0
+  || getProperty(staleSaves, "system.saves.deathRay") !== 10
+  || getProperty(staleSaves, "flags.becmi.derivedSavesRepaired") !== true) {
+  throw new Error("save repair did not restore derived defaults");
+}
+if (await repairDerivedSaves(staleSaves) !== 0) throw new Error("save repair was not idempotent");
+
+// Hooks bind the shared HP path to the token and forbid every derived write.
 const hooks = new Map();
 globalThis.Hooks = {
   on(name, fn) { hooks.set(name, fn); },
@@ -298,13 +326,34 @@ hooks.get("preCreateActor")(creation, creation, {}, "gm");
 if (getProperty(creation, "prototypeToken.bar1.attribute") !== "attributes.hp.value") {
   throw new Error("new actors do not bind their token bar to current HP");
 }
-const flat = { "system.attributes.level": 2, "system.attributes.xpNext": 9999 };
+const flat = {
+  "system.attributes.level": 2,
+  "system.attributes.xpNext": 9999,
+  "system.saveDetail.deathRay.base": 2,
+  "system.saveDetail.deathRay.mod": 8,
+  "system.saves.deathRay": 3
+};
 hooks.get("preUpdateActor")({}, flat);
 if ("system.attributes.xpNext" in flat) throw new Error("a flat xpNext write was not stripped");
-const nested = { system: { attributes: { level: 2, xpNext: 9999 } } };
+if ("system.saveDetail.deathRay.base" in flat || "system.saveDetail.deathRay.mod" in flat
+  || "system.saves.deathRay" in flat) {
+  throw new Error("a flat derived save write was not stripped");
+}
+const nested = {
+  system: {
+    attributes: { level: 2, xpNext: 9999 },
+    saveDetail: { deathRay: { base: 2, mod: 8 } },
+    saves: { deathRay: 3 }
+  }
+};
 hooks.get("preUpdateActor")({}, nested);
 if (getProperty(nested, "system.attributes.xpNext") !== undefined) {
   throw new Error("a nested xpNext write was not stripped");
 }
+if (getProperty(nested, "system.saveDetail.deathRay.base") !== undefined
+  || getProperty(nested, "system.saveDetail.deathRay.mod") !== undefined
+  || getProperty(nested, "system.saves.deathRay") !== undefined) {
+  throw new Error("a nested derived save write was not stripped");
+}
 
-console.log("Integrations OK (class apply, XP, spell lists, dedupe, druid, spell import, grimoire sync, auto level, monster HP, token HP, derived xpNext).");
+console.log("Integrations OK (class apply, XP, spell lists, dedupe, druid, spell import, grimoire sync, auto level, monster HP, token HP, derived xpNext and saves).");

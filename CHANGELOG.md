@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.46
+
+- Fixed clipped sheet content. The ApplicationV2 header and body now use a
+  single flex height chain, and the active tab, nested scroll areas and sidebar
+  all scroll inside the window instead of being cut off. Scroll positions are
+  preserved across re-renders.
+- Saving-throw base numbers are no longer editable. Base values come from the
+  Rules Cyclopedia class/level table, spell saves follow Wisdom, effect bonuses
+  stay in their own derived column, and item bonuses come only from equipped
+  items. Forms and macros can no longer write derived save paths, and older
+  actors are repaired once on launch.
+- AC and save bonuses continue to be supplied by the **Bonuses** tab of owned
+  items while equipped. The character sheet now explains the derivation under
+  the saves table.
+
 ## 0.1.45
 
 - Fixed a second issue exposed by the v0.1.44 live playtest: the shared Effects

@@ -146,6 +146,10 @@ await submit.call(sheet, {}, {}, {
     "system.attributes.hp.max": "12",
     "system.attributes.xp": "5000",
     "system.attributes.xpNext": "9999",
+    "system.saveDetail.deathRay.base": "2",
+    "system.saveDetail.deathRay.auto": "9",
+    "system.saveDetail.deathRay.mod": "8",
+    "system.saves.deathRay": "3",
     "system.generalSkills.rows.tracking.trained": "true"
   }
 });
@@ -176,14 +180,18 @@ sheet.actor = {
 await submit.call(sheet, {}, {}, {
   object: {
     "system.attributes.classKey": "magic-user",
-    "system.attributes.xpNext": "9999"
+    "system.attributes.xpNext": "9999",
+    "system.saveDetail.deathRay.base": "2",
+    "system.saves.deathRay": "3"
   }
 });
 const formClassUpdate = updates[0] ?? {};
 if (formClassUpdate["system.attributes.classKey"] !== "magic-user"
   || formClassUpdate["system.attributes.class"] !== "Magic-User"
   || formClassUpdate["flags.becmi.classInfo"]?.key !== "magic-user"
-  || "system.attributes.xpNext" in formClassUpdate) {
+  || "system.attributes.xpNext" in formClassUpdate
+  || "system.saveDetail.deathRay.base" in formClassUpdate
+  || "system.saves.deathRay" in formClassUpdate) {
   throw new Error(`class field submit did not apply the RC snapshot: ${JSON.stringify(updates)}`);
 }
 
@@ -275,6 +283,23 @@ if (!(portraitAt >= 0 && portraitAt < attributesAt && attributesAt < savesAt
 if (!body.includes('data-action="editImage"') || header.includes('data-action="editImage"')
   || header.includes("data-name-level-title")) {
   throw new Error("portrait editing must live in the Main tab and name level must leave the header");
+}
+if (/name="system\.saveDetail\./.test(body) || /name="system\.saves\./.test(body)
+  || !body.includes("BECMI.sheet.saveDerivationHint")) {
+  throw new Error("save targets must be read-only and explain how they are derived");
+}
+const scrollableSelectors = BECMIActorSheet.PARTS.body.scrollable ?? [];
+for (const selector of [".becmi-tab-panel.is-active", ".becmi-scroll-y", ".becmi-sidebar"]) {
+  if (!scrollableSelectors.includes(selector)) {
+    throw new Error(`the body part must persist scroll position for ${selector}`);
+  }
+}
+for (const marker of [
+  ".becmi.sheet .window-content {", ".becmi.sheet .becmi-body {",
+  ".becmi.sheet .becmi-tab-panel.is-active {", "overflow-y: auto",
+  ".becmi-sidebar {", "max-height: none"
+]) {
+  if (!css.includes(marker)) throw new Error(`sheet CSS is missing the scroll chain marker ${marker}`);
 }
 if (!css.includes("width: 640px") || !css.includes("grid-template-columns: repeat(2, minmax(0, 1fr))")) {
   throw new Error("Main tab must use a 640px portrait and no more than two columns");

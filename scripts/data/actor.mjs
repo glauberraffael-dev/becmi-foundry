@@ -321,19 +321,30 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       attrs.attackSpec = String(attack.spec);
       attrs.attackBand = attack.label;
       attrs.thac0 = parseInt(attack.thac0, 10) || attrs.thac0;
+    }
 
-      const bases = baseSaves(key, level);
-      const itemBonuses = equippedSaveBonuses(items, this.magicItems);
-      for (const [saveKey, base] of Object.entries(bases)) {
-        const detail = this.saveDetail?.[saveKey];
-        if (!detail) continue;
-        const auto = Number(detail.auto || 0) + (saveKey === "spells" ? (attrs.adjustments?.wis ?? 0) : 0);
-        detail.base = base;
-        detail.item = Number(itemBonuses[saveKey]) || 0;
-        detail.target = base - auto - Number(detail.mod || 0) - detail.item;
-        this.saves[saveKey] = detail.target;
-      }
+    // Saving throws are always derived: class level supplies the base, WIS the
+    // spell-save ability adjustment, ActiveEffects the effects column, and
+    // equipped items the item column. Stored/manual values never survive here.
+    const bases = key ? baseSaves(key, level) : {};
+    const itemBonuses = equippedSaveBonuses(items, this.magicItems);
+    for (const saveKey of RC.saveIds) {
+      const detail = this.saveDetail?.[saveKey];
+      if (!detail) continue;
+      const base = Number(bases[saveKey] ?? 10);
+      const auto = saveKey === "spells" ? (Number(attrs.adjustments?.wis) || 0) : 0;
+      // `mod` is the ActiveEffect bucket only; the sheet no longer exposes it.
+      const effect = Number(detail.mod) || 0;
+      const item = Number(itemBonuses[saveKey]) || 0;
+      detail.base = base;
+      detail.auto = auto;
+      detail.mod = effect;
+      detail.item = item;
+      detail.target = base - auto - effect - item;
+      this.saves[saveKey] = detail.target;
+    }
 
+    if (key) {
       const skills = baseThiefSkills(level);
       for (const [skillKey, value] of Object.entries(skills)) {
         if (this.thiefSkills?.[skillKey] !== undefined) this.thiefSkills[skillKey] = value;

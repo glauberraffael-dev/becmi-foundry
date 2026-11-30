@@ -85,30 +85,70 @@
   outline-offset: 1px;
 }
 
-/* Keep long sheets and compendium pages inside the window instead of forcing
-   the user to resize the Foundry application. */
-.becmi.sheet .window-content,
-.becmi.sheet .becmi-body,
-.becmi.sheet .becmi-layout,
-.becmi.sheet .becmi-panels,
-.becmi.sheet .becmi-tab-panel.is-active {
+/* ApplicationV2 renders the header and body as siblings inside the form.
+   A flex chain with min-height:0 keeps the title bar visible and lets the
+   active panel scroll instead of being clipped by the window frame. */
+.becmi.sheet .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.becmi.sheet .becmi-sheet-header {
+  flex: 0 0 auto;
   min-height: 0;
 }
 
-.becmi.sheet .window-content,
-.becmi.sheet .becmi-body,
-.becmi.sheet .becmi-panels {
-  height: 100%;
+.becmi.sheet .becmi-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+}
+
+.becmi.sheet .becmi-tabs {
+  flex: 0 0 auto;
 }
 
 .becmi.sheet .becmi-layout {
-  height: 100%;
+  flex: 1 1 auto;
   grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  height: auto;
 }
 
-.becmi.sheet .becmi-tab-panel.is-active,
+.becmi.sheet .becmi-panels {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+}
+
+.becmi.sheet .becmi-tab-panel.is-active {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .becmi-scroll-y {
-  max-height: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -590,13 +630,16 @@
 }
 
 .becmi-sidebar {
+  align-self: stretch;
   border-left: 2px solid var(--becmi-border);
   background: var(--becmi-overlay);
   padding: 0.25rem 0.5rem 1rem;
-  max-height: calc(100vh - 9rem);
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  height: auto;
   overflow-y: auto;
-  position: sticky;
-  top: 0;
+  overscroll-behavior: contain;
 }
 
 .becmi-layout.is-collapsed .becmi-sidebar {
