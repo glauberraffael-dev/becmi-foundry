@@ -23,10 +23,11 @@ import {
   gemValue, generalSkillInfo, generalSkillSlots, GENERAL_SKILLS, hpForLevel, jewelryValue,
   magicItemCategory, masteryChoices, masteryData, masteryWeapon, levelForXp, monsterAttackRows,
   monsterDamageFormula,
-  monsterHpFormula, monsterHpFromHitDice, monsterSaveTargets, monsterSpellcasterInfo,
-  monsterThac0, monsterXpValue, MONSTER_XP_TABLE, normalizeClassKey, parseMonsterHitDice,
+  monsterHpFormula, monsterHpFromHitDice, MONSTER_SAVE_CATEGORIES, monsterSaveTargets,
+  monsterSaveTargetsForConfig, monsterSpellcasterInfo, monsterThac0, monsterXpValue,
+  MONSTER_XP_TABLE, normalizeClassKey, normalizeMonsterSaveCategory, parseMonsterHitDice,
   parseMonsterSaveAs, planAbilityAdjustment, primeRequisiteBonus, pursuitRound,
-  reactionBand, reactionStep, resolveTurnResult, rollExpression, rollMagicItem,
+  reactionBand, reactionStep, resolveMonsterSaveConfig, resolveTurnResult, rollExpression, rollMagicItem,
   rollTreasureType, spellKey, spellSlotsForLevel, spellsFor, sumDamage, surpriseCheck,
   treasureTypeInfo, TREASURE_TYPES, turnUndeadCell, turnUndeadColumn, turnUndeadTable,
   wanderingMonsterDistance, xpForNextLevel, xpThresholds
@@ -394,6 +395,37 @@ check("monster Save As resolves to character saving-throw targets", () => {
   assert.deepEqual(monsterSaveTargets("F7 F21 F36", "9"), baseSaves("fighter", 7));
   assert.equal(parseMonsterSaveAs("See below"), null);
   assert.equal(monsterSaveTargets("Character type and level"), null);
+});
+
+check("monster save category and level override imported Save As", () => {
+  assert.deepEqual(normalizeMonsterSaveCategory("M"), "magic-user");
+  assert.deepEqual(normalizeMonsterSaveCategory("Normal Man"), "normalMan");
+  assert.equal(normalizeMonsterSaveCategory("not-a-class"), null);
+  assert.equal(Object.keys(MONSTER_SAVE_CATEGORIES).length, 8);
+
+  assert.deepEqual(resolveMonsterSaveConfig({ saveAs: "F7", hd: "9" }), {
+    classKey: "fighter", level: 7, label: "BECMI.monsterSaveCategory.fighter", source: "saveAs"
+  });
+  const explicit = resolveMonsterSaveConfig({
+    saveAs: "F7", hd: "9", saveCategory: "magic-user", saveLevel: "10"
+  });
+  assert.equal(explicit.classKey, "magic-user");
+  assert.equal(explicit.level, 10);
+  assert.equal(explicit.source, "category");
+  assert.deepEqual(monsterSaveTargetsForConfig(explicit), baseSaves("magic-user", 10));
+
+  const matchedSaveAs = resolveMonsterSaveConfig({ saveAs: "F7", hd: "9", saveCategory: "fighter" });
+  assert.equal(matchedSaveAs.level, 7, "a matching Save As supplies the blank category level");
+  const hdFallback = resolveMonsterSaveConfig({ saveAs: "F7", hd: "9", saveCategory: "cleric" });
+  assert.equal(hdFallback.level, 9, "a different category falls back to Hit Dice");
+  assert.equal(resolveMonsterSaveConfig({ saveAs: "F7", hd: "9", saveCategory: "bogus" }).classKey, "fighter");
+  assert.equal(resolveMonsterSaveConfig({ saveAs: "F7", hd: "9", saveLevel: "99" }).level, 36);
+
+  const normal = resolveMonsterSaveConfig({ saveAs: "F7", hd: "9", saveCategory: "normalMan" });
+  assert.equal(normal.level, 0);
+  assert.deepEqual(monsterSaveTargetsForConfig(normal), {
+    deathRay: 14, magicWand: 15, paralysis: 16, breath: 17, spells: 17
+  });
 });
 
 check("monster spellcasting notes resolve to RC caster lists and levels", () => {

@@ -1,7 +1,8 @@
 import {
   RC, adjustment, attackSpecFor, baseSaves, baseThiefSkills, computeArmorClass,
   computeLoad, equippedAcBonus, equippedSaveBonuses, generalSkillSlots, getRCClass,
-  monsterSaveTargets, monsterThac0, normalizeClassKey, GENERAL_SKILLS, xpForNextLevel
+  monsterSaveTargetsForConfig, monsterThac0, normalizeClassKey, resolveMonsterSaveConfig,
+  GENERAL_SKILLS, xpForNextLevel
 } from "../rules-rc.mjs";
 
 const fields = () => foundry.data.fields;
@@ -389,6 +390,10 @@ export class MonsterData extends foundry.abstract.TypeDataModel {
       }), { initial: [] }),
       appearing: new f.StringField({ initial: "", label: "BECMI.labels.appearing" }),
       saveAs: new f.StringField({ initial: "", label: "BECMI.labels.saveAs" }),
+      // Optional explicit save category/level. Blank values keep the imported
+      // Save As text as the source, so existing compendium monsters are stable.
+      saveCategory: new f.StringField({ initial: "", label: "BECMI.labels.saveCategory" }),
+      saveLevel: new f.NumberField({ initial: null, nullable: true, integer: true, min: 1, max: 36, label: "BECMI.labels.saveLevel" }),
       morale: new f.NumberField({ initial: 7, integer: true, min: 2, max: 12, label: "BECMI.labels.morale" }),
       treasure: new f.StringField({ initial: "", label: "BECMI.labels.treasure" }),
       intelligence: new f.NumberField({ initial: 5, integer: true, min: 0, max: 20, label: "BECMI.labels.intelligence" }),
@@ -441,20 +446,25 @@ export class MonsterData extends foundry.abstract.TypeDataModel {
     this.ac = (override !== null && override !== undefined && Number.isFinite(Number(override)))
       ? Number(override)
       : (Number.isFinite(baseAc) ? baseAc : 9) - bonus;
-    const targets = monsterSaveTargets(this.saveAs, this.hd) ?? {};
+    const config = resolveMonsterSaveConfig({
+      saveAs: this.saveAs, hd: this.hd, saveCategory: this.saveCategory, saveLevel: this.saveLevel
+    });
+    const targets = monsterSaveTargetsForConfig(config) ?? {};
     const itemBonuses = equippedSaveBonuses(this.parent?.items ?? []);
     for (const key of RC.saveIds) {
       const detail = this.saveDetail?.[key];
-      // `detail.base` is the immutable pre-item target; using the already
-      // derived `saves` value here would subtract the item bonus twice when
-      // prepareDerivedData runs again.
+      // `detail.base` is the immutable pre-effect, pre-item target; using the
+      // derived `saves` value would subtract bonuses twice on a second prepare.
       const base = Number(targets[key] ?? detail?.base ?? this.saves?.[key] ?? 10);
+      // Monsters have no Wisdom score, but ActiveEffects still own the mod
+      // bucket on every actor type through the shared Effects tab.
+      const effect = Number(detail?.mod) || 0;
       const item = Number(itemBonuses[key]) || 0;
-      this.saves[key] = base - item;
+      this.saves[key] = base - effect - item;
       if (!detail) continue;
       detail.base = base;
       detail.auto = 0;
-      detail.mod = 0;
+      detail.mod = effect;
       detail.item = item;
       detail.target = this.saves[key];
     }

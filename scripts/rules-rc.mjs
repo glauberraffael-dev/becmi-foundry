@@ -460,6 +460,18 @@ const MONSTER_SAVE_CLASSES = {
   D: "dwarf", E: "elf", H: "halfling"
 };
 
+/** Editable save categories offered on the monster Saves tab. */
+export const MONSTER_SAVE_CATEGORIES = Object.freeze({
+  fighter: { key: "fighter", code: "F", label: "BECMI.monsterSaveCategory.fighter" },
+  cleric: { key: "cleric", code: "C", label: "BECMI.monsterSaveCategory.cleric" },
+  "magic-user": { key: "magic-user", code: "M", label: "BECMI.monsterSaveCategory.magicUser" },
+  thief: { key: "thief", code: "T", label: "BECMI.monsterSaveCategory.thief" },
+  dwarf: { key: "dwarf", code: "D", label: "BECMI.monsterSaveCategory.dwarf" },
+  elf: { key: "elf", code: "E", label: "BECMI.monsterSaveCategory.elf" },
+  halfling: { key: "halfling", code: "H", label: "BECMI.monsterSaveCategory.halfling" },
+  normalMan: { key: "normalMan", code: "", label: "BECMI.monsterSaveCategory.normalMan" }
+});
+
 const NORMAL_MAN_SAVES = Object.freeze({
   deathRay: 14, magicWand: 15, paralysis: 16, breath: 17, spells: 17
 });
@@ -537,12 +549,57 @@ export function monsterSpellcasterInfo(system = {}, flags = {}) {
   };
 }
 
+/** Accept a stored category key, an RC letter code, or a Normal Man label. */
+export function normalizeMonsterSaveCategory(value) {
+  const raw = String(value ?? "").trim().toLowerCase();
+  if (!raw) return null;
+  if (Object.hasOwn(MONSTER_SAVE_CATEGORIES, raw)) return raw;
+  if (/normal\s*man/.test(raw)) return "normalMan";
+  const code = raw[0].toUpperCase();
+  return MONSTER_SAVE_CLASSES[code] ?? null;
+}
+
+/**
+ * Resolve the effective monster save class and level.
+ *
+ * Explicit category/level fields win. A blank level uses the parsed Save As
+ * level when the category matches, otherwise it falls back to the monster's
+ * Hit Dice. Save As remains the source text for imported stat blocks, so old
+ * compendium monsters keep working without a migration.
+ */
+export function resolveMonsterSaveConfig(system = {}) {
+  const explicit = normalizeMonsterSaveCategory(system.saveCategory);
+  const parsed = parseMonsterSaveAs(system.saveAs, system.hd);
+  const classKey = explicit ?? parsed?.classKey ?? null;
+  if (!classKey) return null;
+  if (classKey === "normalMan") {
+    return { classKey, level: 0, label: MONSTER_SAVE_CATEGORIES.normalMan.label, source: explicit ? "category" : "saveAs" };
+  }
+  const explicitLevel = Number(system.saveLevel);
+  let level;
+  if (Number.isFinite(explicitLevel) && explicitLevel > 0) level = explicitLevel;
+  else if (!explicit && parsed) level = parsed.level;
+  else if (parsed?.classKey === explicit) level = parsed.level;
+  else level = monsterLevelFromHitDice(system.hd);
+  level = Math.max(1, Math.min(36, Math.round(level || 1)));
+  return {
+    classKey,
+    level,
+    label: MONSTER_SAVE_CATEGORIES[classKey]?.label ?? parsed?.label ?? "",
+    source: explicit ? "category" : "saveAs"
+  };
+}
+
+/** Saving-throw targets for an already resolved monster save configuration. */
+export function monsterSaveTargetsForConfig(config) {
+  if (!config) return null;
+  if (config.classKey === "normalMan") return { ...NORMAL_MAN_SAVES };
+  return baseSaves(config.classKey, config.level);
+}
+
 /** Saving-throw targets a monster uses on the character save table. */
 export function monsterSaveTargets(saveAs, hd = "1") {
-  const parsed = parseMonsterSaveAs(saveAs, hd);
-  if (!parsed) return null;
-  if (parsed.classKey === "normalMan") return { ...NORMAL_MAN_SAVES };
-  return baseSaves(parsed.classKey, parsed.level);
+  return monsterSaveTargetsForConfig(resolveMonsterSaveConfig({ saveAs, hd }));
 }
 
 const THIEF_KEYS = ["openLocks", "findTraps", "removeTraps", "climbWalls", "moveSilently", "hideInShadows", "pickPockets", "hearNoise"];

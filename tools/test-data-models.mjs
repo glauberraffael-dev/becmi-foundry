@@ -261,6 +261,49 @@ if (monster.saves.deathRay !== 8) {
 }
 console.log("MonsterData derives saving throws and HP mirror OK.");
 
+// Explicit save category/level must win over imported Save As text. Effect
+// bonuses stay in their own bucket and equipped items subtract separately.
+const configuredSaves = baseSaves("magic-user", 10);
+const configuredKeys = Object.keys(configuredSaves);
+const detailRow = (mod) => ({ base: 10, auto: 0, mod, item: 0, target: 1 });
+const configuredMonster = {
+  ac: 9,
+  _source: { ac: 9 },
+  hd: "9",
+  hp: 40,
+  saveAs: "F7",
+  saveCategory: "magic-user",
+  saveLevel: 10,
+  saves: Object.fromEntries(configuredKeys.map((key) => [key, 10])),
+  saveDetail: Object.fromEntries(configuredKeys.map((key) => [key, detailRow(2)])),
+  attributes: {
+    hp: { value: 40, max: 0 }, thac0: 19,
+    acBonus: 0, acOverride: null, acVsMissiles: null
+  },
+  parent: {
+    items: [{
+      system: { equipped: true, saveBonuses: { deathRay: 1 } }
+    }]
+  }
+};
+actorModels.MonsterData.prototype.prepareDerivedData.call(configuredMonster);
+for (const key of configuredKeys) {
+  const item = key === "deathRay" ? 1 : 0;
+  const expected = configuredSaves[key] - 2 - item;
+  if (configuredMonster.saves[key] !== expected
+    || configuredMonster.saveDetail[key].base !== configuredSaves[key]
+    || configuredMonster.saveDetail[key].mod !== 2
+    || configuredMonster.saveDetail[key].item !== item
+    || configuredMonster.saveDetail[key].target !== expected) {
+    throw new Error(`Configured monster save ${key} did not derive ${expected}: ${JSON.stringify(configuredMonster.saveDetail[key])}`);
+  }
+}
+actorModels.MonsterData.prototype.prepareDerivedData.call(configuredMonster);
+if (configuredMonster.saves.deathRay !== configuredSaves.deathRay - 3) {
+  throw new Error("Repeated monster save preparation stacked effect or item bonuses");
+}
+console.log("MonsterData save category and level derivation OK.");
+
 // Monster AC uses the same effect fields as characters while its base value
 // stays at system.ac. Preparation must fold bonuses in once, never stack them.
 monster.saveAs = "F7";

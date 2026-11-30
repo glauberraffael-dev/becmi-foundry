@@ -290,6 +290,8 @@ if (await repairMonsterHitPoints(rolledMonster) !== 0) throw new Error("a rolled
 // the repair idempotent and ActiveEffect documents are left untouched.
 const staleSaves = {
   system: {
+    saveCategory: "magic-user",
+    saveLevel: 10,
     saveDetail: {
       deathRay: { base: 2, auto: 9, mod: 4, item: 8, target: 1 },
       magicWand: { base: 10, auto: 0, mod: 0, item: 0, target: 10 },
@@ -311,6 +313,9 @@ if (getProperty(staleSaves, "system.saveDetail.deathRay.base") !== 10
   || getProperty(staleSaves, "flags.becmi.derivedSavesRepaired") !== true) {
   throw new Error("save repair did not restore derived defaults");
 }
+if (staleSaves.system.saveCategory !== "magic-user" || staleSaves.system.saveLevel !== 10) {
+  throw new Error("save repair cleared editable monster save controls");
+}
 if (await repairDerivedSaves(staleSaves) !== 0) throw new Error("save repair was not idempotent");
 
 // Hooks bind the shared HP path to the token and forbid every derived write.
@@ -329,6 +334,8 @@ if (getProperty(creation, "prototypeToken.bar1.attribute") !== "attributes.hp.va
 const flat = {
   "system.attributes.level": 2,
   "system.attributes.xpNext": 9999,
+  "system.saveCategory": "cleric",
+  "system.saveLevel": 5,
   "system.saveDetail.deathRay.base": 2,
   "system.saveDetail.deathRay.mod": 8,
   "system.saves.deathRay": 3
@@ -339,9 +346,14 @@ if ("system.saveDetail.deathRay.base" in flat || "system.saveDetail.deathRay.mod
   || "system.saves.deathRay" in flat) {
   throw new Error("a flat derived save write was not stripped");
 }
+if (flat["system.saveCategory"] !== "cleric" || flat["system.saveLevel"] !== 5) {
+  throw new Error("editable monster save controls were stripped from a flat update");
+}
 const nested = {
   system: {
     attributes: { level: 2, xpNext: 9999 },
+    saveCategory: "elf",
+    saveLevel: 12,
     saveDetail: { deathRay: { base: 2, mod: 8 } },
     saves: { deathRay: 3 }
   }
@@ -354,6 +366,10 @@ if (getProperty(nested, "system.saveDetail.deathRay.base") !== undefined
   || getProperty(nested, "system.saveDetail.deathRay.mod") !== undefined
   || getProperty(nested, "system.saves.deathRay") !== undefined) {
   throw new Error("a nested derived save write was not stripped");
+}
+if (getProperty(nested, "system.saveCategory") !== "elf"
+  || getProperty(nested, "system.saveLevel") !== 12) {
+  throw new Error("editable monster save controls were stripped from a nested update");
 }
 
 console.log("Integrations OK (class apply, XP, spell lists, dedupe, druid, spell import, grimoire sync, auto level, monster HP, token HP, derived xpNext and saves).");

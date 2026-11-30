@@ -195,6 +195,32 @@ if (formClassUpdate["system.attributes.classKey"] !== "magic-user"
   throw new Error(`class field submit did not apply the RC snapshot: ${JSON.stringify(updates)}`);
 }
 
+// Monster save category and level are editable, but the resulting five targets
+// remain read-only in the form payload.
+updates.length = 0;
+sheet.editMode = true;
+sheet.actor = {
+  system: { attributes: { level: 1 } },
+  async update(changes) { updates.push(changes); }
+};
+await submit.call(sheet, {}, {}, {
+  object: {
+    "system.saveCategory": "magic-user",
+    "system.saveLevel": "10",
+    "system.saveAs": "M10",
+    "system.saveDetail.deathRay.base": "2",
+    "system.saves.deathRay": "3"
+  }
+});
+const monsterSaveUpdate = updates[0] ?? {};
+if (monsterSaveUpdate["system.saveCategory"] !== "magic-user"
+  || Number(monsterSaveUpdate["system.saveLevel"]) !== 10
+  || monsterSaveUpdate["system.saveAs"] !== "M10"
+  || "system.saveDetail.deathRay.base" in monsterSaveUpdate
+  || "system.saves.deathRay" in monsterSaveUpdate) {
+  throw new Error(`monster save controls did not survive submit: ${JSON.stringify(updates)}`);
+}
+
 // A manual level edit rolls HP once, then ignores the stale HP fields that the
 // form still carries; otherwise the rolled maximum is immediately overwritten.
 const { classInfoFromRC } = await import("../scripts/integrations.mjs");
@@ -242,6 +268,13 @@ if (!body.includes('data-action="rollSave" data-save="{{save.key}}"')
   || !body.includes('name="system.spellcasting"')
   || !body.includes('data-tab="equipment"')) {
   throw new Error("monster save, HP, initiative, weapon or spell buttons are missing from the sheet template");
+}
+for (const marker of [
+  'data-tab="saves"', 'data-monster-saves', 'name="system.saveCategory"',
+  'name="system.saveLevel"', 'name="system.saveAs"',
+  "BECMI.sheet.monsterSaveDerivationHint"
+]) {
+  if (!body.includes(marker)) throw new Error(`monster Saves tab is missing ${marker}`);
 }
 if (typeof actions.openWizard !== "function") throw new Error("creation wizard action is not registered");
 if (!body.includes('data-action="openWizard"')) throw new Error("creation wizard button is missing from the sheet");

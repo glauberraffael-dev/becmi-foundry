@@ -491,6 +491,22 @@ if (!actorBody.includes('data-tab="general"')
   note("actor sheet: optional general skills tab, fields or roll button are missing");
 }
 if (!actorBody.includes("becmi-feature-grid")) note("actor sheet: missing class ability grid");
+for (const [key, expected] of Object.entries({
+  "BECMI.sheet.tab.saves": "Saves",
+  "BECMI.labels.saveCategory": "Save Category",
+  "BECMI.labels.saveLevel": "Save Level",
+  "BECMI.sheet.useSaveAs": "Use Save As",
+  "BECMI.sheet.monsterSaveDerivationHint": "Monster saves"
+})) {
+  if (!String(lang[key] ?? "").includes(expected)) note(`lang/en.json: missing ${key}`);
+}
+if (!sheetSource.includes('["saves", "BECMI.sheet.tab.saves"]')
+  || !sheetSource.includes('"main", "saves", "equipment"')
+  || !actorBody.includes('data-tab="saves"')
+  || !actorBody.includes('name="system.saveCategory"')
+  || !actorBody.includes('name="system.saveLevel"')) {
+  note("monster sheets: Saves tab with editable category and level is missing");
+}
 if (!css.includes(".becmi-tab-panel.is-active")) note("CSS: tab panels cannot scroll");
 if (!css.includes(".becmi-scroll-y")) note("CSS: reusable scroll container is missing");
 if (!css.includes("overscroll-behavior: contain")) note("CSS: scroll containers do not contain overscroll");

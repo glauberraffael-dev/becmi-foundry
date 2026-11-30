@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.47
+
+- Monster sheets now have a **Saves** tab. The GM can select a save category
+  (Fighter, Cleric, Magic-User, Thief, Dwarf, Elf, Halfling or Normal Man) and a
+  level; blank level uses the existing Save As text or Hit Dice, so imported
+  monsters keep their original saves.
+- Monster saving throws remain derived and read-only. The base comes from the
+  Rules Cyclopedia class/level table, active effects keep their own column, and
+  item bonuses apply only from equipped items. All five saves can still be
+  rolled directly from the new tab.
+
 ## 0.1.46
 
 - Fixed clipped sheet content. The ApplicationV2 header and body now use a
