@@ -1,0 +1,39 @@
+{
+  "_id": "A1sb9amVC8vpQjun",
+  "_key": "!items!A1sb9amVC8vpQjun",
+  "name": "Shield, Sword +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic weapon: Shield, Sword +1. Rules Cyclopedia magical item Table 9 (d100 76-78). Magic bonus +1: +1 to attack and damage rolls. As Shield, Sword.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 9",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d4+2",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 185
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 9",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

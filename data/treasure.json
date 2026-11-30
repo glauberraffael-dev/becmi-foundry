@@ -1,5 +1,29 @@
 [
   {
+    "name": "Agility",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Agility. Rules Cyclopedia magical item Table 1 (d100 01-02). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
     "name": "Animal Control",
     "type": "equipment",
     "flags": {
@@ -40,6 +64,30 @@
       "cost": "",
       "weight": 0,
       "description": "The user becomes completely immune to certain poisons and gains a + 2 bonus to all saving throws vs. poison. The weakest type of antidote protects against the poison of all creatures with 3 Hit Dice or less; stronger antidotes counteract the poison of larger creatures. Poisons avoided during the duration of the potion (by",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Blending",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Blending. Rules Cyclopedia magical item Table 1 (d100 07-08). Drink to apply the effect.",
       "source": "Rules Cyclopedia",
       "page": 0,
       "notes": "Potions"
@@ -227,6 +275,3510 @@
       "source": "Rules Cyclopedia",
       "page": 0,
       "notes": "Potions"
+    }
+  },
+  {
+    "name": "Dreamspeech",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Dreamspeech. Rules Cyclopedia magical item Table 1 (d100 26-27). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Elasticity",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Elasticity. Rules Cyclopedia magical item Table 1 (d100 28-28). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Elemental Form",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Elemental Form. Rules Cyclopedia magical item Table 1 (d100 29-30). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "ESP",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: ESP. Rules Cyclopedia magical item Table 1 (d100 31-32). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Ethereality",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Ethereality. Rules Cyclopedia magical item Table 1 (d100 33-33). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Fire Resistance",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Fire Resistance. Rules Cyclopedia magical item Table 1 (d100 34-36). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Flying",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Flying. Rules Cyclopedia magical item Table 1 (d100 37-39). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Fortitude",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Fortitude. Rules Cyclopedia magical item Table 1 (d100 40-41). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Freedom",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Freedom. Rules Cyclopedia magical item Table 1 (d100 42-42). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Gaseous Form",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Gaseous Form. Rules Cyclopedia magical item Table 1 (d100 43-45). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Giant Control",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Giant Control. Rules Cyclopedia magical item Table 1 (d100 46-46). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Giant Strength",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Giant Strength. Rules Cyclopedia magical item Table 1 (d100 47-49). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Growth",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Growth. Rules Cyclopedia magical item Table 1 (d100 50-51). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Healing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Healing. Rules Cyclopedia magical item Table 1 (d100 52-57). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Heroism",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Heroism. Rules Cyclopedia magical item Table 1 (d100 58-60). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Human Control",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Human Control. Rules Cyclopedia magical item Table 1 (d100 61-61). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Invisibility",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Invisibility. Rules Cyclopedia magical item Table 1 (d100 62-64). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Invulnerability",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Invulnerability. Rules Cyclopedia magical item Table 1 (d100 65-66). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Levitation",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Levitation. Rules Cyclopedia magical item Table 1 (d100 67-68). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Longevity",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Longevity. Rules Cyclopedia magical item Table 1 (d100 69-70). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Luck",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Luck. Rules Cyclopedia magical item Table 1 (d100 71-71). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Merging",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Merging. Rules Cyclopedia magical item Table 1 (d100 72-72). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Plant Control",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Plant Control. Rules Cyclopedia magical item Table 1 (d100 73-74). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Poison",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Poison. Rules Cyclopedia magical item Table 1 (d100 75-77). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Polymorph Self",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Polymorph Self. Rules Cyclopedia magical item Table 1 (d100 78-80). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Sight",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Sight. Rules Cyclopedia magical item Table 1 (d100 81-82). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Speech",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Speech. Rules Cyclopedia magical item Table 1 (d100 83-84). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Speed",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Speed. Rules Cyclopedia magical item Table 1 (d100 85-88). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Strength",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Strength. Rules Cyclopedia magical item Table 1 (d100 89-90). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Super-Healing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Super-Healing. Rules Cyclopedia magical item Table 1 (d100 91-93). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Swimming",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Swimming. Rules Cyclopedia magical item Table 1 (d100 94-96). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Treasure Finding",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Treasure Finding. Rules Cyclopedia magical item Table 1 (d100 97-97). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Undead Control",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Undead Control. Rules Cyclopedia magical item Table 1 (d100 98-98). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Water Breathing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Potions",
+        "group": "potions",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Potions",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Potion: Water Breathing. Rules Cyclopedia magical item Table 1 (d100 99-100). Drink to apply the effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Potions"
+    }
+  },
+  {
+    "name": "Scroll of Communication",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Communication. Rules Cyclopedia magical item Table 2 (d100 01-03). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Creation",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Creation. Rules Cyclopedia magical item Table 2 (d100 04-05). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Curse (occurs when read)",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Curse (occurs when read). Rules Cyclopedia magical item Table 2 (d100 06-13). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Delay",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Delay. Rules Cyclopedia magical item Table 2 (d100 14-14). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Equipment",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Equipment. Rules Cyclopedia magical item Table 2 (d100 15-17). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Illumination",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Illumination. Rules Cyclopedia magical item Table 2 (d100 18-19). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Mages",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Mages. Rules Cyclopedia magical item Table 2 (d100 20-21). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Map to combined treasure",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Map to combined treasure. Rules Cyclopedia magical item Table 2 (d100 29-30). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Map to magical treasure",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Map to magical treasure. Rules Cyclopedia magical item Table 2 (d100 26-28). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Map to normal treasure",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Map to normal treasure. Rules Cyclopedia magical item Table 2 (d100 22-25). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Map to special treasure",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Map to special treasure. Rules Cyclopedia magical item Table 2 (d100 31-31). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Mapping",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Mapping. Rules Cyclopedia magical item Table 2 (d100 32-34). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Portals",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Portals. Rules Cyclopedia magical item Table 2 (d100 35-36). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Protection from Elementals",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Protection from Elementals. Rules Cyclopedia magical item Table 2 (d100 37-42). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Protection from Lycanthropes",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Protection from Lycanthropes. Rules Cyclopedia magical item Table 2 (d100 43-50). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Protection from Magic",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Protection from Magic. Rules Cyclopedia magical item Table 2 (d100 51-54). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Protection from Undead",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Protection from Undead. Rules Cyclopedia magical item Table 2 (d100 55-61). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Questioning",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Questioning. Rules Cyclopedia magical item Table 2 (d100 62-63). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Repetition",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Repetition. Rules Cyclopedia magical item Table 2 (d100 64-64). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Seeing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Seeing. Rules Cyclopedia magical item Table 2 (d100 65-66). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Shelter",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Shelter. Rules Cyclopedia magical item Table 2 (d100 67-68). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Spell",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Spell. Rules Cyclopedia magical item Table 2 (d100 72-96). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Spell Catching",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Spell Catching. Rules Cyclopedia magical item Table 2 (d100 69-71). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Trapping",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Trapping. Rules Cyclopedia magical item Table 2 (d100 97-98). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Scroll of Truth",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Scrolls",
+        "group": "scrolls",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Scrolls",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Scroll: Truth. Rules Cyclopedia magical item Table 2 (d100 99-100). Read to activate; the scroll is then consumed.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Scrolls"
+    }
+  },
+  {
+    "name": "Rod of Cancellation",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of Cancellation. Rules Cyclopedia magical item Table 3 (d100 89-90). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Rod of Dominion",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of Dominion. Rules Cyclopedia magical item Table 3 (d100 91-91). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Rod of Health",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of Health. Rules Cyclopedia magical item Table 3 (d100 92-92). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Rod of Inertia",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of Inertia. Rules Cyclopedia magical item Table 3 (d100 93-94). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Rod of Parrying",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of Parrying. Rules Cyclopedia magical item Table 3 (d100 95-95). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Rod of the Wyrm",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of the Wyrm. Rules Cyclopedia magical item Table 3 (d100 100-100). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Rod of Victory",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of Victory. Rules Cyclopedia magical item Table 3 (d100 96-96). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Rod of Weaponry",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rod of Weaponry. Rules Cyclopedia magical item Table 3 (d100 97-99). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Snake Staff",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Snake Staff. Rules Cyclopedia magical item Table 3 (d100 80-82). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of an Element",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of an Element. Rules Cyclopedia magical item Table 3 (d100 67-69). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Commanding",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Commanding. Rules Cyclopedia magical item Table 3 (d100 61-61). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Dispelling",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Dispelling. Rules Cyclopedia magical item Table 3 (d100 62-63). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Harming",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Harming. Rules Cyclopedia magical item Table 3 (d100 70-71). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Healing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Healing. Rules Cyclopedia magical item Table 3 (d100 72-78). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Power",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Power. Rules Cyclopedia magical item Table 3 (d100 79-79). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Striking",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Striking. Rules Cyclopedia magical item Table 3 (d100 83-85). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of the Druids",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of the Druids. Rules Cyclopedia magical item Table 3 (d100 64-66). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Withering",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Withering. Rules Cyclopedia magical item Table 3 (d100 86-87). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Staff of Wizardry",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Staff of Wizardry. Rules Cyclopedia magical item Table 3 (d100 88-88). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Cold",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Cold. Rules Cyclopedia magical item Table 3 (d100 01-05). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Enemy Detection",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Enemy Detection. Rules Cyclopedia magical item Table 3 (d100 06-10). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Fear",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Fear. Rules Cyclopedia magical item Table 3 (d100 11-14). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Fireballs",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Fireballs. Rules Cyclopedia magical item Table 3 (d100 15-19). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Illusion",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Illusion. Rules Cyclopedia magical item Table 3 (d100 20-23). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Lightning Bolts",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Lightning Bolts. Rules Cyclopedia magical item Table 3 (d100 24-28). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Magic Detection",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Magic Detection. Rules Cyclopedia magical item Table 3 (d100 29-33). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Metal Detection",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Metal Detection. Rules Cyclopedia magical item Table 3 (d100 34-38). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Negation",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Negation. Rules Cyclopedia magical item Table 3 (d100 39-42). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Paralyzation",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Paralyzation. Rules Cyclopedia magical item Table 3 (d100 43-47). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Polymorphing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Polymorphing. Rules Cyclopedia magical item Table 3 (d100 48-52). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Secret Door Detection",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Secret Door Detection. Rules Cyclopedia magical item Table 3 (d100 53-56). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Wand of Trap Detection",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Wands, Staves and Rods",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Wands, Staves and Rods",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wand of Trap Detection. Rules Cyclopedia magical item Table 3 (d100 57-60). Activated by command word and limited by charges.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Wands, Staves and Rods"
+    }
+  },
+  {
+    "name": "Ring of Animal Control",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Animal Control. Rules Cyclopedia magical item Table 4 (d100 01-02). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Delusion",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Delusion. Rules Cyclopedia magical item Table 4 (d100 03-08). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Djinni Summoning",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Djinni Summoning. Rules Cyclopedia magical item Table 4 (d100 09-09). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Ear",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Ear. Rules Cyclopedia magical item Table 4 (d100 10-13). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Elemental Adaptation",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Elemental Adaptation. Rules Cyclopedia magical item Table 4 (d100 14-17). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Fire Resistance",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Fire Resistance. Rules Cyclopedia magical item Table 4 (d100 18-23). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Holiness",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Holiness. Rules Cyclopedia magical item Table 4 (d100 24-26). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Human Control",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Human Control. Rules Cyclopedia magical item Table 4 (d100 27-27). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Invisibility",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Invisibility. Rules Cyclopedia magical item Table 4 (d100 28-32). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Life Protection",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Life Protection. Rules Cyclopedia magical item Table 4 (d100 33-35). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Memory",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Memory. Rules Cyclopedia magical item Table 4 (d100 36-38). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Plant Control",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Plant Control. Rules Cyclopedia magical item Table 4 (d100 39-40). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Protection +1",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Protection +1. Rules Cyclopedia magical item Table 4 (d100 41-45). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Protection +2",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Protection +2. Rules Cyclopedia magical item Table 4 (d100 46-48). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Protection +3",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Protection +3. Rules Cyclopedia magical item Table 4 (d100 49-50). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Protection +4",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Protection +4. Rules Cyclopedia magical item Table 4 (d100 51-51). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Quickness",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Quickness. Rules Cyclopedia magical item Table 4 (d100 52-55). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Regeneration",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Regeneration. Rules Cyclopedia magical item Table 4 (d100 56-56). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Remedies",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Remedies. Rules Cyclopedia magical item Table 4 (d100 57-59). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Safety",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Safety. Rules Cyclopedia magical item Table 4 (d100 60-61). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Seeing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Seeing. Rules Cyclopedia magical item Table 4 (d100 62-64). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Spell Eating",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Spell Eating. Rules Cyclopedia magical item Table 4 (d100 65-67). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Spell Storing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Spell Storing. Rules Cyclopedia magical item Table 4 (d100 68-69). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Spell Turning",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Spell Turning. Rules Cyclopedia magical item Table 4 (d100 70-71). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Survival",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Survival. Rules Cyclopedia magical item Table 4 (d100 72-75). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Telekinesis",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Telekinesis. Rules Cyclopedia magical item Table 4 (d100 76-77). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Truth",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Truth. Rules Cyclopedia magical item Table 4 (d100 78-81). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Truthfulness",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Truthfulness. Rules Cyclopedia magical item Table 4 (d100 82-84). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Truthlessness",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Truthlessness. Rules Cyclopedia magical item Table 4 (d100 85-86). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Water Walking",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Water Walking. Rules Cyclopedia magical item Table 4 (d100 87-91). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Weakness",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Weakness. Rules Cyclopedia magical item Table 4 (d100 92-96). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of Wishes",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: Wishes. Rules Cyclopedia magical item Table 4 (d100 97-98). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Ring of X-ray Vision",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Rings",
+        "group": "rings",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Rings",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Ring: X-ray Vision. Rules Cyclopedia magical item Table 4 (d100 99-100). Worn to grant the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Rings"
+    }
+  },
+  {
+    "name": "Amulet of Protection from Crystal Balls and ESP",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Amulet of Protection from Crystal Balls and ESP. Rules Cyclopedia magical item Table 5 (d100 01-02). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Bag of Devouring",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Bag of Devouring. Rules Cyclopedia magical item Table 5 (d100 03-04). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Bag of Holding",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Bag of Holding. Rules Cyclopedia magical item Table 5 (d100 05-09). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Boat, Undersea",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Boat, Undersea. Rules Cyclopedia magical item Table 5 (d100 10-12). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Boots of Levitation",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Boots of Levitation. Rules Cyclopedia magical item Table 5 (d100 13-14). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Boots of Speed",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Boots of Speed. Rules Cyclopedia magical item Table 5 (d100 15-17). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Boots of Traveling/Leaping",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Boots of Traveling/Leaping. Rules Cyclopedia magical item Table 5 (d100 18-19). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Bowl of Commanding Water Elementals",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Bowl of Commanding Water Elementals. Rules Cyclopedia magical item Table 5 (d100 20-20). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Brazier of Commanding Fire Elementals",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Brazier of Commanding Fire Elementals. Rules Cyclopedia magical item Table 5 (d100 21-21). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Broom of Flying",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Broom of Flying. Rules Cyclopedia magical item Table 5 (d100 22-23). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Censer of Controlling Air Elementals",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Censer of Controlling Air Elementals. Rules Cyclopedia magical item Table 5 (d100 24-24). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Chime of Time",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Chime of Time. Rules Cyclopedia magical item Table 5 (d100 25-27). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Crystal Ball",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Crystal Ball. Rules Cyclopedia magical item Table 5 (d100 28-29). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Crystal Ball with Clairaudience",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Crystal Ball with Clairaudience. Rules Cyclopedia magical item Table 5 (d100 30-30). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Crystal Ball with ESP",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Crystal Ball with ESP. Rules Cyclopedia magical item Table 5 (d100 31-31). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Displacer Cloak",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Displacer Cloak. Rules Cyclopedia magical item Table 5 (d100 32-33). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Drums of Panic",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Drums of Panic. Rules Cyclopedia magical item Table 5 (d100 34-34). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Efreeti Bottle",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Efreeti Bottle. Rules Cyclopedia magical item Table 5 (d100 35-35). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Egg of Wonder",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Egg of Wonder. Rules Cyclopedia magical item Table 5 (d100 36-36). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Elven Boots",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Elven Boots. Rules Cyclopedia magical item Table 5 (d100 37-38). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Elven Cloak",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Elven Cloak. Rules Cyclopedia magical item Table 5 (d100 39-40). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Flying Carpet",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Flying Carpet. Rules Cyclopedia magical item Table 5 (d100 41-42). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
     }
   },
   {
@@ -529,6 +4081,702 @@
     }
   },
   {
+    "name": "Nail of Pointing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Nail of Pointing. Rules Cyclopedia magical item Table 5 (d100 67-68). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Nail, Finger",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Nail, Finger. Rules Cyclopedia magical item Table 5 (d100 64-66). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Ointment",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Ointment. Rules Cyclopedia magical item Table 5 (d100 69-71). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Pouch of Security",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Pouch of Security. Rules Cyclopedia magical item Table 5 (d100 72-76). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Quill of Copying",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Quill of Copying. Rules Cyclopedia magical item Table 5 (d100 77-79). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Rope of Climbing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Rope of Climbing. Rules Cyclopedia magical item Table 5 (d100 80-82). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Scarab of Protection",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Scarab of Protection. Rules Cyclopedia magical item Table 5 (d100 83-86). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Slate of Identification",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Slate of Identification. Rules Cyclopedia magical item Table 5 (d100 87-88). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Stone of Controlling Earth Elementals",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Stone of Controlling Earth Elementals. Rules Cyclopedia magical item Table 5 (d100 89-91). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Talisman of Elemental Travel",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Talisman of Elemental Travel. Rules Cyclopedia magical item Table 5 (d100 92-92). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Wheel of Floating",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wheel of Floating. Rules Cyclopedia magical item Table 5 (d100 93-94). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Wheel of Fortune",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wheel of Fortune. Rules Cyclopedia magical item Table 5 (d100 95-97). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Wheel, Square",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wheel, Square. Rules Cyclopedia magical item Table 5 (d100 98-98). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Wheel, Square (variant)",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Miscellaneous Magical Items",
+        "group": "items",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Miscellaneous Magical Items",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical item: Wheel, Square (variant). Rules Cyclopedia magical item Table 5 (d100 99-100). A magical item with the listed effect.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Miscellaneous Magical Items"
+    }
+  },
+  {
+    "name": "Biting",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Biting. Rules Cyclopedia magical item Table 6 (d100 01-04). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Blinking",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Blinking. Rules Cyclopedia magical item Table 6 (d100 05-09). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Charming",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Charming. Rules Cyclopedia magical item Table 6 (d100 10-14). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Curing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Curing. Rules Cyclopedia magical item Table 6 (d100 22-31). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Disarming",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Disarming. Rules Cyclopedia magical item Table 6 (d100 32-34). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Dispelling",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Dispelling. Rules Cyclopedia magical item Table 6 (d100 35-38). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Lighting",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Lighting. Rules Cyclopedia magical item Table 6 (d100 46-52). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Missile Talent: Climbing",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Climbing. Rules Cyclopedia magical item Table 6 (d100 15-21). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Missile Talent: Flying",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Flying. Rules Cyclopedia magical item Table 6 (d100 39-45). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Penetrating",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Penetrating. Rules Cyclopedia magical item Table 6 (d100 53-57). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Refilling",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Refilling. Rules Cyclopedia magical item Table 6 (d100 58-61). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Screaming",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Screaming. Rules Cyclopedia magical item Table 6 (d100 62-67). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Seeking",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Seeking. Rules Cyclopedia magical item Table 6 (d100 68-72). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Sinking",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Sinking. Rules Cyclopedia magical item Table 6 (d100 73-76). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
+    "name": "Slaying",
+    "type": "equipment",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Missile Talents",
+        "group": "talents",
+        "kind": "item"
+      }
+    },
+    "system": {
+      "treasureType": "Missile Talents",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Missile talent: Slaying. Rules Cyclopedia magical item Table 6 (d100 77-78). A magical missile with the listed talent.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Missile Talents"
+    }
+  },
+  {
     "name": "Speaking",
     "type": "equipment",
     "flags": {
@@ -661,6 +4909,294 @@
       "cost": "",
       "weight": 0,
       "description": "A 20th level, 18 Intelligence wizard makes a crystal bull with ESP. That requires two spell effects— clairvoyance and ESP. The initial enchantment cost is 5,000 gp (one is a 3rd level spell and the other is 2nd level; 1,000 gp x total number of spell levels). The wizard must roll for chance of success for both spells.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Absorption",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 01-07): Absorption. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Charm",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 08-17): Charm. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Cure wounds",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 18-32): Cure wounds. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Electricity",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 33-42): Electricity. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Energy drain",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 43-47): Energy drain. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Ethereality",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 48-50): Ethereality. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Fly",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 51-60): Fly. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Gaseous form",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 61-66): Gaseous form. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Haste",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 67-75): Haste. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Invisibility",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 76-85): Invisibility. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Reflection",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 86-93): Reflection. Apply this property when the result is rolled for magical armor.",
+      "source": "Rules Cyclopedia",
+      "page": 0,
+      "notes": "Magic Item Enchantment Rules"
+    }
+  },
+  {
+    "name": "Magic Armor Special: Remove curse",
+    "type": "feature",
+    "flags": {
+      "becmi": {
+        "source": "Rules Cyclopedia",
+        "generated": true,
+        "category": "Magic Item Enchantment Rules",
+        "group": "rules",
+        "kind": "rule"
+      }
+    },
+    "system": {
+      "treasureType": "Magic Item Enchantment Rules",
+      "value": 0,
+      "quantity": 1,
+      "cost": "",
+      "weight": 0,
+      "description": "Magical armor Table 11 (d100 94-100): Remove curse. Apply this property when the result is rolled for magical armor.",
       "source": "Rules Cyclopedia",
       "page": 0,
       "notes": "Magic Item Enchantment Rules"

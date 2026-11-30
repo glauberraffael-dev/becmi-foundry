@@ -27,6 +27,15 @@ export const TREASURE_CATEGORIES = Object.freeze({
   "Potion Descriptions": {
     folder: "Potions", group: "potions", rule: false
   },
+  "Scrolls": {
+    folder: "Scrolls", group: "scrolls", rule: false
+  },
+  "Wands, Staves and Rods": {
+    folder: "Wands, Staves and Rods", group: "wands", rule: false
+  },
+  "Rings": {
+    folder: "Rings", group: "rings", rule: false
+  },
   "Miscellaneous Item Descriptions": {
     folder: "Miscellaneous Magical Items", group: "items", rule: false
   },
@@ -40,6 +49,9 @@ export const TREASURE_CATEGORIES = Object.freeze({
 
 export const TREASURE_FOLDER_ORDER = [
   "Potions",
+  "Scrolls",
+  "Wands, Staves and Rods",
+  "Rings",
   "Miscellaneous Magical Items",
   "Missile Talents",
   "Magic Item Enchantment Rules"

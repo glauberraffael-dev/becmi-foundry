@@ -1,0 +1,39 @@
+{
+  "_id": "bHZ6tRLpdL9ml_is",
+  "_key": "!items!bHZ6tRLpdL9ml_is",
+  "name": "Shield, Knife +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic weapon: Shield, Knife +1. Rules Cyclopedia magical item Table 9 (d100 73-75). Magic bonus +1: +1 to attack and damage rolls. As Shield, Knife.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 9",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d4+1",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 70
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 9",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

@@ -5,12 +5,12 @@
   "type": "equipment",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "25 gp/ft height — 30' tall — 250,000* — 0 — -8 — 75",
+    "description": "25 gp per foot, 30' tall, AC 0, AC -8, 75 hp.",
     "source": "Rules Cyclopedia",
     "page": 0,
-    "notes": "Transportation / siege equipment",
-    "cost": "25 gp",
-    "weight": 75,
+    "notes": "Transportation / siege equipment; 25 gp per foot, 30' tall, AC 0, AC -8, 75 hp",
+    "cost": "25 gp per foot",
+    "weight": 30,
     "quantity": 1
   },
   "flags": {

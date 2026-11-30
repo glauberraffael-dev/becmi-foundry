@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.48
+
+- Added Foundry-independent rule modules for the War Machine (chapter 9),
+  dominions and strongholds (chapter 12), hirelings and retainers (chapter 11),
+  Immortals (Wrath of the Immortals), campaigning (chapter 17) and the planes of
+  existence (chapter 18).
+- Exposed those procedures as chat cards and as a macro API under
+  `game.becmi.massCombat`, `game.becmi.dominion`, `game.becmi.npc`,
+  `game.becmi.immortal`, `game.becmi.planes` and `game.becmi.campaign`.
+  The procedures post results to chat and do not alter actors or compendia.
+- Added deterministic Node tests for every new rule module and for the chat/macro
+  wrappers; all checks run as part of `npm run verify`.
+
 ## 0.1.47
 
 - Monster sheets now have a **Saves** tab. The GM can select a save category

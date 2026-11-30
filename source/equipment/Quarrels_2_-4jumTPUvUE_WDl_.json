@@ -1,0 +1,39 @@
+{
+  "_id": "-4jumTPUvUE_WDl_",
+  "_key": "!items!-4jumTPUvUE_WDl_",
+  "name": "Quarrels +2",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Quarrels +2. Rules Cyclopedia magical item Table 7 (d100 83-87). Magic bonus +2: +2 to attack and damage rolls. Determined by 2d6. As Quarrels.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 2,
+    "attackBonus": 0,
+    "magicBonus": 2,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 0
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

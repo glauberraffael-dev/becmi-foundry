@@ -1,0 +1,31 @@
+{
+  "_id": "UAU3dquxTqXKXp7O",
+  "_key": "!items!UAU3dquxTqXKXp7O",
+  "name": "Wand of Fear",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Wands, Staves and Rods",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Wand of Fear. Rules Cyclopedia magical item Table 3 (d100 11-14). Activated by command word and limited by charges.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Wands, Staves and Rods"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Wands, Staves and Rods",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "780c7bb8964ed641"
+}

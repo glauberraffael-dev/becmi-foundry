@@ -1,0 +1,31 @@
+{
+  "_id": "P6HJiK5S-OGLo26W",
+  "_key": "!items!P6HJiK5S-OGLo26W",
+  "name": "Rod of the Wyrm",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Wands, Staves and Rods",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Rod of the Wyrm. Rules Cyclopedia magical item Table 3 (d100 100-100). Activated by command word and limited by charges.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Wands, Staves and Rods"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Wands, Staves and Rods",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "780c7bb8964ed641"
+}

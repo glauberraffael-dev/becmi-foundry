@@ -1,0 +1,31 @@
+{
+  "_id": "XJlr7SsvXdV5OsFb",
+  "_key": "!items!XJlr7SsvXdV5OsFb",
+  "name": "Staff of Healing",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Wands, Staves and Rods",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Staff of Healing. Rules Cyclopedia magical item Table 3 (d100 72-78). Activated by command word and limited by charges.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Wands, Staves and Rods"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Wands, Staves and Rods",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "780c7bb8964ed641"
+}

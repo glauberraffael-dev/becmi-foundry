@@ -1,0 +1,39 @@
+{
+  "_id": "IyfUHG7C2qTFbxZL",
+  "_key": "!items!IyfUHG7C2qTFbxZL",
+  "name": "Sling +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Sling +1. Rules Cyclopedia magical item Table 7 (d100 98-100). Magic bonus +1: +1 to attack and damage rolls. As Sling.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d4",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 40,
+    "ranges": "40/80/160",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 20
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

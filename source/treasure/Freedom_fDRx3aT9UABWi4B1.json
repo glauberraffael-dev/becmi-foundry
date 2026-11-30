@@ -1,0 +1,31 @@
+{
+  "_id": "fDRx3aT9UABWi4B1",
+  "_key": "!items!fDRx3aT9UABWi4B1",
+  "name": "Freedom",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Potions",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Potion: Freedom. Rules Cyclopedia magical item Table 1 (d100 42-42). Drink to apply the effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Potions"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Potions",
+      "group": "potions",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "82a2fd094addcf18"
+}

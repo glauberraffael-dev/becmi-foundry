@@ -1,0 +1,28 @@
+{
+  "_id": "60_1d2htO0YvitcG",
+  "_key": "!items!60_1d2htO0YvitcG",
+  "name": "Net, Very small",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Net for very small victims: Up to 1'; 2' x 2' net.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Nets",
+    "quantity": 1,
+    "cost": "4 sp",
+    "weight": 4
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Nets",
+      "group": "adventuring"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "f6be2ad5936b461b"
+}

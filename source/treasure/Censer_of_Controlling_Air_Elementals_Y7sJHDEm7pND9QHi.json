@@ -1,0 +1,31 @@
+{
+  "_id": "Y7sJHDEm7pND9QHi",
+  "_key": "!items!Y7sJHDEm7pND9QHi",
+  "name": "Censer of Controlling Air Elementals",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Miscellaneous Magical Items",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Censer of Controlling Air Elementals. Rules Cyclopedia magical item Table 5 (d100 24-24). A magical item with the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Miscellaneous Magical Items"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Miscellaneous Magical Items",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "f42c412b75e80832"
+}

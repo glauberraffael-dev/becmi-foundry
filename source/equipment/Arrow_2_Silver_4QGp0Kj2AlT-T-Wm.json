@@ -1,0 +1,39 @@
+{
+  "_id": "4QGp0Kj2AlT-T-Wm",
+  "_key": "!items!4QGp0Kj2AlT-T-Wm",
+  "name": "Arrow, +2 Silver",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Arrow, +2 Silver. Rules Cyclopedia magical item Table 7 (d100 19-20). Magic bonus +2: +2 to attack and damage rolls.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 2,
+    "attackBonus": 0,
+    "magicBonus": 2,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 0
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

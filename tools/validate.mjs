@@ -416,6 +416,36 @@ const rulesSource = await readFile(join(root, "scripts/rules-rc.mjs"), "utf8");
 for (const token of ["xpForNextLevel", "levelForXp", "normalizeClassKey", "generalSkillSlots", "GENERAL_SKILLS"]) {
   if (!rulesSource.includes(token)) note(`rules-rc.mjs: missing ${token}`);
 }
+for (const [file, tokens] of Object.entries({
+  "scripts/mass-combat.mjs": [
+    "export function forceRating", "export function battleRating",
+    "export function battleModifiers", "export function resolveMassCombat"
+  ],
+  "scripts/dominion.mjs": [
+    "export function startingFamilies", "export function dominionIncome",
+    "export function fortificationCost", "export function dominionMonth"
+  ],
+  "scripts/npcs.mjs": [
+    "export function charismaRetainers", "export function hireReaction",
+    "export function loyaltyCheck", "export function generateRetainer"
+  ],
+  "scripts/immortals.mjs": [
+    "export function xpToPowerPoints", "export function immortalRankFor",
+    "export function immortalQualification", "export function immortalAdvance"
+  ],
+  "scripts/planes.mjs": [
+    "export const PLANES", "export function planeInfo",
+    "export function planarTravel", "export function planeEncounter"
+  ],
+  "scripts/campaigning.mjs": [
+    "export const CAMPAIGN_EVENTS", "export function randomEvent",
+    "export function factionReaction", "export function campaignMonth"
+  ]
+})) {
+  const source = await readFile(join(root, file), "utf8");
+  for (const token of tokens) if (!source.includes(token)) note(`${file}: missing ${token}`);
+}
+
 const craftingSource = await readFile(join(root, "scripts/magic-crafting.mjs"), "utf8");
 for (const token of [
   "export function craftingAbilityScore", "export function craftingChance",

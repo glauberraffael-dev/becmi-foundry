@@ -1,0 +1,31 @@
+{
+  "_id": "FxPmvm7aGPjNnvQ6",
+  "_key": "!items!FxPmvm7aGPjNnvQ6",
+  "name": "Scroll of Repetition",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Scrolls",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Scroll: Repetition. Rules Cyclopedia magical item Table 2 (d100 64-64). Read to activate; the scroll is then consumed.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Scrolls"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Scrolls",
+      "group": "scrolls",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "13ee0b8bbab111f7"
+}

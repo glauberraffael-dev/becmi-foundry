@@ -1,0 +1,31 @@
+{
+  "_id": "jxIhIn8JbyXsdqLV",
+  "_key": "!items!jxIhIn8JbyXsdqLV",
+  "name": "Ring of X-ray Vision",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Rings",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Ring: X-ray Vision. Rules Cyclopedia magical item Table 4 (d100 99-100). Worn to grant the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Rings"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Rings",
+      "group": "rings",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "942fbdb2faadd66f"
+}

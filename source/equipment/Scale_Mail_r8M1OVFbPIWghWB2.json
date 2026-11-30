@@ -5,12 +5,12 @@
   "type": "armor",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "",
+    "description": "AC 6, 30 gp, 300 cn.",
     "source": "Rules Cyclopedia",
     "page": 0,
     "notes": "",
     "ac": 6,
-    "cost": "30",
+    "cost": "30 gp",
     "weight": 300,
     "armorType": "Scale Mail"
   },

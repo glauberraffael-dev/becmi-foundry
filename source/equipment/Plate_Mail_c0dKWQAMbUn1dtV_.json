@@ -5,12 +5,12 @@
   "type": "armor",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "",
+    "description": "AC 3, 60 gp, 500 cn.",
     "source": "Rules Cyclopedia",
     "page": 0,
     "notes": "",
     "ac": 3,
-    "cost": "60",
+    "cost": "60 gp",
     "weight": 500,
     "armorType": "Plate Mail"
   },

@@ -1,0 +1,39 @@
+{
+  "_id": "pDqkv8tUTsm-E5rm",
+  "_key": "!items!pDqkv8tUTsm-E5rm",
+  "name": "Sword, Two-handed +2",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic sword: Sword, Two-handed +2. Rules Cyclopedia magical item Table 8 (d100 91-95). Magic bonus +2: +2 to attack and damage rolls. As Sword, Two-Handed.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 8",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d10",
+    "damageBonus": 2,
+    "attackBonus": 0,
+    "magicBonus": 2,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 2,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 100
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 8",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

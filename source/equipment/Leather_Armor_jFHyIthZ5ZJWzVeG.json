@@ -5,12 +5,12 @@
   "type": "armor",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "D,T",
+    "description": "AC 7, 20 gp, 200 cn; druid/thief allowed with conditions.",
     "source": "Rules Cyclopedia",
     "page": 0,
     "notes": "D,T",
     "ac": 7,
-    "cost": "20",
+    "cost": "20 gp",
     "weight": 200,
     "armorType": "Leather Armor"
   },

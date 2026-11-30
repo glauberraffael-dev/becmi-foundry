@@ -1,0 +1,39 @@
+{
+  "_id": "poBb3jq2RzVbQR2n",
+  "_key": "!items!poBb3jq2RzVbQR2n",
+  "name": "Arrows",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Ammunition for a bow. 20 shots, 5 gp, 2 shots/cn",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Ammunition",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 0,
+    "attackBonus": 0,
+    "magicBonus": 0,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "5 gp",
+    "weight": 0.5
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Ammunition",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

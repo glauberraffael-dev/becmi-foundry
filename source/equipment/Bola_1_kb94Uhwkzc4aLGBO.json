@@ -1,0 +1,39 @@
+{
+  "_id": "kb94Uhwkzc4aLGBO",
+  "_key": "!items!kb94Uhwkzc4aLGBO",
+  "name": "Bola +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Bola +1. Rules Cyclopedia magical item Table 7 (d100 26-28). Magic bonus +1: +1 to attack and damage rolls. As Bola.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d2",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 20,
+    "ranges": "20/40/60",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 5
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

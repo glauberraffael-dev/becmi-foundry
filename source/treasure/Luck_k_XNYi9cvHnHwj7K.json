@@ -1,0 +1,31 @@
+{
+  "_id": "k_XNYi9cvHnHwj7K",
+  "_key": "!items!k_XNYi9cvHnHwj7K",
+  "name": "Luck",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Potions",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Potion: Luck. Rules Cyclopedia magical item Table 1 (d100 71-71). Drink to apply the effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Potions"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Potions",
+      "group": "potions",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "82a2fd094addcf18"
+}

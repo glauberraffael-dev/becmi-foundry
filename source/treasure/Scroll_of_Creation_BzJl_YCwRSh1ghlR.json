@@ -1,0 +1,31 @@
+{
+  "_id": "BzJl_YCwRSh1ghlR",
+  "_key": "!items!BzJl_YCwRSh1ghlR",
+  "name": "Scroll of Creation",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Scrolls",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Scroll: Creation. Rules Cyclopedia magical item Table 2 (d100 04-05). Read to activate; the scroll is then consumed.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Scrolls"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Scrolls",
+      "group": "scrolls",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "13ee0b8bbab111f7"
+}

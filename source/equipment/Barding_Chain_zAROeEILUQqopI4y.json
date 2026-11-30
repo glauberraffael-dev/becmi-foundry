@@ -1,0 +1,31 @@
+{
+  "_id": "zAROeEILUQqopI4y",
+  "_key": "!items!zAROeEILUQqopI4y",
+  "name": "Barding, Chain",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Chain barding for a mount. AC 5, 150 gp, 600 cn Multiply cost and weight by the creature's size multiplier.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Barding",
+    "equipped": false,
+    "acBonus": 0,
+    "ac": 5,
+    "cost": "150 gp",
+    "weight": 600,
+    "armorType": "Barding, Chain"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Barding",
+      "group": "armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "0faee670a0a96f76"
+}

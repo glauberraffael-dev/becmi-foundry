@@ -1,0 +1,31 @@
+{
+  "_id": "_mHPFKo4F54tDwms",
+  "_key": "!items!_mHPFKo4F54tDwms",
+  "name": "Penetrating",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Missile Talents",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Missile talent: Penetrating. Rules Cyclopedia magical item Table 6 (d100 53-57). A magical missile with the listed talent.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Missile Talents"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Missile Talents",
+      "group": "talents",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "36e19671a946025c"
+}

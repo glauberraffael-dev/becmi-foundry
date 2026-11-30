@@ -1,0 +1,39 @@
+{
+  "_id": "fo7T3HUiz_pqvmgG",
+  "_key": "!items!fo7T3HUiz_pqvmgG",
+  "name": "Axe, Hand +3",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic weapon: Axe, Hand +3. Rules Cyclopedia magical item Table 9 (d100 19-20). Magic bonus +3: +3 to attack and damage rolls. As Axe, Hand.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 9",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 3,
+    "attackBonus": 0,
+    "magicBonus": 3,
+    "range": 10,
+    "ranges": "10/20/30",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 30
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 9",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

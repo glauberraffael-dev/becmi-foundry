@@ -1,0 +1,31 @@
+{
+  "_id": "2zWDLbZXgeFXGcid",
+  "_key": "!items!2zWDLbZXgeFXGcid",
+  "name": "Ring of Ear",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Rings",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Ring: Ear. Rules Cyclopedia magical item Table 4 (d100 10-13). Worn to grant the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Rings"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Rings",
+      "group": "rings",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "942fbdb2faadd66f"
+}

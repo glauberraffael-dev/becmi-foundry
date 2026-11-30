@@ -5,12 +5,12 @@
   "type": "armor",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "",
+    "description": "AC 4, 50 gp, 450 cn.",
     "source": "Rules Cyclopedia",
     "page": 0,
     "notes": "",
     "ac": 4,
-    "cost": "50",
+    "cost": "50 gp",
     "weight": 450,
     "armorType": "Banded Mail"
   },

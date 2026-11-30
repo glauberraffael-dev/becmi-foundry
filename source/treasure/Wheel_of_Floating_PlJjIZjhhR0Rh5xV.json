@@ -1,0 +1,31 @@
+{
+  "_id": "PlJjIZjhhR0Rh5xV",
+  "_key": "!items!PlJjIZjhhR0Rh5xV",
+  "name": "Wheel of Floating",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Miscellaneous Magical Items",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Wheel of Floating. Rules Cyclopedia magical item Table 5 (d100 93-94). A magical item with the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Miscellaneous Magical Items"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Miscellaneous Magical Items",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "f42c412b75e80832"
+}

@@ -1,0 +1,31 @@
+{
+  "_id": "r4F3FhNU9DjseT2I",
+  "_key": "!items!r4F3FhNU9DjseT2I",
+  "name": "Elemental Form",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Potions",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Potion: Elemental Form. Rules Cyclopedia magical item Table 1 (d100 29-30). Drink to apply the effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Potions"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Potions",
+      "group": "potions",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "82a2fd094addcf18"
+}

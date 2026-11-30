@@ -1,0 +1,31 @@
+{
+  "_id": "MnsRsR2z8Fr9SrH9",
+  "_key": "!items!MnsRsR2z8Fr9SrH9",
+  "name": "Merging",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Potions",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Potion: Merging. Rules Cyclopedia magical item Table 1 (d100 72-72). Drink to apply the effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Potions"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Potions",
+      "group": "potions",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "82a2fd094addcf18"
+}

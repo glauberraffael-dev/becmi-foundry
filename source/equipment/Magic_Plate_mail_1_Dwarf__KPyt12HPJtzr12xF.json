@@ -1,0 +1,31 @@
+{
+  "_id": "KPyt12HPJtzr12xF",
+  "_key": "!items!KPyt12HPJtzr12xF",
+  "name": "Magic Plate mail +1 (Dwarf)",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical plate mail for a dwarf. -1 to AC (d100 01-70 on Table 10). Roll on magical item Table 11 for the special property: 01-07 Absorption, 08-17 Charm, 18-32 Cure wounds, 33-42 Electricity, 43-47 Energy drain, 48-50 Ethereality, 51-60 Fly, 61-66 Gaseous form, 67-75 Haste, 76-85 Invisibility, 86-93 Reflection, 94-100 Remove curse.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 10",
+    "equipped": false,
+    "ac": 3,
+    "acBonus": 1,
+    "armorType": "Plate mail",
+    "cost": "60 gp",
+    "weight": 500
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 10",
+      "group": "armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "0faee670a0a96f76"
+}

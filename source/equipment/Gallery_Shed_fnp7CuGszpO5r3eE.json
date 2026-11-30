@@ -5,12 +5,12 @@
   "type": "equipment",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "15 gp/ft length — 10' x 10' X 20' — 8,000* — 4 — -12 — 40",
+    "description": "15 gp per foot, 10' x 10' x 20', AC 4, AC -12, 40 hp.",
     "source": "Rules Cyclopedia",
     "page": 0,
-    "notes": "Transportation / siege equipment",
-    "cost": "15 gp",
-    "weight": 40,
+    "notes": "Transportation / siege equipment; 15 gp per foot, 10' x 10' x 20', AC 4, AC -12, 40 hp",
+    "cost": "15 gp per foot",
+    "weight": 10,
     "quantity": 1
   },
   "flags": {

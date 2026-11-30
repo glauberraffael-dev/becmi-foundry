@@ -5,12 +5,12 @@
   "type": "equipment",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "75 — 6,000* — 4 — 9 — **4** — 100/200/300 (Min: NA) — d10+6 — 1 per 2 — 2,000",
+    "description": "75 gp, 6,000 cn, AC 4, 9 hp, crew 4, 100/200/300, d10+6, 1/2 rounds.",
     "source": "Rules Cyclopedia",
     "page": 0,
-    "notes": "Transportation / siege equipment",
-    "cost": "",
-    "weight": 2000,
+    "notes": "Transportation / siege equipment; 75 gp, 6,000 cn, AC 4, 9 hp, crew 4, 100/200/300, d10+6, 1/2 rounds",
+    "cost": "75 gp",
+    "weight": 6,
     "quantity": 1
   },
   "flags": {

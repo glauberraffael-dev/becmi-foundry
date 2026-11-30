@@ -1,0 +1,28 @@
+{
+  "_id": "WcI3UWNwY8-lqYNq",
+  "_key": "!items!WcI3UWNwY8-lqYNq",
+  "name": "Net, Huge",
+  "type": "equipment",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Net for huge victims: 15'+ to 20'; 16' x 16' net.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Nets",
+    "quantity": 1,
+    "cost": "256 sp",
+    "weight": 256
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Nets",
+      "group": "adventuring"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "f6be2ad5936b461b"
+}

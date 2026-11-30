@@ -1,0 +1,31 @@
+{
+  "_id": "o6CPwh2MdrIC-xdW",
+  "_key": "!items!o6CPwh2MdrIC-xdW",
+  "name": "Ring of Animal Control",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Rings",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Ring: Animal Control. Rules Cyclopedia magical item Table 4 (d100 01-02). Worn to grant the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Rings"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Rings",
+      "group": "rings",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "942fbdb2faadd66f"
+}

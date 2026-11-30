@@ -1,0 +1,31 @@
+{
+  "_id": "zlY2OJzpvZqCvOLu",
+  "_key": "!items!zlY2OJzpvZqCvOLu",
+  "name": "Ring of Spell Storing",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Rings",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Ring: Spell Storing. Rules Cyclopedia magical item Table 4 (d100 68-69). Worn to grant the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Rings"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Rings",
+      "group": "rings",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "942fbdb2faadd66f"
+}

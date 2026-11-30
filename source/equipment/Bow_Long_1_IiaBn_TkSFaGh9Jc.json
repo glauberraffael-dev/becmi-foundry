@@ -1,0 +1,39 @@
+{
+  "_id": "IiaBn_TkSFaGh9Jc",
+  "_key": "!items!IiaBn_TkSFaGh9Jc",
+  "name": "Bow, Long +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Bow, Long +1. Rules Cyclopedia magical item Table 7 (d100 41-45). Magic bonus +1: +1 to attack and damage rolls. As Bow, Long.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 70,
+    "ranges": "70/140/210",
+    "rate": 1,
+    "hands": 2,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 30
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

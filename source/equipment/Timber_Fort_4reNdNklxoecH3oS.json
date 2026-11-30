@@ -5,12 +5,12 @@
   "type": "equipment",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "4 gp/ft length — 8' long — 7,200* — 0 — -8 — 32",
+    "description": "4 gp per foot, 8' long, AC 0, AC -8, 32 hp.",
     "source": "Rules Cyclopedia",
     "page": 0,
-    "notes": "Transportation / siege equipment",
-    "cost": "4 gp",
-    "weight": 32,
+    "notes": "Transportation / siege equipment; 4 gp per foot, 8' long, AC 0, AC -8, 32 hp",
+    "cost": "4 gp per foot",
+    "weight": 8,
     "quantity": 1
   },
   "flags": {

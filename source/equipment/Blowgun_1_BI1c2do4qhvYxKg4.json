@@ -1,0 +1,39 @@
+{
+  "_id": "BI1c2do4qhvYxKg4",
+  "_key": "!items!BI1c2do4qhvYxKg4",
+  "name": "Blowgun +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Blowgun +1. Rules Cyclopedia magical item Table 7 (d100 22-25). Magic bonus +1: +1 to attack and damage rolls. As Blowgun, 2'+.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "Nil",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 20,
+    "ranges": "20/25/30",
+    "rate": 1,
+    "hands": 2,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 15
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

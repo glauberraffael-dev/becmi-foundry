@@ -1,0 +1,31 @@
+{
+  "_id": "gzMuMrRNOO3jjuVG",
+  "_key": "!items!gzMuMrRNOO3jjuVG",
+  "name": "Ring of Spell Turning",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Rings",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Ring: Spell Turning. Rules Cyclopedia magical item Table 4 (d100 70-71). Worn to grant the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Rings"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Rings",
+      "group": "rings",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "942fbdb2faadd66f"
+}

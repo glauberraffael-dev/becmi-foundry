@@ -1,0 +1,39 @@
+{
+  "_id": "p3vpmRdwzpq4vnUT",
+  "_key": "!items!p3vpmRdwzpq4vnUT",
+  "name": "Axe, Battle +3",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic weapon: Axe, Battle +3. Rules Cyclopedia magical item Table 9 (d100 09-10). Magic bonus +3: +3 to attack and damage rolls. As Axe, Battle.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 9",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d8",
+    "damageBonus": 3,
+    "attackBonus": 0,
+    "magicBonus": 3,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 2,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 60
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 9",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

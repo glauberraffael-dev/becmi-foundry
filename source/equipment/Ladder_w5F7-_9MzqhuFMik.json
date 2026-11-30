@@ -5,12 +5,12 @@
   "type": "equipment",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "1 gp/10' height — 30' tall — 900 — 4 — 0 — 3",
+    "description": "1 gp per 10', 30' tall, AC 4, 3 hp.",
     "source": "Rules Cyclopedia",
     "page": 0,
-    "notes": "Transportation / siege equipment",
-    "cost": "1 gp",
-    "weight": 3,
+    "notes": "Transportation / siege equipment; 1 gp per 10', 30' tall, AC 4, 3 hp",
+    "cost": "1 gp per 10'",
+    "weight": 30,
     "quantity": 1
   },
   "flags": {

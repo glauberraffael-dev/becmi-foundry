@@ -1,0 +1,39 @@
+{
+  "_id": "CQ5bO2DJN7YH9j2s",
+  "_key": "!items!CQ5bO2DJN7YH9j2s",
+  "name": "Sword, Two-handed +1, +3 vs Dragonkind",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic sword: Sword, Two-handed +1, +3 vs Dragonkind. Rules Cyclopedia magical item Table 8 (d100 85-85). Magic bonus +1: +1 to attack and damage rolls. Special: +3 vs dragonkind. As Sword, Two-Handed.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 8",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d10",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 2,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 100
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 8",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

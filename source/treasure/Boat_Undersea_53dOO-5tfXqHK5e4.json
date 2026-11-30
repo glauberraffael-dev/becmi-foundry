@@ -1,0 +1,31 @@
+{
+  "_id": "53dOO-5tfXqHK5e4",
+  "_key": "!items!53dOO-5tfXqHK5e4",
+  "name": "Boat, Undersea",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Miscellaneous Magical Items",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Boat, Undersea. Rules Cyclopedia magical item Table 5 (d100 10-12). A magical item with the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Miscellaneous Magical Items"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Miscellaneous Magical Items",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "f42c412b75e80832"
+}

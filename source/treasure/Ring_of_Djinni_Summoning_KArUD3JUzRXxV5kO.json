@@ -1,0 +1,31 @@
+{
+  "_id": "KArUD3JUzRXxV5kO",
+  "_key": "!items!KArUD3JUzRXxV5kO",
+  "name": "Ring of Djinni Summoning",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Rings",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Ring: Djinni Summoning. Rules Cyclopedia magical item Table 4 (d100 09-09). Worn to grant the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Rings"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Rings",
+      "group": "rings",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "942fbdb2faadd66f"
+}

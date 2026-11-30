@@ -1,0 +1,31 @@
+{
+  "_id": "BOGXgdT2WpP1xGFs",
+  "_key": "!items!BOGXgdT2WpP1xGFs",
+  "name": "Speed",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Potions",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Potion: Speed. Rules Cyclopedia magical item Table 1 (d100 85-88). Drink to apply the effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Potions"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Potions",
+      "group": "potions",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "82a2fd094addcf18"
+}

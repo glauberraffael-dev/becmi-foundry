@@ -1,0 +1,39 @@
+{
+  "_id": "ujam5p-Mo2zUSazo",
+  "_key": "!items!ujam5p-Mo2zUSazo",
+  "name": "Crossbow, Heavy +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Crossbow, Heavy +1. Rules Cyclopedia magical item Table 7 (d100 65-69). Magic bonus +1: +1 to attack and damage rolls. As Crossbow, Heavy.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "2d4",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 80,
+    "ranges": "80/160/240",
+    "rate": 1,
+    "hands": 2,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 80
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

@@ -50,6 +50,9 @@
   ],
   "treasure": [
     { "key": "Potions", "name": "Potions", "type": "Item" },
+    { "key": "Scrolls", "name": "Scrolls", "type": "Item" },
+    { "key": "Wands, Staves and Rods", "name": "Wands, Staves and Rods", "type": "Item" },
+    { "key": "Rings", "name": "Rings", "type": "Item" },
     { "key": "Miscellaneous Magical Items", "name": "Miscellaneous Magical Items", "type": "Item" },
     { "key": "Missile Talents", "name": "Missile Talents", "type": "Item" },
     { "key": "Magic Item Enchantment Rules", "name": "Magic Item Enchantment Rules", "type": "Item" }

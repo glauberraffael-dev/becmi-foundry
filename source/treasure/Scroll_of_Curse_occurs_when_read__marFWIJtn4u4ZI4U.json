@@ -1,0 +1,31 @@
+{
+  "_id": "marFWIJtn4u4ZI4U",
+  "_key": "!items!marFWIJtn4u4ZI4U",
+  "name": "Scroll of Curse (occurs when read)",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Scrolls",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Scroll: Curse (occurs when read). Rules Cyclopedia magical item Table 2 (d100 06-13). Read to activate; the scroll is then consumed.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Scrolls"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Scrolls",
+      "group": "scrolls",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "13ee0b8bbab111f7"
+}

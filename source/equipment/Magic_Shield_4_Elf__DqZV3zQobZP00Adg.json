@@ -1,0 +1,31 @@
+{
+  "_id": "DqZV3zQobZP00Adg",
+  "_key": "!items!DqZV3zQobZP00Adg",
+  "name": "Magic Shield +4 (Elf)",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical shield for a elf. -4 to AC (d100 97-99 on Table 10). Roll on magical item Table 11 for the special property: 01-07 Absorption, 08-17 Charm, 18-32 Cure wounds, 33-42 Electricity, 43-47 Energy drain, 48-50 Ethereality, 51-60 Fly, 61-66 Gaseous form, 67-75 Haste, 76-85 Invisibility, 86-93 Reflection, 94-100 Remove curse.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 10",
+    "equipped": false,
+    "ac": -1,
+    "acBonus": 4,
+    "armorType": "Shield",
+    "cost": "10 gp",
+    "weight": 100
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 10",
+      "group": "armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "0faee670a0a96f76"
+}

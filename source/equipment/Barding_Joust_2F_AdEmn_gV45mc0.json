@@ -1,0 +1,31 @@
+{
+  "_id": "2F_AdEmn_gV45mc0",
+  "_key": "!items!2F_AdEmn_gV45mc0",
+  "name": "Barding, Joust",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Joust barding for a mount. AC 0, 700 gp, 5,000 cn Multiply cost and weight by the creature's size multiplier.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Barding",
+    "equipped": false,
+    "acBonus": 0,
+    "ac": 0,
+    "cost": "700 gp",
+    "weight": 5000,
+    "armorType": "Barding, Joust"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Barding",
+      "group": "armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "0faee670a0a96f76"
+}

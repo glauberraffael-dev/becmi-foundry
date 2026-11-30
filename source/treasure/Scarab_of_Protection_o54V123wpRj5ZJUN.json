@@ -1,0 +1,31 @@
+{
+  "_id": "o54V123wpRj5ZJUN",
+  "_key": "!items!o54V123wpRj5ZJUN",
+  "name": "Scarab of Protection",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Miscellaneous Magical Items",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Scarab of Protection. Rules Cyclopedia magical item Table 5 (d100 83-86). A magical item with the listed effect.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Miscellaneous Magical Items"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Miscellaneous Magical Items",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "f42c412b75e80832"
+}

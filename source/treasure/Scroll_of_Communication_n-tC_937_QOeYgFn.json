@@ -1,0 +1,31 @@
+{
+  "_id": "n-tC_937_QOeYgFn",
+  "_key": "!items!n-tC_937_QOeYgFn",
+  "name": "Scroll of Communication",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Scrolls",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Scroll: Communication. Rules Cyclopedia magical item Table 2 (d100 01-03). Read to activate; the scroll is then consumed.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Scrolls"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Scrolls",
+      "group": "scrolls",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "13ee0b8bbab111f7"
+}

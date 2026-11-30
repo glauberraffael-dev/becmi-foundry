@@ -1,0 +1,15 @@
+{
+  "_id": "780c7bb8964ed641",
+  "_key": "!folders!780c7bb8964ed641",
+  "name": "Wands, Staves and Rods",
+  "type": "Item",
+  "folder": null,
+  "sort": 2,
+  "sorting": "m",
+  "color": null,
+  "description": "",
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

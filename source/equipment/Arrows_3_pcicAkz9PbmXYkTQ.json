@@ -1,0 +1,39 @@
+{
+  "_id": "pcicAkz9PbmXYkTQ",
+  "_key": "!items!pcicAkz9PbmXYkTQ",
+  "name": "Arrows +3",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Arrows +3. Rules Cyclopedia magical item Table 7 (d100 12-15). Magic bonus +3: +3 to attack and damage rolls. Determined by 2d4. As Arrows.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 3,
+    "attackBonus": 0,
+    "magicBonus": 3,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 0
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

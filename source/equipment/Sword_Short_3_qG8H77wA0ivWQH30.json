@@ -1,0 +1,39 @@
+{
+  "_id": "qG8H77wA0ivWQH30",
+  "_key": "!items!qG8H77wA0ivWQH30",
+  "name": "Sword, Short +3",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic sword: Sword, Short +3. Rules Cyclopedia magical item Table 8 (d100 21-30). Magic bonus +3: +3 to attack and damage rolls. As Sword, Short.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 8",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 3,
+    "attackBonus": 0,
+    "magicBonus": 3,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 30
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 8",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

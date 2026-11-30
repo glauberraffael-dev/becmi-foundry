@@ -1,0 +1,39 @@
+{
+  "_id": "va9fBiS4KxesQfYv",
+  "_key": "!items!va9fBiS4KxesQfYv",
+  "name": "Sling Stones",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Ammunition for a sling. 30 shots, 1 gp, 5 shots/cn",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Ammunition",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d4",
+    "damageBonus": 0,
+    "attackBonus": 0,
+    "magicBonus": 0,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "1 gp",
+    "weight": 0.2
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Ammunition",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

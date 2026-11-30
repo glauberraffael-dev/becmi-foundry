@@ -1,0 +1,31 @@
+{
+  "_id": "iJN5tk6Oqs2xqi-6",
+  "_key": "!items!iJN5tk6Oqs2xqi-6",
+  "name": "Scroll of Protection from Undead",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Scrolls",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Scroll: Protection from Undead. Rules Cyclopedia magical item Table 2 (d100 55-61). Read to activate; the scroll is then consumed.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Scrolls"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Scrolls",
+      "group": "scrolls",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "13ee0b8bbab111f7"
+}

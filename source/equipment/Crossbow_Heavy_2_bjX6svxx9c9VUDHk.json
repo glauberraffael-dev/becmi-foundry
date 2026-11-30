@@ -1,0 +1,39 @@
+{
+  "_id": "bjX6svxx9c9VUDHk",
+  "_key": "!items!bjX6svxx9c9VUDHk",
+  "name": "Crossbow, Heavy +2",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magical missile: Crossbow, Heavy +2. Rules Cyclopedia magical item Table 7 (d100 70-73). Magic bonus +2: +2 to attack and damage rolls. As Crossbow, Heavy.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 7",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "2d4",
+    "damageBonus": 2,
+    "attackBonus": 0,
+    "magicBonus": 2,
+    "range": 80,
+    "ranges": "80/160/240",
+    "rate": 1,
+    "hands": 2,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "",
+    "weight": 80
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 7",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

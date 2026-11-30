@@ -63,7 +63,14 @@ short paraphrases; the PDF and OCR export are **not** included.
   resizing the Foundry window.
 - Complete class XP tables: 36 human levels, 12 dwarf, 10 elf, 8 halfling, 16 mystic,
   plus the extended demihuman/mystic progression from Chapter 19.
-- Seven precompiled LevelDB compendia with 747 documents in total.
+- Seven precompiled LevelDB compendia with 1320 documents in total.
+- Foundry-independent rule modules cover the War Machine (chapter 9), dominions
+  and strongholds (chapter 12), hirelings and retainers (chapter 11), Immortals
+  (chapter 15), campaigning (chapter 17) and the planes of existence
+  (chapter 18). They are exposed as chat procedures and as a macro API under
+  `game.becmi.massCombat`, `game.becmi.dominion`, `game.becmi.npc`,
+  `game.becmi.immortal`, `game.becmi.planes` and `game.becmi.campaign`. The
+  procedures post results to chat and do not alter actors or compendia.
 
 ## Compendia
 
@@ -71,9 +78,9 @@ short paraphrases; the PDF and OCR export are **not** included.
 |---|---|---:|
 | BECMI Monsters | Actor | 369 |
 | BECMI Spells | Item | 184 |
-| BECMI Equipment | Item | 106 |
+| BECMI Equipment | Item | 490 |
 | BECMI Classes | Item | 9 |
-| BECMI Treasure | Item | 32 |
+| BECMI Treasure | Item | 221 |
 | BECMI Tables | RollTable | 21 |
 | BECMI Rules Reference | JournalEntry | 26 |
 
@@ -82,11 +89,13 @@ subfolder per spell level. The seven packs are also grouped in the sidebar under
 `BECMI Rules Cyclopedia`; if an older world keeps the previous sidebar layout, run
 `game.settings.set("core", "compendiumConfiguration", {})` in the console and reload
 twice. `BECMI Equipment`
-contains **42 weapons**, 7 armor types and 57 other equipment entries, organized in
-folders for Weapons, Armor & Shields, Adventuring Gear and Transport & Siege.
+contains **137 weapons**, 289 armor entries (mundane, barding and every
+magical size/type/bonus combination), and 64 other equipment entries, organized
+in folders for Weapons, Armor & Shields, Adventuring Gear and Transport & Siege.
 `BECMI Classes` keeps the Druid entry in a Subclasses folder.
-`BECMI Treasure` has separate folders for Potions, Miscellaneous Magical Items,
-Missile Talents and Magic Item Enchantment Rules (procedural rules are `feature`
+`BECMI Treasure` has separate folders for Potions, Scrolls, Wands, Staves and Rods,
+Rings, Miscellaneous Magical Items, Missile Talents and Magic Item Enchantment Rules,
+including the twelve magical armor special properties (procedural rules are `feature`
 items, not treasures).
 `BECMI Tables` contains the 2d6 monster reaction table, six dungeon encounter
 tables (1d20), three wilderness main tables (1d8) and eleven wilderness subtables
@@ -125,8 +134,8 @@ https://raw.githubusercontent.com/glauberraffael-dev/becmi-foundry/main/system.j
 ```
 
 If a cached manifest offers an older version, add a cache-busting query such as
-`.../system.json?v=0.1.47`. The manifest points to a versioned archive,
-`becmi-foundry-0.1.47.zip`, so Foundry never downloads a stale ZIP from `main`.
+`.../system.json?v=0.1.48`. The manifest points to a versioned archive,
+`becmi-foundry-0.1.48.zip`, so Foundry never downloads a stale ZIP from `main`.
 See [PUBLISHING.md](PUBLISHING.md) for regeneration and push instructions.
 
 ### From a local folder

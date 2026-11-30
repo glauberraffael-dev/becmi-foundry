@@ -5,12 +5,12 @@
   "type": "armor",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "D",
+    "description": "AC -1, 10 gp, 100 cn.",
     "source": "Rules Cyclopedia",
     "page": 0,
     "notes": "D",
     "ac": -1,
-    "cost": "10",
+    "cost": "10 gp",
     "weight": 100,
     "armorType": "Shield"
   },

@@ -1,0 +1,31 @@
+{
+  "_id": "3d3QHU0u-z0gIIgr",
+  "_key": "!items!3d3QHU0u-z0gIIgr",
+  "name": "Blinking",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Missile Talents",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Missile talent: Blinking. Rules Cyclopedia magical item Table 6 (d100 05-09). A magical missile with the listed talent.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Missile Talents"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Missile Talents",
+      "group": "talents",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "36e19671a946025c"
+}

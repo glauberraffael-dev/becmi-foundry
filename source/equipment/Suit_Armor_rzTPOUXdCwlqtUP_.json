@@ -5,12 +5,12 @@
   "type": "armor",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "description": "S",
+    "description": "AC 0, 250 gp, 750 cn; -5 to missile attacks.",
     "source": "Rules Cyclopedia",
     "page": 0,
     "notes": "S",
     "ac": 0,
-    "cost": "250",
+    "cost": "250 gp",
     "weight": 750,
     "armorType": "Suit Armor"
   },

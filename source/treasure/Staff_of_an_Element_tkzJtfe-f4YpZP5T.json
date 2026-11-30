@@ -1,0 +1,31 @@
+{
+  "_id": "tkzJtfe-f4YpZP5T",
+  "_key": "!items!tkzJtfe-f4YpZP5T",
+  "name": "Staff of an Element",
+  "type": "equipment",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Wands, Staves and Rods",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical item: Staff of an Element. Rules Cyclopedia magical item Table 3 (d100 67-69). Activated by command word and limited by charges.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Wands, Staves and Rods"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Wands, Staves and Rods",
+      "group": "items",
+      "kind": "item"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "780c7bb8964ed641"
+}

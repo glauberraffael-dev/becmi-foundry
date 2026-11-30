@@ -1,0 +1,31 @@
+{
+  "_id": "CjPX-xOR1R-BYObu",
+  "_key": "!items!CjPX-xOR1R-BYObu",
+  "name": "Magic Armor Special: Electricity",
+  "type": "feature",
+  "img": "icons/svg/coins.svg",
+  "system": {
+    "treasureType": "Magic Item Enchantment Rules",
+    "value": 0,
+    "quantity": 1,
+    "cost": "",
+    "weight": 0,
+    "description": "Magical armor Table 11 (d100 33-42): Electricity. Apply this property when the result is rolled for magical armor.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magic Item Enchantment Rules"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "category": "Magic Item Enchantment Rules",
+      "group": "rules",
+      "kind": "rule"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "ca4c28af1a49b928"
+}

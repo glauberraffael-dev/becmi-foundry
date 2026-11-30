@@ -1,0 +1,15 @@
+{
+  "_id": "942fbdb2faadd66f",
+  "_key": "!folders!942fbdb2faadd66f",
+  "name": "Rings",
+  "type": "Item",
+  "folder": null,
+  "sort": 3,
+  "sorting": "m",
+  "color": null,
+  "description": "",
+  "flags": {},
+  "ownership": {
+    "default": 0
+  }
+}

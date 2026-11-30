@@ -1,0 +1,39 @@
+{
+  "_id": "ci2y_93Up5j9pEGk",
+  "_key": "!items!ci2y_93Up5j9pEGk",
+  "name": "Dagger +1",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic weapon: Dagger +1. Rules Cyclopedia magical item Table 9 (d100 21-25). Magic bonus +1: +1 to attack and damage rolls. As Dagger, Normal.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 9",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d4",
+    "damageBonus": 1,
+    "attackBonus": 0,
+    "magicBonus": 1,
+    "range": 10,
+    "ranges": "10/20/30",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 10
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 9",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

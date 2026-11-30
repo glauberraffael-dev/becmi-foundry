@@ -1,0 +1,31 @@
+{
+  "_id": "18e67YMaCDqpD3Yu",
+  "_key": "!items!18e67YMaCDqpD3Yu",
+  "name": "Barding, Field",
+  "type": "armor",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Field barding for a mount. AC 2, 600 gp, 4,000 cn Multiply cost and weight by the creature's size multiplier.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Barding",
+    "equipped": false,
+    "acBonus": 0,
+    "ac": 2,
+    "cost": "600 gp",
+    "weight": 4000,
+    "armorType": "Barding, Field"
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Barding",
+      "group": "armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "0faee670a0a96f76"
+}

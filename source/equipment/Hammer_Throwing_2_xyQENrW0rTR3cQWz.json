@@ -1,0 +1,39 @@
+{
+  "_id": "xyQENrW0rTR3cQWz",
+  "_key": "!items!xyQENrW0rTR3cQWz",
+  "name": "Hammer, Throwing +2",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Magic weapon: Hammer, Throwing +2. Rules Cyclopedia magical item Table 9 (d100 36-38). Magic bonus +2: +2 to attack and damage rolls. As Hammer, Throwing.",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Magical item Table 9",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d4",
+    "damageBonus": 2,
+    "attackBonus": 0,
+    "magicBonus": 2,
+    "range": 10,
+    "ranges": "10/20/30",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "melee",
+    "attackAbility": "str",
+    "cost": "",
+    "weight": 25
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Magical item Table 9",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "bX_zqXFJ1snW1bYw",
+  "_key": "!items!bX_zqXFJ1snW1bYw",
+  "name": "Silver-Tipped Quarrel",
+  "type": "weapon",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "description": "Silver-tipped ammunition for a crossbow. 1 shot, 5 gp, 3 shots/cn",
+    "source": "Rules Cyclopedia",
+    "page": 0,
+    "notes": "Ammunition",
+    "equipped": false,
+    "acBonus": 0,
+    "damage": "1d6",
+    "damageBonus": 0,
+    "attackBonus": 0,
+    "magicBonus": 0,
+    "range": 0,
+    "ranges": "-",
+    "rate": 1,
+    "hands": 1,
+    "weaponType": "missile",
+    "attackAbility": "dex",
+    "cost": "5 gp",
+    "weight": 0.33
+  },
+  "flags": {
+    "becmi": {
+      "source": "Rules Cyclopedia",
+      "generated": true,
+      "notes": "Ammunition",
+      "group": "weapons"
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "folder": "355712efbc6f8c80"
+}
